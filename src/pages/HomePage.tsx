@@ -12,6 +12,7 @@ import {
 import { SafeImage } from "../components/SafeImage";
 import { TechOrb } from "../components/TechOrb";
 import { Mochi3D } from "../components/Mochi3D";
+import { BrandMark } from "../components/BrandMark";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -70,7 +71,7 @@ export function HomePage({
     if (!viewport || !template) return;
 
     const getClusterSpan = () => {
-      const gap = 12;
+      const gap = 6;
       return template.offsetHeight + gap;
     };
 
@@ -745,12 +746,7 @@ export function HomePage({
                     onClick={() => onNavigate("contact")}
                     className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-secondary-container text-on-secondary-container hover:bg-surface-container-highest transition-colors duration-state-change cursor-pointer"
                   >
-                    <span
-                      className="material-symbols-outlined text-label-md text-primary"
-                      aria-hidden="true"
-                    >
-                      asterisk
-                    </span>
+                    <BrandMark className="w-3.5 h-3.5 text-primary shrink-0" />
                     <span className="text-label-md">Available for Projects</span>
                   </button>
                 </div>
@@ -811,12 +807,10 @@ export function HomePage({
                     className="group w-full px-gutter-md py-gutter-sm flex items-center justify-between gap-2 bg-inverse-surface text-inverse-on-surface hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change cursor-pointer text-left"
                   >
                     <div className="flex items-center gap-1.5">
-                      <span
-                        className="material-symbols-outlined text-label-md text-primary-container group-hover:text-on-primary-container transition-colors duration-state-change"
-                        aria-hidden="true"
-                      >
-                        asterisk
-                      </span>
+                      <BrandMark
+                        className="w-3.5 h-3.5 text-primary-container group-hover:text-on-primary-container transition-colors duration-state-change shrink-0"
+                        dotClassName="fill-[#EC6938] group-hover:fill-on-primary-container transition-colors duration-state-change"
+                      />
                       <span className="font-label text-label-md tracking-wide">
                         MOCHI 3D
                       </span>
@@ -1036,7 +1030,7 @@ export function HomePage({
           </div>
 
           <div className="work-bento-reveal max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin">
-            <div className="relative w-full rounded-lg overflow-hidden">
+            <div className="relative w-full overflow-hidden">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-20 md:h-24 bg-gradient-to-b from-surface via-surface/65 to-transparent z-10"
@@ -1046,7 +1040,7 @@ export function HomePage({
                 aria-label="Selected work visual bento gallery"
                 className="w-full h-[460px] md:h-[580px] overflow-y-auto no-scrollbar cursor-grab active:cursor-grabbing select-none"
               >
-                <div className="flex flex-col gap-3 w-full">
+                <div className="flex flex-col gap-1.5 w-full">
                   {[0, 1, 2].map((clusterIdx) => (
                     <div
                       key={clusterIdx}
@@ -1054,7 +1048,7 @@ export function HomePage({
                       aria-hidden={clusterIdx !== 1 ? "true" : undefined}
                       className={`${
                         clusterIdx === 1 ? "bento-cluster-main " : ""
-                      }grid grid-cols-2 md:grid-cols-12 gap-3 w-full shrink-0`}
+                      }grid grid-cols-2 md:grid-cols-12 gap-1.5 w-full shrink-0`}
                     >
                       {BENTO_TILES.map((tile) => (
                         <button
@@ -1063,13 +1057,17 @@ export function HomePage({
                           tabIndex={clusterIdx === 1 ? 0 : -1}
                           onClick={() => onOpenProject(tile.id)}
                           aria-label={tile.label}
-                          className={`bento-tile group ${tile.colSpan} h-[210px] md:h-[270px] rounded-DEFAULT bg-surface-container-low border border-outline-variant hover:border-primary overflow-hidden transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer`}
+                          className={`bento-tile group relative ${tile.colSpan} h-[210px] md:h-[270px] rounded-none bg-surface-container-low border border-outline-variant hover:border-primary overflow-hidden transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer`}
                         >
                           <SafeImage
                             src={tile.image}
                             alt={tile.alt}
                             draggable={false}
-                            className="w-full h-full object-cover grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 group-focus-visible:grayscale-0 group-focus-visible:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out pointer-events-none"
+                            className="w-full h-full object-cover sepia-[0.45] saturate-[0.72] brightness-[0.68] contrast-[1.05] opacity-85 group-hover:sepia-0 group-hover:saturate-100 group-hover:brightness-100 group-hover:contrast-100 group-hover:opacity-100 group-focus-visible:sepia-0 group-focus-visible:saturate-100 group-focus-visible:brightness-100 group-focus-visible:contrast-100 group-focus-visible:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out pointer-events-none"
+                          />
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#1A1412]/55 via-[#29201D]/35 to-[#AC4422]/20 group-hover:opacity-0 group-focus-visible:opacity-0 transition-opacity duration-700 ease-out"
                           />
                         </button>
                       ))}

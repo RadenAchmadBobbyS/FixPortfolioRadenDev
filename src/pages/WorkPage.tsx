@@ -56,14 +56,12 @@ export function WorkPage() {
   const [selectedProjectIdx, setSelectedProjectIdx] = useState<number | null>(
     null,
   );
-  const [openedByHover, setOpenedByHover] = useState(false);
 
   const modalOpenRef = useRef(false);
   modalOpenRef.current = selectedProjectIdx !== null;
 
   const isDraggingRef = useRef(false);
   const dragDistRef = useRef(0);
-  const hoverTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -110,8 +108,6 @@ export function WorkPage() {
       startY = e.clientY;
       lastX = e.clientX;
       lastY = e.clientY;
-      if (hoverTimerRef.current !== null)
-        window.clearTimeout(hoverTimerRef.current);
     };
 
     const onPointerMove = (e: PointerEvent) => {
@@ -166,8 +162,6 @@ export function WorkPage() {
 
     return () => {
       window.cancelAnimationFrame(rafId);
-      if (hoverTimerRef.current !== null)
-        window.clearTimeout(hoverTimerRef.current);
       viewport.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", endDrag);
@@ -205,14 +199,11 @@ export function WorkPage() {
   const activeProject =
     selectedProjectIdx !== null ? workProjects[selectedProjectIdx] : null;
 
-  const openDetail = (pIdx: number, viaHover: boolean) => {
-    setOpenedByHover(viaHover);
+  const openDetail = (pIdx: number) => {
     setSelectedProjectIdx(pIdx);
   };
 
   const closeDetail = () => {
-    if (hoverTimerRef.current !== null)
-      window.clearTimeout(hoverTimerRef.current);
     setSelectedProjectIdx(null);
   };
 
@@ -251,38 +242,28 @@ export function WorkPage() {
                   left: `${t.x}px`,
                   top: `${t.y}px`,
                 }}
-                onMouseEnter={() => {
-                  if (isDraggingRef.current || modalOpenRef.current) return;
-                  if (hoverTimerRef.current !== null)
-                    window.clearTimeout(hoverTimerRef.current);
-                  hoverTimerRef.current = window.setTimeout(() => {
-                    if (!isDraggingRef.current && !modalOpenRef.current) {
-                      openDetail(t.projectIndex, true);
-                    }
-                  }, 380);
-                }}
-                onMouseLeave={() => {
-                  if (hoverTimerRef.current !== null)
-                    window.clearTimeout(hoverTimerRef.current);
-                }}
                 onClick={() => {
                   if (dragDistRef.current > 6) return;
-                  openDetail(t.projectIndex, false);
+                  openDetail(t.projectIndex);
                 }}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    openDetail(t.projectIndex, false);
+                    openDetail(t.projectIndex);
                   }
                 }}
                 className="grid-tile group absolute rounded-sm bg-surface-container-low border border-outline-variant hover:border-primary p-2 flex flex-col gap-1.5 transition-colors duration-state-change cursor-pointer shadow-lg"
               >
-                <div className="w-full flex-1 overflow-hidden rounded-sm bg-surface">
+                <div className="relative w-full flex-1 overflow-hidden rounded-sm bg-surface">
                   <SafeImage
                     src={t.project.primaryImage}
                     alt={t.project.shortTitle}
                     draggable={false}
-                    className="w-full h-full object-cover grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 group-focus-visible:grayscale-0 group-focus-visible:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out pointer-events-none"
+                    className="w-full h-full object-cover sepia-[0.45] saturate-[0.72] brightness-[0.68] contrast-[1.05] opacity-85 group-hover:sepia-0 group-hover:saturate-100 group-hover:brightness-100 group-hover:contrast-100 group-hover:opacity-100 group-focus-visible:sepia-0 group-focus-visible:saturate-100 group-focus-visible:brightness-100 group-focus-visible:contrast-100 group-focus-visible:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out pointer-events-none"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#1A1412]/55 via-[#29201D]/35 to-[#AC4422]/20 group-hover:opacity-0 group-focus-visible:opacity-0 transition-opacity duration-700 ease-out"
                   />
                 </div>
                 <div className="flex items-center justify-between px-0.5">
@@ -331,11 +312,18 @@ export function WorkPage() {
         >
           <div
             ref={cardRef}
-            onMouseLeave={() => {
-              if (openedByHover) closeDetail();
-            }}
-            className="w-full max-w-4xl rounded-sm bg-surface-container border border-outline-variant overflow-hidden grid grid-cols-1 md:grid-cols-12 shadow-2xl"
+            className="relative w-full max-w-4xl rounded-sm bg-surface-container border border-outline-variant overflow-hidden grid grid-cols-1 md:grid-cols-12 shadow-2xl"
           >
+            <button
+              type="button"
+              onClick={closeDetail}
+              aria-label="Close project details"
+              className="absolute top-3.5 right-3.5 z-10 inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high/90 backdrop-blur-sm border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                close
+              </span>
+            </button>
             {/* Left: Crisp Project Image */}
             <div className="md:col-span-6 bg-surface-container-low aspect-[4/5] md:aspect-auto md:min-h-[460px] overflow-hidden p-gutter-md">
               <SafeImage
