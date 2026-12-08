@@ -1,0 +1,1724 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanso® — Bobby Syakir | Product &amp; UI/UX Designer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2cb7ebfef2e97524===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB59C',
+        'on-primary': '#5C1900',
+        'primary-container': '#EC6938',
+        'on-primary-container': '#240700',
+        'secondary': '#E0C0B6',
+        'on-secondary': '#3B2D29',
+        'secondary-container': '#3A2B26',
+        'on-secondary-container': '#F5DED7',
+        'background': '#1A1412',
+        'on-background': '#F5EAE6',
+        'surface': '#1A1412',
+        'surface-dim': '#140F0E',
+        'surface-bright': '#342A27',
+        'surface-container-lowest': '#140F0E',
+        'surface-container-low': '#221B18',
+        'surface-container': '#29201D',
+        'surface-container-high': '#332824',
+        'surface-container-highest': '#3D312C',
+        'on-surface': '#F5EAE6',
+        'on-surface-variant': '#C9B7B0',
+        'outline': '#8C7A73',
+        'outline-variant': '#423530',
+        'inverse-surface': '#F5EAE6',
+        'inverse-on-surface': '#1A1412',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .orb-sphere {
+      background: radial-gradient(circle at 32% 28%, rgba(236, 105, 56, 0.22), rgba(44, 34, 30, 0.92) 48%, rgba(20, 15, 13, 0.98) 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 181, 156, 0.22), inset 0 -8px 16px rgba(0, 0, 0, 0.45), 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+    .orb-sphere:hover {
+      background: radial-gradient(circle at 32% 28%, rgba(236, 105, 56, 0.38), rgba(48, 36, 31, 0.96) 52%, rgba(22, 16, 14, 1) 100%);
+      box-shadow: inset 0 1px 2px rgba(255, 181, 156, 0.4), 0 0 22px rgba(236, 105, 56, 0.22);
+    }
+    @keyframes orbFloatA {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes orbFloatB {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(7px); }
+    }
+    .orb-float-a { animation: orbFloatA 4.4s ease-in-out infinite; }
+    .orb-float-b { animation: orbFloatB 5.2s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Top Navigation Shell -->
+    <header class="sticky top-0 z-50 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../portfolio-home/PortfolioHome.html" data-page-link class="font-headline text-title-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+          <span data-design-text-token="title-lg">Kanso®</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../portfolio-home/PortfolioHome.html" data-page-link class="text-label-lg text-on-surface border-b border-primary pb-0.5 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="../about/About.html" data-page-link class="text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">About</span>
+          </a>
+          <a href="../work/Work.html" data-page-link class="text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change inline-flex items-baseline gap-1">
+            <span data-design-text-token="label-lg">Work</span>
+            <span data-design-text-token="label-sm" class="text-label-sm text-primary tabular-nums">(12)</span>
+          </a>
+          <a href="../tech-stack/TechStack.html" data-page-link class="text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Tech Stack</span>
+          </a>
+          <a href="../contact/Contact.html" data-page-link class="text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../contact/Contact.html" data-page-link data-component-id="button-compact" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full bg-primary-container text-on-primary-container font-label font-medium hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="text-label-md">Let&#39;s Talk</span>
+          </a>
+          <button id="mobileMenuBtn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm bg-surface-container text-on-surface border border-outline-variant hover:border-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">drag_handle</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobileMenu" class="hidden md:hidden border-t border-outline-variant bg-surface-container-low px-gutter-md py-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="../portfolio-home/PortfolioHome.html" data-page-link class="py-2 text-label-lg text-primary"><span data-design-text-token="label-lg">Home</span></a>
+          <a href="../about/About.html" data-page-link class="py-2 text-label-lg text-on-surface"><span data-design-text-token="label-lg">About</span></a>
+          <a href="../work/Work.html" data-page-link class="py-2 text-label-lg text-on-surface"><span data-design-text-token="label-lg">Work (12)</span></a>
+          <a href="../tech-stack/TechStack.html" data-page-link class="py-2 text-label-lg text-on-surface"><span data-design-text-token="label-lg">Tech Stack</span></a>
+          <a href="../contact/Contact.html" data-page-link class="py-2 text-label-lg text-on-surface"><span data-design-text-token="label-lg">Contact</span></a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- HERO SECTION (Reference-Inspired Editorial Layout with Large Centered Faded Cutout) -->
+      <section id="hero" class="section relative z-10 border-b border-outline-variant bg-surface overflow-hidden">
+        <div class="section-inner max-w-7xl mx-auto px-gutter-md md:px-page-margin relative">
+
+          <!-- Subtle Vertical Hairlines (Desktop 3-Column) -->
+          <div aria-hidden="true" class="hidden lg:grid grid-cols-3 absolute inset-x-page-margin inset-y-0 pointer-events-none">
+            <div class="border-l border-r border-outline-variant opacity-40 relative">
+              <svg class="absolute -top-1.5 -left-1.5 w-3 h-3 text-outline" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.2"></path></svg>
+              <svg class="absolute -top-1.5 -right-1.5 w-3 h-3 text-outline" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.2"></path></svg>
+              <svg class="absolute -bottom-1.5 -left-1.5 w-3 h-3 text-outline" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.2"></path></svg>
+              <svg class="absolute -bottom-1.5 -right-1.5 w-3 h-3 text-outline" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.2"></path></svg>
+            </div>
+            <div class="border-r border-outline-variant opacity-40 relative">
+              <svg class="absolute -top-1.5 -right-1.5 w-3 h-3 text-outline" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.2"></path></svg>
+              <svg class="absolute -bottom-1.5 -right-1.5 w-3 h-3 text-outline" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.2"></path></svg>
+            </div>
+            <div class="border-r border-outline-variant opacity-40 relative">
+              <svg class="absolute -top-1.5 -right-1.5 w-3 h-3 text-outline" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.2"></path></svg>
+              <svg class="absolute -bottom-1.5 -right-1.5 w-3 h-3 text-outline" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.2"></path></svg>
+            </div>
+          </div>
+
+          <!-- Oversized Watermarked Name Across Upper Hero (Shifted Slightly Left + Kinetic Word Slide) -->
+          <div aria-hidden="true" class="hidden md:flex items-center justify-start absolute inset-x-0 top-8 pl-gutter-md md:pl-12 pointer-events-none select-none overflow-hidden opacity-75">
+            <div id="heroBgWordmark" class="flex items-center gap-6">
+              <span class="overflow-hidden inline-block">
+                <svg class="hero-bg-word h-36 lg:h-44 w-[480px] lg:w-[560px] text-surface-container-high block" viewBox="0 0 560 176" fill="currentColor">
+                  <text x="0" y="148" font-family="Alata, sans-serif" font-size="148" letter-spacing="10">BOBBY</text>
+                </svg>
+              </span>
+              <span class="overflow-hidden inline-block">
+                <svg class="hero-bg-word h-36 lg:h-44 w-[520px] lg:w-[620px] text-surface-container-high block" viewBox="0 0 620 176" fill="currentColor">
+                  <text x="0" y="148" font-family="Alata, sans-serif" font-size="148" letter-spacing="10">SYAKIR</text>
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Main Reference-Inspired Hero Grid -->
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-end pt-gutter-xl">
+
+            <!-- Left Column: Statement + Copyright + Bold Name (Overlaps Portrait on z-20) -->
+            <div class="relative z-20 lg:col-span-4 flex flex-col justify-between gap-gutter-xl lg:min-h-[580px] pb-gutter-xl">
+              <div class="flex flex-col gap-gutter-md lg:pt-section">
+                <div class="inline-flex items-center gap-2">
+                  <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-secondary-container text-on-secondary-container">
+                    <span class="material-symbols-outlined text-label-md text-primary" aria-hidden="true">asterisk</span>
+                    <span data-design-text-token="label-md" class="text-label-md">Available Q1 2026</span>
+                  </button>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant uppercase tracking-wide max-w-xs text-pretty">
+                  I design user-centered digital experiences that are simple, smart and impactful.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs lg:w-[140%]">
+                <span data-design-text-token="label-md" class="text-label-md text-primary tabular-nums">©2026</span>
+                <h1 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-on-surface tracking-tight uppercase">
+                  BOBBY SYAKIR
+                </h1>
+              </div>
+            </div>
+
+            <!-- Center Column: Zoomed-In Centered Cutout Portrait with Smooth Bottom Fade -->
+            <div class="lg:col-span-4 relative z-10 flex flex-col items-center lg:items-start justify-end lg:min-h-[600px] overflow-visible">
+              <div class="relative z-10 w-full max-w-md mx-auto lg:max-w-none lg:mx-0 lg:w-[148%] lg:left-1/2 lg:-translate-x-1/2 flex justify-center">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXPmJbCzAwRMLolI56kPZbY3V_SwkXCye0WIeH-b10he0lfPpyEWw9j6o1ACKkyxniDn_1e8sfFpZE2e2Tf6v1NSKNBDG6F93PFK1BzxeYAy69Dlid7Rh2Q-ANSd7GGfGQ7Wif9zP-e2LLgKRL8LyJwIsMXYWcs4s08nItXL5IAVDvJ2TRFs0X89krxs9llWc_Vau07ZQoSNzFLSzJkJsCPA3zMq3Te42JwOviB41eLkIbO24u" alt="Bobby Syakir — Product and UI/UX Designer" style="-webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 97%); mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 97%);" class="w-full h-auto object-contain object-top scale-110 lg:scale-125 origin-top select-none" data-stitch-original-src="00fe75f16cea81ec===../../images/bobby_cutout.png">
+                <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-surface via-surface/75 to-transparent"></div>
+              </div>
+            </div>
+
+            <!-- Right Column: Floating ZENTIX Preview Card + Let's Talk Card (z-20) -->
+            <div class="relative z-20 lg:col-span-4 flex flex-col justify-between gap-gutter-xl lg:min-h-[580px] pb-gutter-xl">
+              <div class="flex justify-end lg:pt-gutter-xl">
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" onclick="openProjectModal(&#39;zentix&#39;)" class="w-full max-w-xs rounded-sm bg-surface-container-high border border-outline-variant overflow-hidden flex flex-col hover:border-primary transition-colors duration-state-change cursor-pointer">
+                  <div class="aspect-[4/3] bg-surface-container-low overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTPXcVrmF5DrqylxeIyqYl8Rp7BP656HEGqNJrwYd5XBAVVuXIJioP2bF1mVydJVgEiUP1Ji8sTJtaPyFMMnYgrf36CnEE0kgowXbUVU5ZERB4--l3jnCr7JbZZFknXfzNxd_SUz81ZrJIqowvMFIoF90eSW5MIB_98fxxpgU4ycRgBZodHQlBa18Vqjr47mGSrLbr6kCTLBJLmsAJ-7gqkvXjMb3c7Slr0N5Ide5Gw_HuXGscW5-a" alt="Zentix modular hardware and web design preview" class="w-full h-full object-cover hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="075ce77f90b71dc6===../../images/project_zentix.jpg">
+                  </div>
+                  <header class="px-gutter-md py-gutter-sm flex items-center justify-between gap-2 bg-inverse-surface text-inverse-on-surface">
+                    <div class="flex items-center gap-1.5">
+                      <span class="material-symbols-outlined text-label-md text-primary-container" aria-hidden="true">asterisk</span>
+                      <h2 data-design-text-token="label-md" class="font-label text-label-md tracking-wide">ZENTIX</h2>
+                    </div>
+                    <span data-design-text-token="label-sm" class="text-label-sm opacity-80">/Web Design</span>
+                  </header>
+                </article>
+              </div>
+
+              <!-- Floating Let's Talk Widget -->
+              <div class="flex justify-end">
+                <a href="#contact" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="w-full max-w-xs rounded-sm bg-surface-container-lowest border border-outline-variant hover:border-primary p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change group">
+                  <div class="flex items-center gap-gutter-md min-w-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAxBQHaVDROR-Uw7rTalQenpWLZI4i7OgD-Drej_Jqtq3k_XmCKTw9swQc6squBlFAZx3A-7OHwlPe2y9SZbDqigExbY36f_1Jx93KRjjmGhCRCgPva2JaotLjkBjEIV2GSYfrMPyZ4sF14wpA_yOsnqQ5THtVXnKdPK9pGkwGisWQ-KNDyLJWjXkXCqLU5o4rq-LGOjuo-8Dqj9uE0UZ4SWwfMTh0OIekt5R0zoNqHYEmpkGxk0b_BgC4" alt="Bobby Syakir avatar" class="w-12 h-12 rounded-sm object-cover object-top shrink-0 border border-outline-variant" data-stitch-original-src="ecb76b47e1e4ab7f===../../images/bobby_studio_raw.jpg">
+                    <div class="flex flex-col min-w-0">
+                      <span data-design-text-token="label-sm" class="text-label-sm text-primary">Let&#39;s Talk</span>
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Bobby Syakir</span>
+                      <span data-design-text-token="label-md" class="text-label-md text-on-surface-variant">UI/UX Designer</span>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-sm bg-inverse-surface text-inverse-on-surface group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors duration-state-change shrink-0" aria-hidden="true">
+                    <span class="material-symbols-outlined text-title-md">north_east</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT ME (Standalone Pinned Section Above Featured Case Studies) -->
+      <section id="about" class="section relative z-20 bg-surface pt-gutter-xl pb-gutter-lg overflow-hidden">
+        <div class="section-inner">
+
+          <!-- About Me (Wide Centered Editorial + Top-Left Kinetic Word-Slide Overlay) -->
+          <div class="relative max-w-6xl w-full mx-auto px-gutter-md md:px-page-margin text-center flex flex-col items-center gap-gutter-lg py-gutter-xl">
+
+            <!-- Top-Left Background Overlay: Kinetic Word-by-Word Slide -->
+            <div aria-hidden="true" class="pointer-events-none select-none absolute top-0 left-gutter-md md:left-page-margin z-0 overflow-hidden opacity-55 max-w-xl">
+              <div id="aboutKineticOverlay" class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span class="overflow-hidden inline-block"><svg class="about-bg-word h-7 md:h-9 w-[124px] md:w-[152px] text-surface-container-high block" viewBox="0 0 152 36" fill="currentColor"><text x="0" y="28" font-family="Alata, sans-serif" font-size="26" letter-spacing="3">CLARITY</text></svg></span>
+                <span class="overflow-hidden inline-block"><svg class="about-bg-word h-7 md:h-9 w-20 md:w-24 text-surface-container-high block" viewBox="0 0 96 36" fill="currentColor"><text x="0" y="28" font-family="Alata, sans-serif" font-size="26" letter-spacing="3">FROM</text></svg></span>
+                <span class="overflow-hidden inline-block"><svg class="about-bg-word h-7 md:h-9 w-40 md:w-48 text-primary/30 block" viewBox="0 0 192 36" fill="currentColor"><text x="0" y="28" font-family="Alata, sans-serif" font-size="26" letter-spacing="3">INTERFACE</text></svg></span>
+                <span class="overflow-hidden inline-block"><svg class="about-bg-word h-7 md:h-9 w-10 md:w-12 text-surface-container-high block" viewBox="0 0 48 36" fill="currentColor"><text x="0" y="28" font-family="Alata, sans-serif" font-size="26" letter-spacing="3">TO</text></svg></span>
+                <span class="overflow-hidden inline-block"><svg class="about-bg-word h-7 md:h-9 w-[248px] md:w-[300px] text-primary/30 block" viewBox="0 0 300 36" fill="currentColor"><text x="0" y="28" font-family="Alata, sans-serif" font-size="26" letter-spacing="3">INFRASTRUCTURE.</text></svg></span>
+              </div>
+            </div>
+
+            <div class="relative z-10 inline-flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-primary animate-pulse" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="text-label-sm text-primary uppercase tracking-widest">About Me • 01</span>
+            </div>
+
+            <!-- Wide Multi-Line Editorial Bio Paragraphs -->
+            <div id="aboutParagraph" class="relative z-10 max-w-5xl w-full flex flex-col gap-gutter-md text-center">
+              <p class="kinetic-about-line font-body text-title-lg md:text-headline-md text-on-surface leading-relaxed text-pretty" data-design-text-token="headline-md">
+                I&#39;m Bobby Syakir — a Product Designer and Fullstack Engineer with over 7 years of hands-on experience shaping digital products from early-stage strategy and interactive prototypes to production-ready systems.
+              </p>
+              <p class="kinetic-about-line font-body text-body-lg text-on-surface-variant leading-relaxed text-pretty" data-design-text-token="body-lg">
+                Working at the intersection of editorial craft and modern web engineering, I partner with founders, hardware teams, and fintech innovators to turn complex workflows into calm, intuitive interfaces backed by scalable design tokens and resilient fullstack architecture.
+              </p>
+              <p class="kinetic-about-line font-body text-body-lg text-on-surface-variant/90 leading-relaxed text-pretty" data-design-text-token="body-lg">
+                Every pixel is intentional: whether refining micro-interactions in motion, structuring component kits, or shipping high-throughput APIs, my focus stays on clarity, speed, and measurable product impact.
+              </p>
+            </div>
+
+            <!-- Beautiful Experience Roadmap Button -->
+            <div class="relative z-10 about-fade-up pt-gutter-sm">
+              <button id="openExperienceModalBtn" type="button" class="group relative inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-surface-container border border-primary/50 hover:border-primary text-on-surface hover:bg-primary-container hover:text-on-primary-container transition-all duration-state-change shadow-lg">
+                <span class="material-symbols-outlined text-title-md text-primary group-hover:text-on-primary-container transition-colors duration-state-change" aria-hidden="true">route</span>
+                <span data-design-text-token="label-lg" class="text-label-lg font-medium tracking-wide">Experience Roadmap</span>
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-container/25 group-hover:bg-on-primary-container/15 text-primary group-hover:text-on-primary-container transition-colors duration-state-change" aria-hidden="true">
+                  <span class="material-symbols-outlined text-label-md">north_east</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SELECTED WORK / FULL-BLEED VERTICAL INFINITE BENTO GALLERY -->
+      <section id="work" class="section relative z-30 bg-surface py-gutter-xl overflow-hidden">
+        <div class="section-inner flex flex-col gap-gutter-lg">
+
+          <!-- Section Header (No Filter Chips) -->
+          <div class="max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="text-label-sm text-primary uppercase">Selected Work</span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Featured Case Studies
+            </h2>
+          </div>
+
+          <!-- Full-Bleed Edge-to-Edge Bento Gallery (2-Row Bento Grid, Vertical Infinite Auto-Scroll + Drag) -->
+          <div class="relative w-full">
+            <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-20 md:h-24 bg-gradient-to-b from-surface via-surface/65 to-transparent z-10"></div>
+            <div id="bentoGalleryViewport" aria-label="Selected work visual bento gallery" class="w-full h-[460px] md:h-[600px] overflow-y-auto no-scrollbar cursor-grab active:cursor-grabbing select-none">
+            <div id="bentoGalleryTrack" class="flex flex-col gap-2 w-full">
+
+              <!-- Primary 2-Row Bento Cluster (Cloned Vertically for Seamless Infinite Loop) -->
+              <div id="bentoClusterTemplate" class="grid grid-cols-2 md:grid-cols-12 gap-2 w-full shrink-0">
+
+                <!-- Row 1 (3 + 5 + 4 = 12 cols) -->
+                <button type="button" data-project="solis" aria-label="Open Solis Lighting Control case study" class="bento-tile group col-span-1 md:col-span-3 h-[210px] md:h-[280px] rounded-DEFAULT bg-surface-container-low border border-outline-variant hover:border-primary overflow-hidden transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZVW_rDs0117upud5_b0DQ15jy0g9ibSL35Y62Q5Uzc5NgdPz_JGtsQ9XxGXs2AsRuv3GO8wYcuHQ26HlH9UQiqvQ1F-A_j0heq8dWjuuSpPihIHflF-eWJkhm5cRqsDJlqdfgB9ILmTM65bzXA42nRy9i7W1tMlNnrvZaX-t-2PGexNBxg10iiUoLB2j7dKuwbEtX8HyU5EbWY0FwrmjkdbJ_WUc61FySbvpP2YZiRtLmE7EW" alt="Solis architectural lighting mobile app" draggable="false" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter pointer-events-none" data-stitch-original-src="9d458607e8b383cc===../../images/project_solis.jpg">
+                </button>
+
+                <button type="button" data-project="zentix" aria-label="Open Zentix Audio Configurator case study" class="bento-tile group col-span-1 md:col-span-5 h-[210px] md:h-[280px] rounded-DEFAULT bg-surface-container-low border border-outline-variant hover:border-primary overflow-hidden transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTPXcVrmF5DrqylxeIyqYl8Rp7BP656HEGqNJrwYd5XBAVVuXIJioP2bF1mVydJVgEiUP1Ji8sTJtaPyFMMnYgrf36CnEE0kgowXbUVU5ZERB4--l3jnCr7JbZZFknXfzNxd_SUz81ZrJIqowvMFIoF90eSW5MIB_98fxxpgU4ycRgBZodHQlBa18Vqjr47mGSrLbr6kCTLBJLmsAJ-7gqkvXjMb3c7Slr0N5Ide5Gw_HuXGscW5-a" alt="Zentix modular synthesizer web configurator" draggable="false" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter pointer-events-none" data-stitch-original-src="075ce77f90b71dc6===../../images/project_zentix.jpg">
+                </button>
+
+                <button type="button" data-project="aura" aria-label="Open Aura Spatial Audio case study" class="bento-tile group col-span-2 md:col-span-4 h-[210px] md:h-[280px] rounded-DEFAULT bg-surface-container-low border border-outline-variant hover:border-primary overflow-hidden transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDUZgaYMCSqXULRMAmVCCy-FsB3cMI24dXAwJ4igDQLEW6Hbp85jmSKuB_YXYgZ_nNm_D6NtkJg-XzVGKGfo88x_MQGxka-pucEomwG6VjHgGLfwfiQtqoj8HOTThbvlX-QzBe-KnxicHOCOW556qyL0e5HQPO1O_haH08WDLjGD_cs_J2KSCtC5gSBr-xY5x659nAG8UiLpysrvDPrs1GDdTVmXzD8YpJUz79WELvJDgG1ToU" alt="Aura spatial audio mobile equalizer UI" draggable="false" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter pointer-events-none" data-stitch-original-src="a1610ee812be82e7===../../images/project_aura.jpg">
+                </button>
+
+                <!-- Row 2 (4 + 5 + 3 = 12 cols) -->
+                <button type="button" data-project="forma" aria-label="Open Forma Design System case study" class="bento-tile group col-span-1 md:col-span-4 h-[210px] md:h-[280px] rounded-DEFAULT bg-surface-container-low border border-outline-variant hover:border-primary overflow-hidden transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDfntqL1G2Xkih-pYQvxuHkDDeA5t8ArpgZ7Z8l95s6Y7fHkYI41N_6ocZmnckgE3BMybvBu4s30im9T08BXVMYLQah0bwEZauwUXxp_-0Ecx_31K8HuemNAaEbfYPa2IUM9GxJQ5ivl1BD9qRDpKzj-tve2pnqiOSZqFQZkgarmPPHCmGCvaQD9mqQV57ESFE3X8Nfa0qmG_qmh2lUpzKLy1gz7rvpLEr9JAc5Hc5E2U2vbDE8eA" alt="Forma editorial design system interface" draggable="false" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter pointer-events-none" data-stitch-original-src="4a10ee9994135c44===../../images/project_forma.jpg">
+                </button>
+
+                <button type="button" data-project="kinetik" aria-label="Open Kinetik Treasury Workspace case study" class="bento-tile group col-span-1 md:col-span-5 h-[210px] md:h-[280px] rounded-DEFAULT bg-surface-container-low border border-outline-variant hover:border-primary overflow-hidden transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAt7PAWvghiIaVqs1HEv2w2ZSmn9ZEDoGu6uAcmHpn7VYu6yWMndQUo-UrG_6ihOxANvVIOd9o2VNOyTZ7IzoJASzc0Avdhl-zlOikV7UPJsvLMYd4UrqI_VZCaYbTb5YzaEcHVCi7XqfE-P5gfbxzFdlYhRqCkP0KUqtq0flzYXfbCmQOlDgfqojwN4EUY0CP6EN4pOUypfzhlbtyHoAtcbRbr0JQfrD_mz_NVD8jVd6WhNfFJ0JbK0w" alt="Kinetik financial analytics workspace" draggable="false" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter pointer-events-none" data-stitch-original-src="4e97eb8ffda357d4===../../images/project_kinetik.jpg">
+                </button>
+
+                <button type="button" data-project="monolith" aria-label="Open Monolith Living Atelier case study" class="bento-tile group col-span-2 md:col-span-3 h-[210px] md:h-[280px] rounded-DEFAULT bg-surface-container-low border border-outline-variant hover:border-primary overflow-hidden transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBCIcFZEhs7OjVGk8dMbFBog_D_0M-L7BAnVpi6SFGh5zhJ1cS3qzbzVpMP9CPSsgsYe9ClEo2eY0X-VSCXMj-xhPN7dKXknh9ctpnyAQhB0i_Cg4z1l2SAyYz6QJy2lz0ptFWDZzoifB8HGXhIjn602Zr3mcexxk-JJKkFiHq50loH295bRpEdG9VoTxReIZIhtW3461l727INZf5wl3S8hoNHWERnh_wzR4js_VryV00m3lae9-uAL_4" alt="Monolith furniture editorial storefront" draggable="false" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter pointer-events-none" data-stitch-original-src="58096cdae4c2fd4e===../../images/project_monolith.jpg">
+                </button>
+
+              </div>
+
+            </div>
+            <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-20 md:h-24 bg-gradient-to-t from-surface via-surface/65 to-transparent z-10"></div>
+          </div>
+
+        </div>
+      </div></section>
+
+      <!-- FULLSTACK TECH STACK -->
+      <section id="tech-stack" class="section relative z-40 bg-surface pt-section pb-section overflow-hidden">
+        <div class="section-inner flex flex-col gap-gutter-lg">
+
+          <!-- Fullstack Tech Stack — Centerpiece 3D Particle Orb + Kinetic Typography -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin pt-gutter-lg flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="text-label-sm text-primary uppercase">Tech Stack</span>
+                <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                  Modern Fullstack Ecosystem
+                </h3>
+              </div>
+              <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant uppercase">Hover Orb to Cycle Stack</span>
+            </div>
+
+            <!-- Interactive Particle Orb Stage (No Border, Seamless Surface Fade) -->
+            <div id="techOrbStage" class="w-full relative overflow-hidden bg-gradient-to-b from-surface via-surface-dim to-surface py-gutter-xl md:py-gutter-xl flex flex-col items-center justify-center">
+              <!-- Top-Left Background Overlay: Kinetic Word-by-Word Slide (Matches About Me) -->
+              <div aria-hidden="true" class="pointer-events-none select-none absolute top-4 left-gutter-md md:top-6 md:left-page-margin z-0 overflow-hidden opacity-55 max-w-xl">
+                <div id="kineticBgTicker" class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span class="overflow-hidden inline-block"><svg class="tech-bg-word h-7 md:h-9 w-28 md:w-32 text-surface-container-high block" viewBox="0 0 128 36" fill="currentColor"><text x="0" y="28" font-family="Alata, sans-serif" font-size="26" letter-spacing="3">REACT</text></svg></span>
+                  <span class="overflow-hidden inline-block"><svg class="tech-bg-word h-7 md:h-9 w-36 md:w-44 text-primary/30 block" viewBox="0 0 176 36" fill="currentColor"><text x="0" y="28" font-family="Alata, sans-serif" font-size="26" letter-spacing="3">NEXT.JS</text></svg></span>
+                  <span class="overflow-hidden inline-block"><svg class="tech-bg-word h-7 md:h-9 w-48 md:w-56 text-surface-container-high block" viewBox="0 0 224 36" fill="currentColor"><text x="0" y="28" font-family="Alata, sans-serif" font-size="26" letter-spacing="3">TYPESCRIPT</text></svg></span>
+                  <span class="overflow-hidden inline-block"><svg class="tech-bg-word h-7 md:h-9 w-36 md:w-44 text-primary/30 block" viewBox="0 0 176 36" fill="currentColor"><text x="0" y="28" font-family="Alata, sans-serif" font-size="26" letter-spacing="3">NODE.JS</text></svg></span>
+                </div>
+              </div>
+
+              <!-- Centered Orb + Overlapping Kinetic Typography Wrapper -->
+              <div class="relative z-10 max-w-4xl w-full mx-auto px-gutter-md flex items-center justify-center">
+                <div class="relative flex items-center justify-center">
+                  <!-- 3D Dotted Particle Sphere Canvas -->
+                  <canvas id="techParticleCanvas" width="460" height="460" aria-label="Interactive 3D particle orb displaying fullstack technologies" class="w-[300px] h-[300px] sm:w-[380px] sm:h-[380px] md:w-[440px] md:h-[440px] cursor-pointer block"></canvas>
+
+                  <!-- Kinetic Typography Slightly Overlapping Lower-Left Edge of Particle Orb -->
+                  <div class="pointer-events-none select-none absolute -left-2 sm:-left-10 md:-left-20 bottom-6 sm:bottom-10 z-20 flex flex-col gap-1">
+                    <span id="kineticTechRole" data-design-text-token="label-sm" class="text-label-sm text-primary uppercase tracking-widest bg-surface-dim/90 px-2 py-0.5 rounded-sm w-fit">
+                      01 / 12 • Frontend Library
+                    </span>
+                    <div class="overflow-hidden">
+                      <h4 id="kineticTechName" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-on-surface uppercase leading-none tracking-tight">
+                        REACT
+                      </h4>
+                    </div>
+                  </div>
+
+                  <!-- Kinetic Micro-Caption Overlapping Upper-Right Edge of Particle Orb -->
+                  <div class="pointer-events-none select-none hidden sm:flex flex-col items-end gap-0.5 absolute -right-8 md:-right-16 top-8 md:top-12 z-20 text-right">
+                    <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant uppercase">Fullstack Core</span>
+                    <span id="kineticTechSub" data-design-text-token="label-md" class="text-label-md text-primary">UI Architecture</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Minimal Stack Selector Pills -->
+              <div id="techOrbPills" class="relative z-20 max-w-4xl w-full mx-auto px-gutter-md pt-gutter-lg flex flex-wrap items-center justify-center gap-1.5"></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CONTACT CTA -->
+      <section id="contact" class="section relative z-50 bg-surface py-section">
+        <div class="section-inner max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+          <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl md:p-section flex flex-col md:flex-row md:items-center justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-md max-w-xl">
+              <span data-design-text-token="label-sm" class="text-label-sm text-primary uppercase">Start a Conversation</span>
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+                Let&#39;s build your next digital product.
+              </h2>
+              <p data-design-text-token="body-lg" class="text-body-lg text-on-surface-variant text-pretty">
+                Currently booking select web and product design partnerships for Q1–Q2 2026.
+              </p>
+            </div>
+
+            <div class="flex flex-col items-start md:items-end gap-gutter-md shrink-0">
+              <a href="mailto:hello@bobby.design" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-primary-container text-on-primary-container font-label font-medium hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Start a Project</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+              </a>
+              <button id="copyEmailBtn" type="button" class="inline-flex items-center gap-2 text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
+                <span id="copyEmailLabel" data-design-text-token="label-md">hello@bobby.design</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-variant bg-surface-dim py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Kanso®</span>
+          <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant tabular-nums">©2026 Bobby Syakir</span>
+        </div>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#work" class="text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Dribbble</a>
+          <a href="#work" class="text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">LinkedIn</a>
+          <a href="#work" class="text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">GitHub</a>
+          <a href="#work" class="text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">X</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Minimalist GSAP Project Details Modal -->
+  <div id="projectModal" class="hidden fixed inset-0 z-[60] bg-surface-dim/90 backdrop-blur-sm flex items-center justify-center p-gutter-md overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="projectModalCard" class="w-full max-w-2xl rounded-lg bg-surface-container border border-outline-variant overflow-hidden flex flex-col my-auto shadow-2xl">
+      <!-- Minimalist Header -->
+      <div class="px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="modalTag" data-design-text-token="label-sm" class="text-label-sm text-primary uppercase truncate">/Web Design • Hardware</span>
+          <span class="text-outline-variant" aria-hidden="true">•</span>
+          <span id="modalYear" data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant tabular-nums shrink-0">2026</span>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="Close project preview" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Horizontal Scroll Card Image Gallery -->
+      <div class="pb-gutter-xs">
+        <div id="modalGalleryTrack" aria-label="Project preview gallery" class="flex gap-2 px-gutter-lg overflow-x-auto no-scrollbar snap-x snap-mandatory cursor-grab active:cursor-grabbing select-none"></div>
+      </div>
+
+      <!-- Minimalist Details -->
+      <div id="modalDetailsBody" class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1.5">
+          <h3 id="modalTitle" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+            Zentix Audio Configurator
+          </h3>
+          <p id="modalDesc" data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty max-w-xl">
+            Interactive modular hardware showcase and customizer.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+          <span id="modalClientRole" data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant">Zentix Labs • Lead UI/UX</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="stepProjectModal(-1)" class="px-3.5 py-1 rounded-full border border-outline-variant bg-surface-container-low text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change">Prev</button>
+            <button type="button" onclick="stepProjectModal(1)" class="px-3.5 py-1 rounded-full border border-outline-variant bg-surface-container-low text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimalist GSAP Experience Roadmap Modal -->
+  <div id="experienceModal" class="hidden fixed inset-0 z-[60] bg-surface-dim/90 backdrop-blur-sm flex items-center justify-center p-gutter-md overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="expModalTitle">
+    <div id="experienceModalCard" class="w-full max-w-2xl rounded-lg bg-surface-container border border-outline-variant overflow-hidden flex flex-col my-auto shadow-2xl">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="text-label-sm text-primary uppercase tracking-widest">Career Roadmap • 2019 — 2026</span>
+        </div>
+        <button id="closeExperienceModalBtn" type="button" aria-label="Close experience roadmap" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-1">
+          <h3 id="expModalTitle" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+            Experience Timeline
+          </h3>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">
+            A 7-year progression across UI/UX craft, design systems, and fullstack product engineering.
+          </p>
+        </div>
+
+        <!-- Simple Vertical Roadmap -->
+        <div class="relative pl-6 border-l border-outline-variant flex flex-col gap-gutter-lg">
+          <div class="exp-roadmap-step relative flex flex-col gap-1.5">
+            <span aria-hidden="true" class="absolute -left-[29px] top-1 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-surface-container"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Product &amp; Fullstack Engineer</span>
+              <span data-design-text-token="label-sm" class="text-label-sm text-primary tabular-nums">2024 — Present</span>
+            </div>
+            <span data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Kanso® Studio</span>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">
+              Architecting editorial web experiences, interactive 3D interfaces, and production Next.js &amp; Go platforms.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-label-sm text-on-surface-variant">Next.js</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-label-sm text-on-surface-variant">GSAP</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-label-sm text-on-surface-variant">Go</span>
+            </div>
+          </div>
+
+          <div class="exp-roadmap-step relative flex flex-col gap-1.5">
+            <span aria-hidden="true" class="absolute -left-[29px] top-1 w-2.5 h-2.5 rounded-full bg-outline-variant ring-4 ring-surface-container"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Lead Product Engineer</span>
+              <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant tabular-nums">2021 — 2024</span>
+            </div>
+            <span data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Kinetik Financial</span>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">
+              Led multi-currency treasury UI systems, real-time WebSocket data grids, and design token pipelines.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-label-sm text-on-surface-variant">React</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-label-sm text-on-surface-variant">TypeScript</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-label-sm text-on-surface-variant">PostgreSQL</span>
+            </div>
+          </div>
+
+          <div class="exp-roadmap-step relative flex flex-col gap-1.5">
+            <span aria-hidden="true" class="absolute -left-[29px] top-1 w-2.5 h-2.5 rounded-full bg-outline-variant ring-4 ring-surface-container"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Fullstack &amp; UI/UX Developer</span>
+              <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant tabular-nums">2019 — 2021</span>
+            </div>
+            <span data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Vektor Digital Labs</span>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">
+              Built high-conversion SaaS dashboards, GraphQL APIs, and containerized cloud deployments.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-label-sm text-on-surface-variant">Node.js</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-label-sm text-on-surface-variant">GraphQL</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-label-sm text-on-surface-variant">Docker</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="075ce77f90b71dc6===../../images/project_zentix.jpg|||a1610ee812be82e7===../../images/project_aura.jpg|||4a10ee9994135c44===../../images/project_forma.jpg|||4e97eb8ffda357d4===../../images/project_kinetik.jpg|||4e97eb8ffda357d4===../../images/project_kinetik.jpg|||4a10ee9994135c44===../../images/project_forma.jpg|||075ce77f90b71dc6===../../images/project_zentix.jpg|||9d458607e8b383cc===../../images/project_solis.jpg|||9d458607e8b383cc===../../images/project_solis.jpg|||a1610ee812be82e7===../../images/project_aura.jpg|||58096cdae4c2fd4e===../../images/project_monolith.jpg|||075ce77f90b71dc6===../../images/project_zentix.jpg|||58096cdae4c2fd4e===../../images/project_monolith.jpg|||4a10ee9994135c44===../../images/project_forma.jpg|||9d458607e8b383cc===../../images/project_solis.jpg|||a1610ee812be82e7===../../images/project_aura.jpg|||a1610ee812be82e7===../../images/project_aura.jpg|||9d458607e8b383cc===../../images/project_solis.jpg|||075ce77f90b71dc6===../../images/project_zentix.jpg|||4a10ee9994135c44===../../images/project_forma.jpg|||4a10ee9994135c44===../../images/project_forma.jpg|||4e97eb8ffda357d4===../../images/project_kinetik.jpg|||58096cdae4c2fd4e===../../images/project_monolith.jpg|||075ce77f90b71dc6===../../images/project_zentix.jpg">
+    const projectOrder = ['zentix', 'kinetik', 'solis', 'monolith', 'aura', 'forma'];
+    let activeProjectKey = 'zentix';
+    const projectsData = {
+      zentix: {
+        title: "Zentix Audio Configurator",
+        tag: "/Web Design • Hardware",
+        year: "2026",
+        images: [
+          "https://lh3.googleusercontent.com/aida/ALJJyrDTPXcVrmF5DrqylxeIyqYl8Rp7BP656HEGqNJrwYd5XBAVVuXIJioP2bF1mVydJVgEiUP1Ji8sTJtaPyFMMnYgrf36CnEE0kgowXbUVU5ZERB4--l3jnCr7JbZZFknXfzNxd_SUz81ZrJIqowvMFIoF90eSW5MIB_98fxxpgU4ycRgBZodHQlBa18Vqjr47mGSrLbr6kCTLBJLmsAJ-7gqkvXjMb3c7Slr0N5Ide5Gw_HuXGscW5-a",
+          "https://lh3.googleusercontent.com/aida/ALJJyrDUZgaYMCSqXULRMAmVCCy-FsB3cMI24dXAwJ4igDQLEW6Hbp85jmSKuB_YXYgZ_nNm_D6NtkJg-XzVGKGfo88x_MQGxka-pucEomwG6VjHgGLfwfiQtqoj8HOTThbvlX-QzBe-KnxicHOCOW556qyL0e5HQPO1O_haH08WDLjGD_cs_J2KSCtC5gSBr-xY5x659nAG8UiLpysrvDPrs1GDdTVmXzD8YpJUz79WELvJDgG1ToU",
+          "https://lh3.googleusercontent.com/aida/ALJJyrDfntqL1G2Xkih-pYQvxuHkDDeA5t8ArpgZ7Z8l95s6Y7fHkYI41N_6ocZmnckgE3BMybvBu4s30im9T08BXVMYLQah0bwEZauwUXxp_-0Ecx_31K8HuemNAaEbfYPa2IUM9GxJQ5ivl1BD9qRDpKzj-tve2pnqiOSZqFQZkgarmPPHCmGCvaQD9mqQV57ESFE3X8Nfa0qmG_qmh2lUpzKLy1gz7rvpLEr9JAc5Hc5E2U2vbDE8eA",
+          "https://lh3.googleusercontent.com/aida/ALJJyrAt7PAWvghiIaVqs1HEv2w2ZSmn9ZEDoGu6uAcmHpn7VYu6yWMndQUo-UrG_6ihOxANvVIOd9o2VNOyTZ7IzoJASzc0Avdhl-zlOikV7UPJsvLMYd4UrqI_VZCaYbTb5YzaEcHVCi7XqfE-P5gfbxzFdlYhRqCkP0KUqtq0flzYXfbCmQOlDgfqojwN4EUY0CP6EN4pOUypfzhlbtyHoAtcbRbr0JQfrD_mz_NVD8jVd6WhNfFJ0JbK0w"
+        ],
+        desc: "Interactive modular hardware showcase and customizer allowing musicians to preview anodized finishes, knob layouts, and signal routing before ordering.",
+        client: "Zentix Labs",
+        role: "Lead UI/UX",
+        outcome: "+38% Pre-orders",
+        deliverables: ["UX Architecture", "Configurator UI", "Design Tokens"]
+      },
+      kinetik: {
+        title: "Kinetik Treasury Workspace",
+        tag: "/Product UI • Fintech",
+        year: "2026",
+        images: [
+          "https://lh3.googleusercontent.com/aida/ALJJyrAt7PAWvghiIaVqs1HEv2w2ZSmn9ZEDoGu6uAcmHpn7VYu6yWMndQUo-UrG_6ihOxANvVIOd9o2VNOyTZ7IzoJASzc0Avdhl-zlOikV7UPJsvLMYd4UrqI_VZCaYbTb5YzaEcHVCi7XqfE-P5gfbxzFdlYhRqCkP0KUqtq0flzYXfbCmQOlDgfqojwN4EUY0CP6EN4pOUypfzhlbtyHoAtcbRbr0JQfrD_mz_NVD8jVd6WhNfFJ0JbK0w",
+          "https://lh3.googleusercontent.com/aida/ALJJyrDfntqL1G2Xkih-pYQvxuHkDDeA5t8ArpgZ7Z8l95s6Y7fHkYI41N_6ocZmnckgE3BMybvBu4s30im9T08BXVMYLQah0bwEZauwUXxp_-0Ecx_31K8HuemNAaEbfYPa2IUM9GxJQ5ivl1BD9qRDpKzj-tve2pnqiOSZqFQZkgarmPPHCmGCvaQD9mqQV57ESFE3X8Nfa0qmG_qmh2lUpzKLy1gz7rvpLEr9JAc5Hc5E2U2vbDE8eA",
+          "https://lh3.googleusercontent.com/aida/ALJJyrDTPXcVrmF5DrqylxeIyqYl8Rp7BP656HEGqNJrwYd5XBAVVuXIJioP2bF1mVydJVgEiUP1Ji8sTJtaPyFMMnYgrf36CnEE0kgowXbUVU5ZERB4--l3jnCr7JbZZFknXfzNxd_SUz81ZrJIqowvMFIoF90eSW5MIB_98fxxpgU4ycRgBZodHQlBa18Vqjr47mGSrLbr6kCTLBJLmsAJ-7gqkvXjMb3c7Slr0N5Ide5Gw_HuXGscW5-a",
+          "https://lh3.googleusercontent.com/aida/ALJJyrCZVW_rDs0117upud5_b0DQ15jy0g9ibSL35Y62Q5Uzc5NgdPz_JGtsQ9XxGXs2AsRuv3GO8wYcuHQ26HlH9UQiqvQ1F-A_j0heq8dWjuuSpPihIHflF-eWJkhm5cRqsDJlqdfgB9ILmTM65bzXA42nRy9i7W1tMlNnrvZaX-t-2PGexNBxg10iiUoLB2j7dKuwbEtX8HyU5EbWY0FwrmjkdbJ_WUc61FySbvpP2YZiRtLmE7EW"
+        ],
+        desc: "Multi-currency cashflow dashboard and approval engine designed for finance teams, cutting daily reconciliation time by 42%.",
+        client: "Kinetik Financial",
+        role: "Lead Product",
+        outcome: "-42% Task Time",
+        deliverables: ["Product Strategy", "Design System", "Data Viz"]
+      },
+      solis: {
+        title: "Solis Lighting Control",
+        tag: "/Mobile App • IoT",
+        year: "2025",
+        images: [
+          "https://lh3.googleusercontent.com/aida/ALJJyrCZVW_rDs0117upud5_b0DQ15jy0g9ibSL35Y62Q5Uzc5NgdPz_JGtsQ9XxGXs2AsRuv3GO8wYcuHQ26HlH9UQiqvQ1F-A_j0heq8dWjuuSpPihIHflF-eWJkhm5cRqsDJlqdfgB9ILmTM65bzXA42nRy9i7W1tMlNnrvZaX-t-2PGexNBxg10iiUoLB2j7dKuwbEtX8HyU5EbWY0FwrmjkdbJ_WUc61FySbvpP2YZiRtLmE7EW",
+          "https://lh3.googleusercontent.com/aida/ALJJyrDUZgaYMCSqXULRMAmVCCy-FsB3cMI24dXAwJ4igDQLEW6Hbp85jmSKuB_YXYgZ_nNm_D6NtkJg-XzVGKGfo88x_MQGxka-pucEomwG6VjHgGLfwfiQtqoj8HOTThbvlX-QzBe-KnxicHOCOW556qyL0e5HQPO1O_haH08WDLjGD_cs_J2KSCtC5gSBr-xY5x659nAG8UiLpysrvDPrs1GDdTVmXzD8YpJUz79WELvJDgG1ToU",
+          "https://lh3.googleusercontent.com/aida/ALJJyrBCIcFZEhs7OjVGk8dMbFBog_D_0M-L7BAnVpi6SFGh5zhJ1cS3qzbzVpMP9CPSsgsYe9ClEo2eY0X-VSCXMj-xhPN7dKXknh9ctpnyAQhB0i_Cg4z1l2SAyYz6QJy2lz0ptFWDZzoifB8HGXhIjn602Zr3mcexxk-JJKkFiHq50loH295bRpEdG9VoTxReIZIhtW3461l727INZf5wl3S8hoNHWERnh_wzR4js_VryV00m3lae9-uAL_4",
+          "https://lh3.googleusercontent.com/aida/ALJJyrDTPXcVrmF5DrqylxeIyqYl8Rp7BP656HEGqNJrwYd5XBAVVuXIJioP2bF1mVydJVgEiUP1Ji8sTJtaPyFMMnYgrf36CnEE0kgowXbUVU5ZERB4--l3jnCr7JbZZFknXfzNxd_SUz81ZrJIqowvMFIoF90eSW5MIB_98fxxpgU4ycRgBZodHQlBa18Vqjr47mGSrLbr6kCTLBJLmsAJ-7gqkvXjMb3c7Slr0N5Ide5Gw_HuXGscW5-a"
+        ],
+        desc: "Tactile circadian scene controller for architectural studios with gesture-based dimming and room presets.",
+        client: "Solis Architectural",
+        role: "Mobile Designer",
+        outcome: "4.9★ Rating",
+        deliverables: ["iOS & Android UI", "Gesture Prototype", "IoT Pairing"]
+      },
+      monolith: {
+        title: "Monolith Living Atelier",
+        tag: "/Web Design • E-Commerce",
+        year: "2025",
+        images: [
+          "https://lh3.googleusercontent.com/aida/ALJJyrBCIcFZEhs7OjVGk8dMbFBog_D_0M-L7BAnVpi6SFGh5zhJ1cS3qzbzVpMP9CPSsgsYe9ClEo2eY0X-VSCXMj-xhPN7dKXknh9ctpnyAQhB0i_Cg4z1l2SAyYz6QJy2lz0ptFWDZzoifB8HGXhIjn602Zr3mcexxk-JJKkFiHq50loH295bRpEdG9VoTxReIZIhtW3461l727INZf5wl3S8hoNHWERnh_wzR4js_VryV00m3lae9-uAL_4",
+          "https://lh3.googleusercontent.com/aida/ALJJyrDfntqL1G2Xkih-pYQvxuHkDDeA5t8ArpgZ7Z8l95s6Y7fHkYI41N_6ocZmnckgE3BMybvBu4s30im9T08BXVMYLQah0bwEZauwUXxp_-0Ecx_31K8HuemNAaEbfYPa2IUM9GxJQ5ivl1BD9qRDpKzj-tve2pnqiOSZqFQZkgarmPPHCmGCvaQD9mqQV57ESFE3X8Nfa0qmG_qmh2lUpzKLy1gz7rvpLEr9JAc5Hc5E2U2vbDE8eA",
+          "https://lh3.googleusercontent.com/aida/ALJJyrCZVW_rDs0117upud5_b0DQ15jy0g9ibSL35Y62Q5Uzc5NgdPz_JGtsQ9XxGXs2AsRuv3GO8wYcuHQ26HlH9UQiqvQ1F-A_j0heq8dWjuuSpPihIHflF-eWJkhm5cRqsDJlqdfgB9ILmTM65bzXA42nRy9i7W1tMlNnrvZaX-t-2PGexNBxg10iiUoLB2j7dKuwbEtX8HyU5EbWY0FwrmjkdbJ_WUc61FySbvpP2YZiRtLmE7EW",
+          "https://lh3.googleusercontent.com/aida/ALJJyrDUZgaYMCSqXULRMAmVCCy-FsB3cMI24dXAwJ4igDQLEW6Hbp85jmSKuB_YXYgZ_nNm_D6NtkJg-XzVGKGfo88x_MQGxka-pucEomwG6VjHgGLfwfiQtqoj8HOTThbvlX-QzBe-KnxicHOCOW556qyL0e5HQPO1O_haH08WDLjGD_cs_J2KSCtC5gSBr-xY5x659nAG8UiLpysrvDPrs1GDdTVmXzD8YpJUz79WELvJDgG1ToU"
+        ],
+        desc: "Editorial lookbook and bespoke stone/timber material selector built for an architectural furniture house.",
+        client: "Monolith Atelier",
+        role: "Art Direction",
+        outcome: "2.4× Depth",
+        deliverables: ["Editorial Web", "Material Selector", "Storefront"]
+      },
+      aura: {
+        title: "Aura Spatial Equalizer",
+        tag: "/Mobile App • Audio",
+        year: "2026",
+        images: [
+          "https://lh3.googleusercontent.com/aida/ALJJyrDUZgaYMCSqXULRMAmVCCy-FsB3cMI24dXAwJ4igDQLEW6Hbp85jmSKuB_YXYgZ_nNm_D6NtkJg-XzVGKGfo88x_MQGxka-pucEomwG6VjHgGLfwfiQtqoj8HOTThbvlX-QzBe-KnxicHOCOW556qyL0e5HQPO1O_haH08WDLjGD_cs_J2KSCtC5gSBr-xY5x659nAG8UiLpysrvDPrs1GDdTVmXzD8YpJUz79WELvJDgG1ToU",
+          "https://lh3.googleusercontent.com/aida/ALJJyrCZVW_rDs0117upud5_b0DQ15jy0g9ibSL35Y62Q5Uzc5NgdPz_JGtsQ9XxGXs2AsRuv3GO8wYcuHQ26HlH9UQiqvQ1F-A_j0heq8dWjuuSpPihIHflF-eWJkhm5cRqsDJlqdfgB9ILmTM65bzXA42nRy9i7W1tMlNnrvZaX-t-2PGexNBxg10iiUoLB2j7dKuwbEtX8HyU5EbWY0FwrmjkdbJ_WUc61FySbvpP2YZiRtLmE7EW",
+          "https://lh3.googleusercontent.com/aida/ALJJyrDTPXcVrmF5DrqylxeIyqYl8Rp7BP656HEGqNJrwYd5XBAVVuXIJioP2bF1mVydJVgEiUP1Ji8sTJtaPyFMMnYgrf36CnEE0kgowXbUVU5ZERB4--l3jnCr7JbZZFknXfzNxd_SUz81ZrJIqowvMFIoF90eSW5MIB_98fxxpgU4ycRgBZodHQlBa18Vqjr47mGSrLbr6kCTLBJLmsAJ-7gqkvXjMb3c7Slr0N5Ide5Gw_HuXGscW5-a",
+          "https://lh3.googleusercontent.com/aida/ALJJyrDfntqL1G2Xkih-pYQvxuHkDDeA5t8ArpgZ7Z8l95s6Y7fHkYI41N_6ocZmnckgE3BMybvBu4s30im9T08BXVMYLQah0bwEZauwUXxp_-0Ecx_31K8HuemNAaEbfYPa2IUM9GxJQ5ivl1BD9qRDpKzj-tve2pnqiOSZqFQZkgarmPPHCmGCvaQD9mqQV57ESFE3X8Nfa0qmG_qmh2lUpzKLy1gz7rvpLEr9JAc5Hc5E2U2vbDE8eA"
+        ],
+        desc: "Spatial room-calibration and tactile acoustic equalizer mobile app crafted for hi-fi studio monitors.",
+        client: "Aura Acoustics",
+        role: "Product Designer",
+        outcome: "94% Retention",
+        deliverables: ["iOS UI", "Motion System", "Audio Controls"]
+      },
+      forma: {
+        title: "Forma Design Token Studio",
+        tag: "/Design System • Tooling",
+        year: "2025",
+        images: [
+          "https://lh3.googleusercontent.com/aida/ALJJyrDfntqL1G2Xkih-pYQvxuHkDDeA5t8ArpgZ7Z8l95s6Y7fHkYI41N_6ocZmnckgE3BMybvBu4s30im9T08BXVMYLQah0bwEZauwUXxp_-0Ecx_31K8HuemNAaEbfYPa2IUM9GxJQ5ivl1BD9qRDpKzj-tve2pnqiOSZqFQZkgarmPPHCmGCvaQD9mqQV57ESFE3X8Nfa0qmG_qmh2lUpzKLy1gz7rvpLEr9JAc5Hc5E2U2vbDE8eA",
+          "https://lh3.googleusercontent.com/aida/ALJJyrAt7PAWvghiIaVqs1HEv2w2ZSmn9ZEDoGu6uAcmHpn7VYu6yWMndQUo-UrG_6ihOxANvVIOd9o2VNOyTZ7IzoJASzc0Avdhl-zlOikV7UPJsvLMYd4UrqI_VZCaYbTb5YzaEcHVCi7XqfE-P5gfbxzFdlYhRqCkP0KUqtq0flzYXfbCmQOlDgfqojwN4EUY0CP6EN4pOUypfzhlbtyHoAtcbRbr0JQfrD_mz_NVD8jVd6WhNfFJ0JbK0w",
+          "https://lh3.googleusercontent.com/aida/ALJJyrBCIcFZEhs7OjVGk8dMbFBog_D_0M-L7BAnVpi6SFGh5zhJ1cS3qzbzVpMP9CPSsgsYe9ClEo2eY0X-VSCXMj-xhPN7dKXknh9ctpnyAQhB0i_Cg4z1l2SAyYz6QJy2lz0ptFWDZzoifB8HGXhIjn602Zr3mcexxk-JJKkFiHq50loH295bRpEdG9VoTxReIZIhtW3461l727INZf5wl3S8hoNHWERnh_wzR4js_VryV00m3lae9-uAL_4",
+          "https://lh3.googleusercontent.com/aida/ALJJyrDTPXcVrmF5DrqylxeIyqYl8Rp7BP656HEGqNJrwYd5XBAVVuXIJioP2bF1mVydJVgEiUP1Ji8sTJtaPyFMMnYgrf36CnEE0kgowXbUVU5ZERB4--l3jnCr7JbZZFknXfzNxd_SUz81ZrJIqowvMFIoF90eSW5MIB_98fxxpgU4ycRgBZodHQlBa18Vqjr47mGSrLbr6kCTLBJLmsAJ-7gqkvXjMb3c7Slr0N5Ide5Gw_HuXGscW5-a"
+        ],
+        desc: "Editorial multi-brand typography and semantic color token workspace connecting Figma variables directly to production CSS.",
+        client: "Forma Systems",
+        role: "Design Lead",
+        outcome: "3× Faster Handoff",
+        deliverables: ["Token Architecture", "Web App UI", "Documentation"]
+      }
+    };
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    // Infinite Full-Bleed Vertical Bento Gallery (Sub-pixel Smooth Auto-Scroll + Pause on Cursor + Bidirectional Drag Loop)
+    (function initInfiniteBentoGallery() {
+      const viewport = document.getElementById('bentoGalleryViewport');
+      const track = document.getElementById('bentoGalleryTrack');
+      const template = document.getElementById('bentoClusterTemplate');
+      if (!viewport || !track || !template) return;
+
+      const cloneBefore = template.cloneNode(true);
+      cloneBefore.removeAttribute('id');
+      cloneBefore.setAttribute('aria-hidden', 'true');
+      const cloneAfter = template.cloneNode(true);
+      cloneAfter.removeAttribute('id');
+      cloneAfter.setAttribute('aria-hidden', 'true');
+      track.insertBefore(cloneBefore, template);
+      track.appendChild(cloneAfter);
+
+      const getClusterSpan = () => {
+        const gap = 8; // gap-2 = 8px
+        return template.offsetHeight + gap;
+      };
+
+      let virtualScrollY = 0;
+      const resetToMiddle = () => {
+        const span = getClusterSpan();
+        if (span > 0) {
+          virtualScrollY = span;
+          viewport.scrollTop = virtualScrollY;
+        }
+      };
+      requestAnimationFrame(resetToMiddle);
+      window.addEventListener('resize', () => {
+        const span = getClusterSpan();
+        if (span > 0 && (viewport.scrollTop < span * 0.5 || viewport.scrollTop > span * 2.5)) {
+          virtualScrollY = span;
+          viewport.scrollTop = virtualScrollY;
+        }
+      });
+
+      let isHovered = false;
+      let isDragging = false;
+      let startY = 0;
+      let startScrollTop = 0;
+      let dragDistance = 0;
+
+      // Pause auto-scroll only when cursor is over the gallery
+      viewport.addEventListener('mouseenter', () => { isHovered = true; });
+      viewport.addEventListener('mouseleave', () => {
+        isHovered = false;
+        virtualScrollY = viewport.scrollTop;
+      });
+
+      // Sync float accumulator if user scrolls with mouse wheel / trackpad
+      viewport.addEventListener('scroll', () => {
+        if (isHovered || isDragging) {
+          virtualScrollY = viewport.scrollTop;
+        }
+      }, { passive: true });
+
+      viewport.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        isDragging = true;
+        startY = e.clientY;
+        startScrollTop = viewport.scrollTop;
+        dragDistance = 0;
+        viewport.setPointerCapture(e.pointerId);
+      });
+
+      viewport.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dy = e.clientY - startY;
+        dragDistance = Math.max(dragDistance, Math.abs(dy));
+        viewport.scrollTop = startScrollTop - dy;
+        virtualScrollY = viewport.scrollTop;
+      });
+
+      const endDrag = (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        virtualScrollY = viewport.scrollTop;
+        if (e && e.pointerId !== undefined && viewport.hasPointerCapture(e.pointerId)) {
+          viewport.releasePointerCapture(e.pointerId);
+        }
+      };
+      viewport.addEventListener('pointerup', endDrag);
+      viewport.addEventListener('pointercancel', endDrag);
+
+      track.addEventListener('click', (e) => {
+        if (dragDistance > 6) {
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
+        const tile = e.target.closest('.bento-tile');
+        if (tile) {
+          const id = tile.getAttribute('data-project');
+          if (id) openProjectModal(id);
+        }
+      });
+
+      // Slow, silky vertical auto-scroll (time-normalized 28px/s + eased pause/resume)
+      const maxSpeedPxPerSec = 28;
+      let currentSpeed = maxSpeedPxPerSec;
+      let lastTime = performance.now();
+      function tick(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+        lastTime = now;
+        const span = getClusterSpan();
+        if (span > 0) {
+          const targetSpeed = (!isHovered && !isDragging) ? maxSpeedPxPerSec : 0;
+          currentSpeed += (targetSpeed - currentSpeed) * 0.08;
+
+          if (!isHovered && !isDragging) {
+            virtualScrollY += currentSpeed * dt;
+            if (virtualScrollY >= span * 2) {
+              virtualScrollY -= span;
+            } else if (virtualScrollY <= 1) {
+              virtualScrollY += span;
+            }
+            viewport.scrollTop = virtualScrollY;
+          } else {
+            if (viewport.scrollTop >= span * 2) {
+              viewport.scrollTop -= span;
+              startScrollTop -= span;
+              virtualScrollY = viewport.scrollTop;
+            } else if (viewport.scrollTop <= 1) {
+              viewport.scrollTop += span;
+              startScrollTop += span;
+              virtualScrollY = viewport.scrollTop;
+            }
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    // Minimalist GSAP Project Details Modal + Horizontal Image Card Scroller
+    const modal = document.getElementById('projectModal');
+    const modalCard = document.getElementById('projectModalCard');
+    const modalGalleryTrack = document.getElementById('modalGalleryTrack');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    // Horizontal drag-to-scroll inside the modal gallery track
+    (function initModalGalleryDrag() {
+      let dragging = false;
+      let startX = 0;
+      let startLeft = 0;
+      modalGalleryTrack.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        dragging = true;
+        startX = e.clientX;
+        startLeft = modalGalleryTrack.scrollLeft;
+        modalGalleryTrack.setPointerCapture(e.pointerId);
+      });
+      modalGalleryTrack.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        modalGalleryTrack.scrollLeft = startLeft - (e.clientX - startX);
+      });
+      const stop = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        if (e && e.pointerId !== undefined && modalGalleryTrack.hasPointerCapture(e.pointerId)) {
+          modalGalleryTrack.releasePointerCapture(e.pointerId);
+        }
+      };
+      modalGalleryTrack.addEventListener('pointerup', stop);
+      modalGalleryTrack.addEventListener('pointercancel', stop);
+    })();
+
+    function populateModalContent(p) {
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalTag').textContent = p.tag;
+      document.getElementById('modalYear').textContent = p.year;
+      document.getElementById('modalDesc').textContent = p.desc;
+      document.getElementById('modalClientRole').textContent = `${p.client} • ${p.role}`;
+      modalGalleryTrack.innerHTML = p.images.map((src, i) =>
+        `<div class="modal-gallery-card w-[78%] sm:w-[64%] aspect-[16/10] shrink-0 snap-start rounded-DEFAULT overflow-hidden border border-outline-variant bg-surface-container">
+          <img src="${src}" alt="${p.title} preview ${i + 1}" draggable="false" class="w-full h-full object-cover pointer-events-none" />
+        </div>`
+      ).join('');
+      modalGalleryTrack.scrollLeft = 0;
+    }
+
+    function openProjectModal(id) {
+      const p = projectsData[id];
+      if (!p) return;
+      const wasHidden = modal.classList.contains('hidden');
+      activeProjectKey = id;
+      populateModalContent(p);
+      modal.classList.remove('hidden');
+
+      if (window.gsap) {
+        gsap.killTweensOf([modal, modalCard, '.modal-gallery-card', '#modalDetailsBody']);
+        if (wasHidden) {
+          gsap.fromTo(modal, { opacity: 0 }, { opacity: 1, duration: 0.28, ease: 'power2.out' });
+          gsap.fromTo(modalCard, { y: 32, scale: 0.96, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.48, ease: 'power3.out' });
+        }
+        gsap.fromTo('.modal-gallery-card', { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, stagger: 0.06, ease: 'power3.out', delay: wasHidden ? 0.1 : 0 });
+        gsap.fromTo('#modalDetailsBody', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power2.out', delay: wasHidden ? 0.12 : 0.04 });
+      }
+    }
+
+    function closeProjectModal() {
+      if (modal.classList.contains('hidden')) return;
+      if (window.gsap) {
+        gsap.killTweensOf([modal, modalCard]);
+        gsap.to(modalCard, { y: 18, scale: 0.97, opacity: 0, duration: 0.24, ease: 'power2.in' });
+        gsap.to(modal, {
+          opacity: 0,
+          duration: 0.24,
+          ease: 'power2.in',
+          onComplete: () => {
+            modal.classList.add('hidden');
+            gsap.set([modal, modalCard], { clearProps: 'all' });
+          }
+        });
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function stepProjectModal(delta) {
+      const idx = projectOrder.indexOf(activeProjectKey);
+      const nextIdx = (idx + delta + projectOrder.length) % projectOrder.length;
+      openProjectModal(projectOrder[nextIdx]);
+    }
+
+    closeModalBtn.addEventListener('click', closeProjectModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeProjectModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeProjectModal();
+      }
+    });
+
+    // Centerpiece 3D Dotted Particle Orb + Morphing Tech Icons + GSAP Kinetic Typography
+    (function initParticleOrbTechStack() {
+      const canvas = document.getElementById('techParticleCanvas');
+      const nameEl = document.getElementById('kineticTechName');
+      const roleEl = document.getElementById('kineticTechRole');
+      const subEl = document.getElementById('kineticTechSub');
+      const pillsEl = document.getElementById('techOrbPills');
+      const bgTicker = document.getElementById('kineticBgTicker');
+      if (!canvas || !nameEl || !roleEl || !pillsEl) return;
+
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+      const CX = W / 2;
+      const CY = H / 2;
+      const ORB_RADIUS = W * 0.39;
+
+      // Subtle continuous kinetic drift on background ticker
+      if (window.gsap && bgTicker) {
+        gsap.to(bgTicker, { xPercent: -50, duration: 28, ease: 'none', repeat: -1 });
+      }
+
+      const techStack = [
+        { id: 'react', name: 'REACT', role: '01 / 12 • Frontend Library', sub: 'UI Architecture' },
+        { id: 'nextjs', name: 'NEXT.JS', role: '02 / 12 • Fullstack Framework', sub: 'SSR & Edge' },
+        { id: 'typescript', name: 'TYPESCRIPT', role: '03 / 12 • Type Safety', sub: 'Strict Scale' },
+        { id: 'nodejs', name: 'NODE.JS', role: '04 / 12 • Server Runtime', sub: 'Async I/O' },
+        { id: 'postgres', name: 'POSTGRES', role: '05 / 12 • Relational DB', sub: 'ACID Data' },
+        { id: 'docker', name: 'DOCKER', role: '06 / 12 • Containers', sub: 'Reproducible' },
+        { id: 'python', name: 'PYTHON', role: '07 / 12 • AI & Backend', sub: 'FastAPI / ML' },
+        { id: 'go', name: 'GOLANG', role: '08 / 12 • Systems API', sub: 'Concurrency' },
+        { id: 'graphql', name: 'GRAPHQL', role: '09 / 12 • Typed API', sub: 'Schema Mesh' },
+        { id: 'k8s', name: 'KUBERNETES', role: '10 / 12 • Orchestration', sub: 'Auto-Scale' },
+        { id: 'aws', name: 'AWS CLOUD', role: '11 / 12 • Infrastructure', sub: 'Global Edge' },
+        { id: 'tailwind', name: 'TAILWIND', role: '12 / 12 • Design Tokens', sub: 'Atomic UI' }
+      ];
+
+      // Offscreen canvas to sample dotted particle silhouettes for each tech icon
+      const off = document.createElement('canvas');
+      off.width = 160;
+      off.height = 160;
+      const octx = off.getContext('2d');
+
+      function sampleIconPoints(id, count) {
+        octx.clearRect(0, 0, 160, 160);
+        octx.save();
+        octx.translate(80, 80);
+        octx.strokeStyle = '#ffffff';
+        octx.fillStyle = '#ffffff';
+        octx.lineWidth = 5;
+        octx.lineCap = 'round';
+        octx.lineJoin = 'round';
+
+        if (id === 'react') {
+          for (let i = 0; i < 3; i++) {
+            octx.save();
+            octx.rotate((i * Math.PI) / 3);
+            octx.beginPath();
+            octx.ellipse(0, 0, 52, 20, 0, 0, Math.PI * 2);
+            octx.stroke();
+            octx.restore();
+          }
+          octx.beginPath();
+          octx.arc(0, 0, 10, 0, Math.PI * 2);
+          octx.fill();
+        } else if (id === 'nextjs') {
+          octx.beginPath();
+          octx.arc(0, 0, 48, 0, Math.PI * 2);
+          octx.stroke();
+          octx.lineWidth = 7;
+          octx.beginPath();
+          octx.moveTo(-20, 22);
+          octx.lineTo(-20, -22);
+          octx.lineTo(24, 28);
+          octx.moveTo(20, -22);
+          octx.lineTo(20, 6);
+          octx.stroke();
+        } else if (id === 'typescript') {
+          octx.strokeRect(-42, -42, 84, 84);
+          octx.font = 'bold 42px Alata, sans-serif';
+          octx.textAlign = 'center';
+          octx.textBaseline = 'middle';
+          octx.fillText('TS', 4, 4);
+        } else if (id === 'nodejs') {
+          octx.beginPath();
+          for (let i = 0; i < 6; i++) {
+            const a = (i * Math.PI) / 3 - Math.PI / 6;
+            const x = Math.cos(a) * 48;
+            const y = Math.sin(a) * 48;
+            if (i === 0) octx.moveTo(x, y); else octx.lineTo(x, y);
+          }
+          octx.closePath();
+          octx.stroke();
+          octx.font = 'bold 34px Alata, sans-serif';
+          octx.textAlign = 'center';
+          octx.textBaseline = 'middle';
+          octx.fillText('JS', 0, 2);
+        } else if (id === 'postgres') {
+          octx.beginPath();
+          octx.ellipse(0, -28, 38, 14, 0, 0, Math.PI * 2);
+          octx.stroke();
+          octx.beginPath();
+          octx.moveTo(-38, -28);
+          octx.lineTo(-38, 28);
+          octx.ellipse(0, 28, 38, 14, 0, Math.PI, 0, true);
+          octx.lineTo(38, -28);
+          octx.stroke();
+          octx.beginPath();
+          octx.ellipse(0, 0, 38, 12, 0, 0, Math.PI);
+          octx.stroke();
+        } else if (id === 'docker') {
+          const boxes = [[-32,-4],[-12,-4],[8,-4],[-22,-24],[-2,-24],[18,-24]];
+          boxes.forEach(([bx, by]) => octx.fillRect(bx, by, 15, 15));
+          octx.beginPath();
+          octx.moveTo(-46, 18);
+          octx.quadraticCurveTo(0, 52, 46, 16);
+          octx.lineTo(34, 16);
+          octx.lineTo(-46, 16);
+          octx.closePath();
+          octx.stroke();
+        } else if (id === 'python') {
+          octx.beginPath();
+          octx.roundRect(-24, -44, 48, 38, 14);
+          octx.stroke();
+          octx.beginPath();
+          octx.roundRect(-24, 6, 48, 38, 14);
+          octx.stroke();
+          octx.beginPath();
+          octx.arc(-8, -28, 4, 0, Math.PI * 2);
+          octx.arc(8, 28, 4, 0, Math.PI * 2);
+          octx.fill();
+        } else if (id === 'go') {
+          octx.font = 'bold 46px Alata, sans-serif';
+          octx.textAlign = 'center';
+          octx.textBaseline = 'middle';
+          octx.fillText('GO', 0, 2);
+          octx.beginPath();
+          octx.arc(0, 0, 50, 0, Math.PI * 2);
+          octx.stroke();
+        } else if (id === 'graphql') {
+          octx.beginPath();
+          for (let i = 0; i < 6; i++) {
+            const a = (i * Math.PI) / 3 - Math.PI / 2;
+            const x = Math.cos(a) * 44;
+            const y = Math.sin(a) * 44;
+            if (i === 0) octx.moveTo(x, y); else octx.lineTo(x, y);
+            octx.fillRect(x - 5, y - 5, 10, 10);
+          }
+          octx.closePath();
+          octx.stroke();
+          octx.beginPath();
+          for (let i = 0; i < 3; i++) {
+            const a = (i * 2 * Math.PI) / 3 - Math.PI / 2;
+            const x = Math.cos(a) * 44;
+            const y = Math.sin(a) * 44;
+            if (i === 0) octx.moveTo(x, y); else octx.lineTo(x, y);
+          }
+          octx.closePath();
+          octx.stroke();
+        } else if (id === 'k8s') {
+          octx.beginPath();
+          octx.arc(0, 0, 36, 0, Math.PI * 2);
+          octx.stroke();
+          for (let i = 0; i < 7; i++) {
+            const a = (i * 2 * Math.PI) / 7 - Math.PI / 2;
+            octx.beginPath();
+            octx.moveTo(0, 0);
+            octx.lineTo(Math.cos(a) * 50, Math.sin(a) * 50);
+            octx.stroke();
+          }
+        } else if (id === 'aws') {
+          octx.font = 'bold 34px Alata, sans-serif';
+          octx.textAlign = 'center';
+          octx.textBaseline = 'middle';
+          octx.fillText('AWS', 0, -10);
+          octx.beginPath();
+          octx.moveTo(-38, 16);
+          octx.quadraticCurveTo(0, 40, 38, 14);
+          octx.stroke();
+          octx.beginPath();
+          octx.moveTo(28, 12);
+          octx.lineTo(40, 14);
+          octx.lineTo(35, 26);
+          octx.stroke();
+        } else if (id === 'tailwind') {
+          octx.beginPath();
+          octx.moveTo(-42, -8);
+          octx.quadraticCurveTo(-20, -34, 0, -10);
+          octx.quadraticCurveTo(20, 12, 42, -12);
+          octx.moveTo(-42, 18);
+          octx.quadraticCurveTo(-20, -8, 0, 16);
+          octx.quadraticCurveTo(20, 38, 42, 14);
+          octx.stroke();
+        }
+        octx.restore();
+
+        const data = octx.getImageData(0, 0, 160, 160).data;
+        const candidates = [];
+        for (let y = 0; y < 160; y += 2) {
+          for (let x = 0; x < 160; x += 2) {
+            if (data[(y * 160 + x) * 4 + 3] > 90) {
+              candidates.push({
+                x: CX + ((x - 80) / 80) * (ORB_RADIUS * 0.58),
+                y: CY + ((y - 80) / 80) * (ORB_RADIUS * 0.58)
+              });
+            }
+          }
+        }
+        const pts = [];
+        for (let i = 0; i < count; i++) {
+          const pick = candidates[(i * 7 + Math.floor(Math.random() * 3)) % candidates.length] || { x: CX, y: CY };
+          pts.push({
+            x: pick.x + (Math.random() - 0.5) * 3.5,
+            y: pick.y + (Math.random() - 0.5) * 3.5
+          });
+        }
+        return pts;
+      }
+
+      // Build 3D Fibonacci outer sphere particles (matches reference crescent-lit dotted orb)
+      const SPHERE_COUNT = 1450;
+      const sphereParticles = [];
+      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      for (let i = 0; i < SPHERE_COUNT; i++) {
+        const y = 1 - (i / (SPHERE_COUNT - 1)) * 2;
+        const rAtY = Math.sqrt(1 - y * y);
+        const theta = goldenAngle * i + (Math.random() - 0.5) * 0.14;
+        const jitter = 0.94 + Math.random() * 0.12;
+        sphereParticles.push({
+          ox: Math.cos(theta) * rAtY * jitter,
+          oy: y * jitter,
+          oz: Math.sin(theta) * rAtY * jitter,
+          size: 0.7 + Math.random() * 1.15,
+          warm: Math.random() > 0.76
+        });
+      }
+
+      // Build inner logo particles
+      const LOGO_COUNT = 540;
+      const logoParticles = Array.from({ length: LOGO_COUNT }, () => ({
+        x: CX + (Math.random() - 0.5) * 80,
+        y: CY + (Math.random() - 0.5) * 80,
+        tx: CX,
+        ty: CY,
+        vx: 0,
+        vy: 0,
+        size: 0.9 + Math.random() * 1.1
+      }));
+
+      // Render selector pills
+      pillsEl.innerHTML = techStack.map((t, i) =>
+        `<button type="button" data-tech-idx="${i}" class="tech-orb-pill px-3 py-1 rounded-full text-label-sm border transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${i === 0 ? 'bg-primary-container text-on-primary-container border-primary-container font-medium' : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-primary hover:text-primary'}">${t.name}</button>`
+      ).join('');
+
+      let currentIdx = 0;
+      function applyTechStack(idx, animateKinetic) {
+        currentIdx = (idx + techStack.length) % techStack.length;
+        const item = techStack[currentIdx];
+
+        const targets = sampleIconPoints(item.id, LOGO_COUNT);
+        logoParticles.forEach((p, i) => {
+          const t = targets[i];
+          p.tx = t.x;
+          p.ty = t.y;
+          if (!animateKinetic) {
+            p.x = t.x;
+            p.y = t.y;
+            p.vx = 0;
+            p.vy = 0;
+          } else {
+            const angle = Math.atan2(p.y - CY, p.x - CX) + (Math.random() - 0.5) * 0.8;
+            const burst = 2.5 + Math.random() * 5.5;
+            p.vx += Math.cos(angle) * burst;
+            p.vy += Math.sin(angle) * burst;
+          }
+        });
+
+        nameEl.textContent = item.name;
+        roleEl.textContent = item.role;
+        if (subEl) subEl.textContent = item.sub;
+
+        pillsEl.querySelectorAll('.tech-orb-pill').forEach((btn, i) => {
+          if (i === currentIdx) {
+            btn.className = 'tech-orb-pill px-3 py-1 rounded-full text-label-sm border transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary bg-primary-container text-on-primary-container border-primary-container font-medium';
+          } else {
+            btn.className = 'tech-orb-pill px-3 py-1 rounded-full text-label-sm border transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary bg-surface-container text-on-surface-variant border-outline-variant hover:border-primary hover:text-primary';
+          }
+        });
+
+        if (animateKinetic && window.gsap) {
+          gsap.killTweensOf([nameEl, roleEl, subEl]);
+          gsap.fromTo(nameEl,
+            { yPercent: 95, skewX: -8, opacity: 0 },
+            { yPercent: 0, skewX: 0, opacity: 1, duration: 0.48, ease: 'power3.out' }
+          );
+          gsap.fromTo(roleEl,
+            { x: -12, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.36, ease: 'power2.out' }
+          );
+          if (subEl) {
+            gsap.fromTo(subEl, { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: 'power2.out' });
+          }
+        }
+      }
+
+      applyTechStack(0, false);
+
+      let isHovered = false;
+      let hoverTimer = null;
+      let mouseX = -999;
+      let mouseY = -999;
+
+      canvas.addEventListener('mouseenter', () => {
+        isHovered = true;
+        applyTechStack(currentIdx + 1, true);
+        clearInterval(hoverTimer);
+        hoverTimer = setInterval(() => {
+          if (isHovered) applyTechStack(currentIdx + 1, true);
+        }, 1800);
+      });
+
+      canvas.addEventListener('mouseleave', () => {
+        isHovered = false;
+        clearInterval(hoverTimer);
+        mouseX = -999;
+        mouseY = -999;
+      });
+
+      canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouseX = ((e.clientX - rect.left) / rect.width) * W;
+        mouseY = ((e.clientY - rect.top) / rect.height) * H;
+      });
+
+      canvas.addEventListener('click', () => {
+        applyTechStack(currentIdx + 1, true);
+      });
+
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.tech-orb-pill');
+        if (!btn) return;
+        const idx = Number(btn.getAttribute('data-tech-idx'));
+        if (!Number.isNaN(idx)) applyTechStack(idx, true);
+      });
+
+      let angleY = 0;
+      function renderOrb() {
+        ctx.clearRect(0, 0, W, H);
+        angleY += isHovered ? 0.0085 : 0.0038;
+        const cosY = Math.cos(angleY);
+        const sinY = Math.sin(angleY);
+
+        // Draw 3D outer particle sphere with crescent rim lighting (bright left/rim, shadow right)
+        for (let i = 0; i < SPHERE_COUNT; i++) {
+          const p = sphereParticles[i];
+          const rx = p.ox * cosY - p.oz * sinY;
+          const rz = p.ox * sinY + p.oz * cosY;
+          const ry = p.oy;
+
+          const perspective = 1 / (1 - rz * 0.28);
+          let sx = CX + rx * ORB_RADIUS * perspective;
+          let sy = CY + ry * ORB_RADIUS * perspective;
+
+          // Subtle cursor repulsion
+          if (mouseX > 0) {
+            const dx = sx - mouseX;
+            const dy = sy - mouseY;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 65 && dist > 0.1) {
+              const push = (1 - dist / 65) * 14;
+              sx += (dx / dist) * push;
+              sy += (dy / dist) * push;
+            }
+          }
+
+          // Crescent rim light biased to upper-left + outer rim
+          const rim = Math.max(0, 1 - Math.abs(rz) * 1.15);
+          const leftLight = Math.max(0.06, (-rx * 0.65 - ry * 0.22 + 0.35));
+          const alpha = Math.min(0.95, Math.max(0.05, leftLight * 0.72 + rim * 0.28)) * (rz > -0.6 ? 1 : 0.35);
+
+          if (alpha < 0.06) continue;
+          ctx.fillStyle = p.warm
+            ? `rgba(236, 105, 56, ${alpha.toFixed(2)})`
+            : `rgba(237, 224, 212, ${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, p.size * perspective, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Draw inner morphing dotted tech logo particles
+        for (let i = 0; i < LOGO_COUNT; i++) {
+          const p = logoParticles[i];
+          p.vx = (p.vx + (p.tx - p.x) * 0.11) * 0.76;
+          p.vy = (p.vy + (p.ty - p.y) * 0.11) * 0.76;
+          p.x += p.vx;
+          p.y += p.vy;
+
+          const glowAlpha = 0.72 + Math.sin(angleY * 3 + i) * 0.2;
+          ctx.fillStyle = i % 4 === 0
+            ? `rgba(236, 105, 56, ${glowAlpha.toFixed(2)})`
+            : `rgba(255, 181, 156, ${glowAlpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(renderOrb);
+      }
+      requestAnimationFrame(renderOrb);
+    })();
+
+    // GSAP ScrollTrigger: About Me Kinetic Motion + Pinned Scroll Panels
+    (function initScrollMotionAndPinnedPanels() {
+      if (!window.gsap || !window.ScrollTrigger) return;
+      gsap.registerPlugin(ScrollTrigger);
+
+      // 1. About Me Kinetic Masked Headline & Bio Reveal
+      gsap.from('.kinetic-about-line', {
+        yPercent: 110,
+        skewY: 3,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.12,
+        ease: 'power3.out',
+        immediateRender: false,
+        scrollTrigger: {
+          trigger: '#about',
+          start: 'top 90%',
+          once: true
+        }
+      });
+
+      // 1b. Top-Left Background Overlay: Staggered Kinetic Word Slide (every 0.35s)
+      const aboutBgWords = gsap.utils.toArray('.about-bg-word');
+      if (aboutBgWords.length) {
+        const bgWordTl = gsap.timeline({ repeat: -1, repeatDelay: 0.8 });
+        bgWordTl
+          .fromTo(
+            aboutBgWords,
+            { yPercent: 115, opacity: 0 },
+            { yPercent: 0, opacity: 1, duration: 0.45, stagger: 0.35, ease: 'power3.out' }
+          )
+          .to(
+            aboutBgWords,
+            { yPercent: -115, opacity: 0, duration: 0.35, stagger: 0.12, delay: 1.6, ease: 'power2.in' }
+          );
+      }
+
+      // 1c. Tech Stack Top-Left Background Overlay: Staggered Kinetic Word Slide (matches About Me)
+      const techBgWords = gsap.utils.toArray('.tech-bg-word');
+      if (techBgWords.length) {
+        const techBgTl = gsap.timeline({ repeat: -1, repeatDelay: 0.8 });
+        techBgTl
+          .fromTo(
+            techBgWords,
+            { yPercent: 115, opacity: 0 },
+            { yPercent: 0, opacity: 1, duration: 0.45, stagger: 0.35, ease: 'power3.out' }
+          )
+          .to(
+            techBgWords,
+            { yPercent: -115, opacity: 0, duration: 0.35, stagger: 0.12, delay: 1.6, ease: 'power2.in' }
+          );
+      }
+
+      // 1d. Hero Background Wordmark ('BOBBY SYAKIR'): Staggered Kinetic Word Slide
+      const heroBgWords = gsap.utils.toArray('.hero-bg-word');
+      if (heroBgWords.length) {
+        const heroBgTl = gsap.timeline({ repeat: -1, repeatDelay: 1.0 });
+        heroBgTl
+          .fromTo(
+            heroBgWords,
+            { yPercent: 115, opacity: 0 },
+            { yPercent: 0, opacity: 1, duration: 0.5, stagger: 0.35, ease: 'power3.out' }
+          )
+          .to(
+            heroBgWords,
+            { yPercent: -115, opacity: 0, duration: 0.35, stagger: 0.14, delay: 2.0, ease: 'power2.in' }
+          );
+      }
+
+      gsap.from('.about-fade-up', {
+        y: 20,
+        opacity: 0,
+        duration: 0.65,
+        ease: 'power2.out',
+        immediateRender: false,
+        scrollTrigger: {
+          trigger: '#about',
+          start: 'top 88%',
+          once: true
+        }
+      });
+
+      // 2. Animated Metric Counters (7+, 42, 12)
+      document.querySelectorAll('.about-stat-num').forEach((el) => {
+        const targetVal = Number(el.getAttribute('data-count-to') || 0);
+        const suffix = el.getAttribute('data-count-suffix') || '';
+        const counter = { val: 0 };
+        gsap.to(counter, {
+          val: targetVal,
+          duration: 1.2,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 90%',
+            once: true
+          },
+          onUpdate: () => {
+            el.textContent = Math.round(counter.val) + suffix;
+          }
+        });
+      });
+
+      // 3. Experience Cards Staggered Kinetic Entrance
+      gsap.from('.exp-card', {
+        x: 32,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.14,
+        ease: 'power3.out',
+        immediateRender: false,
+        scrollTrigger: {
+          trigger: '#experienceList',
+          start: 'top 90%',
+          once: true
+        }
+      });
+
+      // 4. Pinned Panels with Scroll (Scale + Fade + Fake Scroll for Tall Panels)
+      function setupPinnedPanels() {
+        const panels = gsap.utils.toArray('.section');
+        if (panels.length < 2) return;
+        panels.pop(); // Leave the final Contact panel unpinned at the bottom
+
+        panels.forEach((panel) => {
+          const innerpanel = panel.querySelector('.section-inner');
+          if (!innerpanel) return;
+
+          const panelHeight = innerpanel.offsetHeight;
+          const windowHeight = window.innerHeight;
+          const difference = panelHeight - windowHeight;
+          const fakeScrollRatio = difference > 0 ? (difference / (difference + windowHeight)) : 0;
+
+          if (fakeScrollRatio > 0) {
+            panel.style.marginBottom = (panelHeight * fakeScrollRatio) + 'px';
+          } else {
+            panel.style.marginBottom = '0px';
+          }
+
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: panel,
+              start: () => innerpanel.offsetHeight > window.innerHeight ? 'bottom bottom' : 'top top',
+              end: () => fakeScrollRatio ? `+=${innerpanel.offsetHeight}` : 'bottom top',
+              pinSpacing: false,
+              pin: true,
+              scrub: true,
+              invalidateOnRefresh: true
+            }
+          });
+
+          if (fakeScrollRatio > 0) {
+            tl.to(innerpanel, {
+              yPercent: -100,
+              y: window.innerHeight,
+              duration: 1 / (1 - fakeScrollRatio) - 1,
+              ease: 'none'
+            });
+          }
+
+          tl.fromTo(panel, { scale: 1, opacity: 1 }, { scale: 0.7, opacity: 0.5, duration: 0.9, ease: 'none' })
+            .to(panel, { opacity: 0, duration: 0.1, ease: 'none' });
+        });
+      }
+
+      if (document.readyState === 'complete') {
+        setupPinnedPanels();
+      } else {
+        window.addEventListener('load', () => {
+          setupPinnedPanels();
+          ScrollTrigger.refresh();
+        });
+      }
+    })();
+
+    // Minimalist GSAP Experience Roadmap Modal
+    (function initExperienceModal() {
+      const modal = document.getElementById('experienceModal');
+      const card = document.getElementById('experienceModalCard');
+      const openBtn = document.getElementById('openExperienceModalBtn');
+      const closeBtn = document.getElementById('closeExperienceModalBtn');
+      if (!modal || !card || !openBtn || !closeBtn) return;
+
+      function openExperienceModal() {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        if (window.gsap) {
+          gsap.killTweensOf([modal, card, '.exp-roadmap-step']);
+          gsap.fromTo(modal, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'power2.out' });
+          gsap.fromTo(card, { opacity: 0, y: 24, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: 'power3.out' });
+          gsap.fromTo('.exp-roadmap-step', { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.34, stagger: 0.08, delay: 0.1, ease: 'power2.out' });
+        }
+      }
+
+      function closeExperienceModal() {
+        if (modal.classList.contains('hidden')) return;
+        if (window.gsap) {
+          gsap.to(card, { opacity: 0, y: 16, scale: 0.97, duration: 0.2, ease: 'power2.in' });
+          gsap.to(modal, {
+            opacity: 0,
+            duration: 0.22,
+            ease: 'power2.in',
+            onComplete: () => {
+              modal.classList.add('hidden');
+              document.body.style.overflow = '';
+            }
+          });
+        } else {
+          modal.classList.add('hidden');
+          document.body.style.overflow = '';
+        }
+      }
+
+      openBtn.addEventListener('click', openExperienceModal);
+      closeBtn.addEventListener('click', closeExperienceModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeExperienceModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeExperienceModal();
+      });
+    })();
+
+    // Copy Email
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const copyEmailLabel = document.getElementById('copyEmailLabel');
+    copyEmailBtn.addEventListener('click', () => {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText('hello@bobby.design').catch(() => {});
+      }
+      copyEmailLabel.textContent = 'Copied hello@bobby.design';
+      setTimeout(() => {
+        copyEmailLabel.textContent = 'hello@bobby.design';
+      }, 2000);
+    });
+  </script>
+
+  <!-- Dark Opacity Curtain + Centered Kinetic Typography + Blake Bowen SVG Shape Overlays -->
+  <div id="pageTransitionCurtain" class="hidden fixed inset-0 z-[90] bg-surface-dim/85 backdrop-blur-sm flex items-center justify-center pointer-events-none">
+    <div class="overflow-hidden">
+      <span id="pageTransitionLabel" class="font-display text-display-xl-mobile md:text-display-xl text-on-surface uppercase tracking-widest block">KANSO®</span>
+    </div>
+  </div>
+  <svg class="shape-overlays fixed inset-0 w-full h-full pointer-events-none z-[100]" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="kansoGrad1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#EC6938"></stop><stop offset="100%" stop-color="#FFB59C"></stop></linearGradient>
+      <linearGradient id="kansoGrad2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#281F1C"></stop><stop offset="100%" stop-color="#433732"></stop></linearGradient>
+      <linearGradient id="kansoGrad3" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1A1412"></stop><stop offset="100%" stop-color="#140F0D"></stop></linearGradient>
+    </defs>
+    <path class="shape-overlays__path" fill="url(#kansoGrad1)"></path>
+    <path class="shape-overlays__path" fill="url(#kansoGrad2)"></path>
+    <path class="shape-overlays__path" fill="url(#kansoGrad3)"></path>
+  </svg>
+
+  <script>
+    (function initPageTransition() {
+      if (!window.gsap) return;
+      const overlay = document.querySelector('.shape-overlays');
+      const paths = document.querySelectorAll('.shape-overlays__path');
+      const curtain = document.getElementById('pageTransitionCurtain');
+      const labelEl = document.getElementById('pageTransitionLabel');
+      if (!overlay || !paths.length) return;
+
+      const numPoints = 10, numPaths = paths.length, delayPointsMax = 0.25, delayPerPath = 0.18;
+      let isOpened = false;
+      const pointsDelay = [], allPoints = [];
+      const incoming = sessionStorage.getItem('kanso_nav_transition') === '1';
+      if (incoming) sessionStorage.removeItem('kanso_nav_transition');
+
+      for (let i = 0; i < numPaths; i++) {
+        const pts = [];
+        allPoints.push(pts);
+        for (let j = 0; j < numPoints; j++) pts.push(incoming ? 100 : 0);
+      }
+
+      const tl = gsap.timeline({ onUpdate: renderPaths, defaults: { ease: 'power2.inOut', duration: 0.72 } });
+      function renderPaths() {
+        for (let i = 0; i < numPaths; i++) {
+          const path = paths[i], points = allPoints[i];
+          let d = isOpened ? `M 0 0 V ${points[0]} C` : `M 0 ${points[0]} C`;
+          for (let j = 0; j < numPoints - 1; j++) {
+            const p = ((j + 1) / (numPoints - 1)) * 100, cp = p - (1 / (numPoints - 1) * 100) / 2;
+            d += ` ${cp} ${points[j]} ${cp} ${points[j + 1]} ${p} ${points[j + 1]}`;
+          }
+          d += isOpened ? ' V 100 H 0' : ' V 0 H 0';
+          path.setAttribute('d', d);
+        }
+      }
+      function runWave(openState, onDone) {
+        isOpened = openState;
+        tl.progress(0).clear();
+        for (let i = 0; i < numPoints; i++) pointsDelay[i] = Math.random() * delayPointsMax;
+        for (let i = 0; i < numPaths; i++) {
+          const pts = allPoints[i], pathDelay = delayPerPath * (isOpened ? i : (numPaths - i - 1));
+          for (let j = 0; j < numPoints; j++) tl.to(pts, { [j]: isOpened ? 100 : 0 }, pointsDelay[j] + pathDelay);
+        }
+        tl.eventCallback('onComplete', onDone || null);
+      }
+      renderPaths();
+
+      if (incoming && curtain && labelEl) {
+        curtain.classList.remove('hidden');
+        gsap.set(curtain, { opacity: 1 });
+        gsap.fromTo(labelEl, { yPercent: 100, skewY: 4, opacity: 0 }, { yPercent: 0, skewY: 0, opacity: 1, duration: 0.45, ease: 'power3.out' });
+        runWave(false, () => {
+          gsap.to(curtain, { opacity: 0, duration: 0.42, delay: 0.12, ease: 'power2.out', onComplete: () => curtain.classList.add('hidden') });
+        });
+      }
+
+      document.querySelectorAll('a[data-page-link]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (!href || href.startsWith('#')) return;
+          e.preventDefault();
+          sessionStorage.setItem('kanso_nav_transition', '1');
+          runWave(true, () => { window.location.href = href; });
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>

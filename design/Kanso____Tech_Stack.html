@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanso® — Tech Stack</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2cb7ebfef2e97524===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB59C',
+        'on-primary': '#5C1900',
+        'primary-container': '#EC6938',
+        'on-primary-container': '#240700',
+        'secondary': '#E0C0B6',
+        'on-secondary': '#3B2D29',
+        'secondary-container': '#3A2B26',
+        'on-secondary-container': '#F5DED7',
+        'background': '#1A1412',
+        'on-background': '#F5EAE6',
+        'surface': '#1A1412',
+        'surface-dim': '#140F0E',
+        'surface-bright': '#342A27',
+        'surface-container-lowest': '#140F0E',
+        'surface-container-low': '#221B18',
+        'surface-container': '#29201D',
+        'surface-container-high': '#332824',
+        'surface-container-highest': '#3D312C',
+        'on-surface': '#F5EAE6',
+        'on-surface-variant': '#C9B7B0',
+        'outline': '#8C7A73',
+        'outline-variant': '#423530',
+        'inverse-surface': '#F5EAE6',
+        'inverse-on-surface': '#1A1412',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Top Navigation Shell -->
+    <header class="sticky top-0 z-50 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../portfolio-home/PortfolioHome.html" data-page-link class="font-headline text-title-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+          <span data-design-text-token="title-lg">Kanso®</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../portfolio-home/PortfolioHome.html" data-page-link class="text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change"><span data-design-text-token="label-lg">Home</span></a>
+          <a href="../about/About.html" data-page-link class="text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change"><span data-design-text-token="label-lg">About</span></a>
+          <a href="../work/Work.html" data-page-link class="text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change inline-flex items-baseline gap-1">
+            <span data-design-text-token="label-lg">Work</span>
+            <span data-design-text-token="label-sm" class="text-label-sm text-primary tabular-nums">(12)</span>
+          </a>
+          <a href="../tech-stack/TechStack.html" data-page-link class="text-label-lg text-on-surface border-b border-primary pb-0.5 transition-colors duration-state-change"><span data-design-text-token="label-lg">Tech Stack</span></a>
+          <a href="../contact/Contact.html" data-page-link class="text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change"><span data-design-text-token="label-lg">Contact</span></a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../contact/Contact.html" data-page-link class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full bg-primary-container text-on-primary-container font-label font-medium hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="text-label-md">Let&#39;s Talk</span>
+          </a>
+          <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm bg-surface-container text-on-surface border border-outline-variant hover:border-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">drag_handle</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileMenu" class="hidden md:hidden border-t border-outline-variant bg-surface-container-low px-gutter-md py-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="../portfolio-home/PortfolioHome.html" data-page-link class="py-2 text-label-lg text-on-surface"><span data-design-text-token="label-lg">Home</span></a>
+          <a href="../about/About.html" data-page-link class="py-2 text-label-lg text-on-surface"><span data-design-text-token="label-lg">About</span></a>
+          <a href="../work/Work.html" data-page-link class="py-2 text-label-lg text-on-surface"><span data-design-text-token="label-lg">Work (12)</span></a>
+          <a href="../tech-stack/TechStack.html" data-page-link class="py-2 text-label-lg text-primary"><span data-design-text-token="label-lg">Tech Stack</span></a>
+          <a href="../contact/Contact.html" data-page-link class="py-2 text-label-lg text-on-surface"><span data-design-text-token="label-lg">Contact</span></a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col justify-center bg-surface-dim py-section overflow-hidden">
+      <div class="max-w-5xl w-full mx-auto px-gutter-md md:px-page-margin flex flex-col items-center gap-gutter-md text-center">
+        <span data-design-text-token="label-sm" class="text-label-sm text-primary uppercase tracking-widest">Fullstack Ecosystem</span>
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface">
+          Tools &amp; Architecture
+        </h1>
+      </div>
+
+      <div class="w-full relative flex flex-col items-center justify-center py-gutter-md">
+        <div class="relative z-10 max-w-4xl w-full mx-auto px-gutter-md flex items-center justify-center">
+          <div class="relative flex items-center justify-center">
+            <canvas id="techParticleCanvas" width="460" height="460" aria-label="Interactive 3D particle orb displaying fullstack technologies" class="w-[300px] h-[300px] sm:w-[380px] sm:h-[380px] md:w-[440px] md:h-[440px] cursor-pointer block"></canvas>
+
+            <div class="pointer-events-none select-none absolute -left-2 sm:-left-10 md:-left-20 bottom-6 sm:bottom-10 z-20 flex flex-col gap-1">
+              <span id="kineticTechRole" data-design-text-token="label-sm" class="text-label-sm text-primary uppercase tracking-widest bg-surface-dim/90 px-2 py-0.5 rounded-sm w-fit">
+                01 / 12 • Frontend Library
+              </span>
+              <div class="overflow-hidden">
+                <h2 id="kineticTechName" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-on-surface uppercase leading-none tracking-tight">
+                  REACT
+                </h2>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="techOrbPills" class="relative z-20 max-w-3xl w-full mx-auto px-gutter-md pt-gutter-lg flex flex-wrap items-center justify-center gap-1.5"></div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-variant bg-surface-dim py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Kanso®</span>
+          <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant tabular-nums">©2026 Bobby Syakir</span>
+        </div>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../work/Work.html" data-page-link class="text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Dribbble</a>
+          <a href="../work/Work.html" data-page-link class="text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">LinkedIn</a>
+          <a href="../work/Work.html" data-page-link class="text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">GitHub</a>
+          <a href="../work/Work.html" data-page-link class="text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">X</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Dark Opacity Curtain + Centered Kinetic Typography + Blake Bowen SVG Shape Overlays -->
+  <div id="pageTransitionCurtain" class="hidden fixed inset-0 z-[90] bg-surface-dim/85 backdrop-blur-sm flex items-center justify-center pointer-events-none">
+    <div class="overflow-hidden"><span id="pageTransitionLabel" class="font-display text-display-xl-mobile md:text-display-xl text-on-surface uppercase tracking-widest block">TECH STACK</span></div>
+  </div>
+  <svg class="shape-overlays fixed inset-0 w-full h-full pointer-events-none z-[100]" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="kansoGrad1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#EC6938"></stop><stop offset="100%" stop-color="#FFB59C"></stop></linearGradient>
+      <linearGradient id="kansoGrad2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#281F1C"></stop><stop offset="100%" stop-color="#433732"></stop></linearGradient>
+      <linearGradient id="kansoGrad3" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1A1412"></stop><stop offset="100%" stop-color="#140F0D"></stop></linearGradient>
+    </defs>
+    <path class="shape-overlays__path" fill="url(#kansoGrad1)"></path>
+    <path class="shape-overlays__path" fill="url(#kansoGrad2)"></path>
+    <path class="shape-overlays__path" fill="url(#kansoGrad3)"></path>
+  </svg>
+
+  <script>
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn'), mobileMenu = document.getElementById('mobileMenu');
+    if (mobileMenuBtn && mobileMenu) { mobileMenuBtn.addEventListener('click', () => { const isOpen = !mobileMenu.classList.contains('hidden'); mobileMenu.classList.toggle('hidden'); mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen)); }); }
+
+    (function initCenterpieceTechOrb() {
+      const canvas = document.getElementById('techParticleCanvas'), nameEl = document.getElementById('kineticTechName'), roleEl = document.getElementById('kineticTechRole'), pillsEl = document.getElementById('techOrbPills');
+      if (!canvas || !nameEl || !roleEl || !pillsEl) return;
+      const ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height, CX = W / 2, CY = H / 2, SPHERE_R = 178;
+      const techStack = [
+        { id: 'react', name: 'REACT', role: '01 / 12 • Frontend Library' },
+        { id: 'nextjs', name: 'NEXT.JS', role: '02 / 12 • Fullstack Framework' },
+        { id: 'ts', name: 'TYPESCRIPT', role: '03 / 12 • Type-Safe Core' },
+        { id: 'node', name: 'NODE.JS', role: '04 / 12 • Backend Runtime' },
+        { id: 'postgres', name: 'POSTGRES', role: '05 / 12 • Relational Data' },
+        { id: 'docker', name: 'DOCKER', role: '06 / 12 • Containerization' },
+        { id: 'python', name: 'PYTHON', role: '07 / 12 • AI & Automation' },
+        { id: 'go', name: 'GOLANG', role: '08 / 12 • Systems Backend' },
+        { id: 'graphql', name: 'GRAPHQL', role: '09 / 12 • Typed API Layer' },
+        { id: 'k8s', name: 'KUBERNETES', role: '10 / 12 • Orchestration' },
+        { id: 'aws', name: 'AWS CLOUD', role: '11 / 12 • Infrastructure' },
+        { id: 'tailwind', name: 'TAILWIND', role: '12 / 12 • Design Systems' }
+      ];
+      const off = document.createElement('canvas'); off.width = 160; off.height = 160; const octx = off.getContext('2d');
+      function sampleIconPoints(id, count) {
+        octx.clearRect(0, 0, 160, 160); octx.save(); octx.translate(80, 80); octx.strokeStyle = '#ffffff'; octx.fillStyle = '#ffffff'; octx.lineWidth = 6.5; octx.lineCap = 'round'; octx.lineJoin = 'round';
+        if (id === 'react') { for (let i = 0; i < 3; i++) { octx.save(); octx.rotate((i * Math.PI) / 3); octx.beginPath(); octx.ellipse(0, 0, 52, 20, 0, 0, Math.PI * 2); octx.stroke(); octx.restore(); } octx.beginPath(); octx.arc(0, 0, 9, 0, Math.PI * 2); octx.fill(); }
+        else if (id === 'nextjs') { octx.beginPath(); octx.arc(0, 0, 50, 0, Math.PI * 2); octx.stroke(); octx.beginPath(); octx.moveTo(-20, 26); octx.lineTo(-20, -26); octx.lineTo(24, 30); octx.moveTo(20, -26); octx.lineTo(20, 6); octx.stroke(); }
+        else if (id === 'ts') { octx.strokeRect(-44, -44, 88, 88); octx.font = 'bold 44px Alata, sans-serif'; octx.textAlign = 'center'; octx.textBaseline = 'middle'; octx.fillText('TS', 4, 8); }
+        else if (id === 'node') { octx.beginPath(); for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3 - Math.PI / 6; const x = Math.cos(a) * 48, y = Math.sin(a) * 48; if (i === 0) octx.moveTo(x, y); else octx.lineTo(x, y); } octx.closePath(); octx.stroke(); octx.font = 'bold 34px Alata, sans-serif'; octx.textAlign = 'center'; octx.textBaseline = 'middle'; octx.fillText('JS', 0, 2); }
+        else if (id === 'postgres') { octx.beginPath(); octx.ellipse(0, -28, 38, 14, 0, 0, Math.PI * 2); octx.stroke(); octx.beginPath(); octx.moveTo(-38, -28); octx.lineTo(-38, 28); octx.ellipse(0, 28, 38, 14, 0, Math.PI, 0, true); octx.lineTo(38, -28); octx.stroke(); }
+        else if (id === 'docker') { [[-32,-4],[-12,-4],[8,-4],[-22,-24],[-2,-24],[18,-24]].forEach(([bx, by]) => octx.fillRect(bx, by, 15, 15)); octx.beginPath(); octx.moveTo(-46, 18); octx.quadraticCurveTo(0, 52, 46, 16); octx.lineTo(-46, 16); octx.closePath(); octx.stroke(); }
+        else if (id === 'python') { octx.beginPath(); octx.roundRect(-24, -44, 48, 38, 14); octx.stroke(); octx.beginPath(); octx.roundRect(-24, 6, 48, 38, 14); octx.stroke(); }
+        else if (id === 'go') { octx.font = 'bold 46px Alata, sans-serif'; octx.textAlign = 'center'; octx.textBaseline = 'middle'; octx.fillText('GO', 0, 2); octx.beginPath(); octx.arc(0, 0, 50, 0, Math.PI * 2); octx.stroke(); }
+        else if (id === 'graphql') { octx.beginPath(); for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3 - Math.PI / 2; const x = Math.cos(a) * 44, y = Math.sin(a) * 44; if (i === 0) octx.moveTo(x, y); else octx.lineTo(x, y); octx.fillRect(x - 5, y - 5, 10, 10); } octx.closePath(); octx.stroke(); }
+        else if (id === 'k8s') { octx.beginPath(); octx.arc(0, 0, 36, 0, Math.PI * 2); octx.stroke(); for (let i = 0; i < 7; i++) { const a = (i * 2 * Math.PI) / 7 - Math.PI / 2; octx.beginPath(); octx.moveTo(0, 0); octx.lineTo(Math.cos(a) * 50, Math.sin(a) * 50); octx.stroke(); } }
+        else if (id === 'aws') { octx.font = 'bold 34px Alata, sans-serif'; octx.textAlign = 'center'; octx.textBaseline = 'middle'; octx.fillText('AWS', 0, -10); octx.beginPath(); octx.moveTo(-38, 16); octx.quadraticCurveTo(0, 40, 38, 14); octx.stroke(); }
+        else { octx.beginPath(); octx.moveTo(-42, -8); octx.quadraticCurveTo(-20, -34, 0, -12); octx.quadraticCurveTo(20, 10, 42, -16); octx.stroke(); octx.beginPath(); octx.moveTo(-42, 18); octx.quadraticCurveTo(-20, -8, 0, 14); octx.quadraticCurveTo(20, 36, 42, 10); octx.stroke(); }
+        octx.restore();
+        const data = octx.getImageData(0, 0, 160, 160).data, pts = [];
+        for (let y = 0; y < 160; y += 2) for (let x = 0; x < 160; x += 2) if (data[(y * 160 + x) * 4 + 3] > 90) pts.push({ x: CX + (x - 80) * 1.15, y: CY + (y - 80) * 1.15 });
+        const out = [];
+        for (let i = 0; i < count; i++) { const src = pts[Math.floor((i * pts.length) / count)] || { x: CX, y: CY }; out.push({ x: src.x + (Math.random() - 0.5) * 2.5, y: src.y + (Math.random() - 0.5) * 2.5 }); }
+        return out;
+      }
+      const sphereParticles = [], goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      for (let i = 0; i < 1100; i++) { const y = 1 - (i / 1099) * 2, rAtY = Math.sqrt(Math.max(0, 1 - y * y)), theta = goldenAngle * i + (Math.random() - 0.5) * 0.14, jitter = 0.94 + Math.random() * 0.12; sphereParticles.push({ ox: Math.cos(theta) * rAtY * jitter, oy: y * jitter, oz: Math.sin(theta) * rAtY * jitter, size: 0.7 + Math.random() * 1.15, warm: Math.random() > 0.76 }); }
+      const LOGO_COUNT = 540, logoParticles = Array.from({ length: LOGO_COUNT }, () => ({ x: CX, y: CY, tx: CX, ty: CY, vx: 0, vy: 0, size: 0.9 + Math.random() * 1.1 }));
+      pillsEl.innerHTML = techStack.map((t, i) => `<button type="button" data-tech-idx="${i}" class="tech-orb-pill px-3 py-1 rounded-full text-label-sm border transition-colors duration-state-change ${i === 0 ? 'bg-primary-container text-on-primary-container border-primary-container font-medium' : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-primary hover:text-primary'}">${t.name}</button>`).join('');
+      let currentIdx = 0;
+      function applyTechStack(idx, animateKinetic) {
+        currentIdx = (idx + techStack.length) % techStack.length; const item = techStack[currentIdx], targets = sampleIconPoints(item.id, LOGO_COUNT);
+        logoParticles.forEach((p, i) => { const t = targets[i]; p.tx = t.x; p.ty = t.y; if (!animateKinetic) { p.x = t.x; p.y = t.y; } else { const angle = Math.atan2(p.y - CY, p.x - CX) + (Math.random() - 0.5) * 0.8, burst = 2.5 + Math.random() * 5.5; p.vx += Math.cos(angle) * burst; p.vy += Math.sin(angle) * burst; } });
+        nameEl.textContent = item.name; roleEl.textContent = item.role;
+        pillsEl.querySelectorAll('.tech-orb-pill').forEach((btn, i) => { btn.className = i === currentIdx ? 'tech-orb-pill px-3 py-1 rounded-full text-label-sm border transition-colors duration-state-change bg-primary-container text-on-primary-container border-primary-container font-medium' : 'tech-orb-pill px-3 py-1 rounded-full text-label-sm border transition-colors duration-state-change bg-surface-container text-on-surface-variant border-outline-variant hover:border-primary hover:text-primary'; });
+        if (animateKinetic && window.gsap) gsap.fromTo(nameEl, { yPercent: 95, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: 'power3.out' });
+      }
+      applyTechStack(0, false);
+      let isHovered = false, hoverTimer = null;
+      canvas.addEventListener('mouseenter', () => { isHovered = true; applyTechStack(currentIdx + 1, true); clearInterval(hoverTimer); hoverTimer = setInterval(() => { if (isHovered) applyTechStack(currentIdx + 1, true); }, 1800); });
+      canvas.addEventListener('mouseleave', () => { isHovered = false; clearInterval(hoverTimer); });
+      canvas.addEventListener('click', () => applyTechStack(currentIdx + 1, true));
+      pillsEl.addEventListener('click', (e) => { const btn = e.target.closest('.tech-orb-pill'); if (btn) applyTechStack(Number(btn.getAttribute('data-tech-idx')), true); });
+      let angleY = 0;
+      function renderOrb() {
+        ctx.clearRect(0, 0, W, H); angleY += isHovered ? 0.0085 : 0.0038; const cosY = Math.cos(angleY), sinY = Math.sin(angleY);
+        for (let i = 0; i < sphereParticles.length; i++) { const sp = sphereParticles[i], x1 = sp.ox * cosY - sp.oz * sinY, z1 = sp.oz * cosY + sp.ox * sinY, sx = CX + x1 * SPHERE_R, sy = CY + sp.oy * SPHERE_R, depth = (z1 + 1) * 0.5, alpha = 0.08 + depth * 0.52; ctx.fillStyle = sp.warm ? `rgba(236, 105, 56, ${alpha.toFixed(2)})` : `rgba(236, 224, 219, ${(alpha * 0.85).toFixed(2)})`; ctx.beginPath(); ctx.arc(sx, sy, sp.size * (0.65 + depth * 0.55), 0, Math.PI * 2); ctx.fill(); }
+        for (let i = 0; i < LOGO_COUNT; i++) { const p = logoParticles[i]; p.vx = (p.vx + (p.tx - p.x) * 0.11) * 0.76; p.vy = (p.vy + (p.ty - p.y) * 0.11) * 0.76; p.x += p.vx; p.y += p.vy; ctx.fillStyle = i % 4 === 0 ? 'rgba(236, 105, 56, 0.85)' : 'rgba(255, 181, 156, 0.85)'; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill(); }
+        requestAnimationFrame(renderOrb);
+      }
+      requestAnimationFrame(renderOrb);
+    })();
+
+    (function initPageTransition() {
+      if (!window.gsap) return;
+      const overlay = document.querySelector('.shape-overlays'), paths = document.querySelectorAll('.shape-overlays__path'), curtain = document.getElementById('pageTransitionCurtain'), labelEl = document.getElementById('pageTransitionLabel');
+      if (!overlay || !paths.length) return;
+      const numPoints = 10, numPaths = paths.length, delayPointsMax = 0.25, delayPerPath = 0.18; let isOpened = false; const pointsDelay = [], allPoints = [];
+      const incoming = sessionStorage.getItem('kanso_nav_transition') === '1'; if (incoming) sessionStorage.removeItem('kanso_nav_transition');
+      for (let i = 0; i < numPaths; i++) { const pts = []; allPoints.push(pts); for (let j = 0; j < numPoints; j++) pts.push(incoming ? 100 : 0); }
+      const tl = gsap.timeline({ onUpdate: renderPaths, defaults: { ease: 'power2.inOut', duration: 0.72 } });
+      function renderPaths() { for (let i = 0; i < numPaths; i++) { const path = paths[i], points = allPoints[i]; let d = isOpened ? `M 0 0 V ${points[0]} C` : `M 0 ${points[0]} C`; for (let j = 0; j < numPoints - 1; j++) { const p = ((j + 1) / (numPoints - 1)) * 100, cp = p - (1 / (numPoints - 1) * 100) / 2; d += ` ${cp} ${points[j]} ${cp} ${points[j + 1]} ${p} ${points[j + 1]}`; } d += isOpened ? ' V 100 H 0' : ' V 0 H 0'; path.setAttribute('d', d); } }
+      function runWave(openState, onDone) { isOpened = openState; tl.progress(0).clear(); for (let i = 0; i < numPoints; i++) pointsDelay[i] = Math.random() * delayPointsMax; for (let i = 0; i < numPaths; i++) { const pts = allPoints[i], pathDelay = delayPerPath * (isOpened ? i : (numPaths - i - 1)); for (let j = 0; j < numPoints; j++) tl.to(pts, { [j]: isOpened ? 100 : 0 }, pointsDelay[j] + pathDelay); } tl.eventCallback('onComplete', onDone || null); }
+      renderPaths();
+      if (incoming && curtain && labelEl) { curtain.classList.remove('hidden'); gsap.set(curtain, { opacity: 1 }); gsap.fromTo(labelEl, { yPercent: 100, skewY: 4, opacity: 0 }, { yPercent: 0, skewY: 0, opacity: 1, duration: 0.45, ease: 'power3.out' }); runWave(false, () => { gsap.to(curtain, { opacity: 0, duration: 0.42, delay: 0.12, ease: 'power2.out', onComplete: () => curtain.classList.add('hidden') }); }); }
+      document.querySelectorAll('a[data-page-link]').forEach((link) => { link.addEventListener('click', (e) => { const href = link.getAttribute('href'); if (!href || href.startsWith('#')) return; e.preventDefault(); sessionStorage.setItem('kanso_nav_transition', '1'); runWave(true, () => { window.location.href = href; }); }); });
+    })();
+  </script>
+
+
+</body></html>

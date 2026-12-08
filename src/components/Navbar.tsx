@@ -1,0 +1,110 @@
+import { useState } from 'react';
+import type { PageRoute } from '../data/portfolio';
+
+interface NavbarProps {
+  activePage: PageRoute;
+  onNavigate: (page: PageRoute) => void;
+  translucent?: boolean;
+}
+
+const NAV_ITEMS: { id: PageRoute; label: string; badge?: string }[] = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'work', label: 'Work', badge: '(12)' },
+  { id: 'tech-stack', label: 'Tech Stack' },
+  { id: 'contact', label: 'Contact' },
+];
+
+export function Navbar({ activePage, onNavigate, translucent = false }: NavbarProps) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleNav = (page: PageRoute) => {
+    setMobileOpen(false);
+    onNavigate(page);
+  };
+
+  return (
+    <header
+      className={`sticky top-0 z-50 border-b border-outline-variant ${
+        translucent ? 'bg-surface/95 backdrop-blur-sm' : 'bg-surface'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <button
+          type="button"
+          onClick={() => handleNav('home')}
+          className="font-headline text-title-lg text-on-surface hover:text-primary transition-colors duration-state-change whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          Kanso®
+        </button>
+
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-gutter-xl">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activePage === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleNav(item.id)}
+                className={`text-label-lg transition-colors duration-state-change whitespace-nowrap shrink-0 inline-flex items-baseline gap-1 cursor-pointer ${
+                  isActive
+                    ? 'text-on-surface border-b border-primary pb-0.5'
+                    : 'text-on-surface-variant hover:text-on-surface'
+                }`}
+              >
+                <span>{item.label}</span>
+                {item.badge && (
+                  <span className="text-label-sm text-primary tabular-nums">{item.badge}</span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-gutter-sm shrink-0">
+          <button
+            type="button"
+            onClick={() => handleNav('contact')}
+            className="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full bg-primary-container text-on-primary-container font-label font-medium hover:bg-primary hover:text-on-primary transition-colors duration-state-change whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <span className="text-label-md">Let&apos;s Talk</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileOpen}
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm bg-surface-container text-on-surface border border-outline-variant hover:border-primary transition-colors duration-state-change cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+              {mobileOpen ? 'close' : 'drag_handle'}
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {mobileOpen && (
+        <div className="md:hidden border-t border-outline-variant bg-surface-container-low px-gutter-md py-gutter-md">
+          <div className="flex flex-col gap-gutter-sm">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activePage === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleNav(item.id)}
+                  className={`py-2 text-left text-label-lg transition-colors cursor-pointer ${
+                    isActive ? 'text-primary' : 'text-on-surface hover:text-primary'
+                  }`}
+                >
+                  {item.label}
+                  {item.badge ? ` ${item.badge}` : ''}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

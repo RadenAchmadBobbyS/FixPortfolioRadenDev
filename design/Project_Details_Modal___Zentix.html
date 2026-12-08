@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Details Modal — Kanso® Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2cb7ebfef2e97524===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB59C',
+        'on-primary': '#5C1900',
+        'primary-container': '#EC6938',
+        'on-primary-container': '#240700',
+        'secondary': '#E0C0B6',
+        'on-secondary': '#3B2D29',
+        'secondary-container': '#3A2B26',
+        'on-secondary-container': '#F5DED7',
+        'background': '#1A1412',
+        'on-background': '#F5EAE6',
+        'surface': '#1A1412',
+        'surface-dim': '#140F0E',
+        'surface-bright': '#342A27',
+        'surface-container-lowest': '#140F0E',
+        'surface-container-low': '#221B18',
+        'surface-container': '#29201D',
+        'surface-container-high': '#332824',
+        'surface-container-highest': '#3D312C',
+        'on-surface': '#F5EAE6',
+        'on-surface-variant': '#C9B7B0',
+        'outline': '#8C7A73',
+        'outline-variant': '#423530',
+        'inverse-surface': '#F5EAE6',
+        'inverse-on-surface': '#1A1412',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface-dim text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-screen w-full bg-surface-dim flex items-center justify-center p-gutter-md md:p-gutter-xl">
+
+    <!-- Minimalist Project Details Modal -->
+    <div id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="w-full max-w-2xl rounded-lg bg-surface-container border border-outline-variant overflow-hidden flex flex-col shadow-2xl">
+      <!-- Minimalist Header -->
+      <header class="px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="modalTag" data-design-text-token="label-sm" class="text-label-sm text-primary uppercase truncate">/Web Design • Hardware</span>
+          <span class="text-outline-variant" aria-hidden="true">•</span>
+          <span id="modalYear" data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant tabular-nums shrink-0">2026</span>
+        </div>
+        <button id="closePreviewBtn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close project details modal" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Horizontal Scroll Card Image Gallery -->
+      <div class="pb-gutter-xs">
+        <div id="modalGalleryTrack" aria-label="Project preview gallery" class="flex gap-2 px-gutter-lg overflow-x-auto no-scrollbar snap-x snap-mandatory cursor-grab active:cursor-grabbing select-none"></div>
+      </div>
+
+      <!-- Minimalist Details -->
+      <div id="modalDetailsBody" class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1.5">
+          <h1 id="modalTitle" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+            Zentix Audio Configurator
+          </h1>
+          <p id="modalSummary" data-design-text-token="body-md" class="text-body-md text-on-surface-variant max-w-xl text-pretty">
+            Interactive modular hardware showcase and customizer allowing musicians to preview anodized finishes, knob layouts, and signal routing before ordering.
+          </p>
+        </div>
+
+        <footer class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+          <span id="modalClientRole" data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant">Zentix Labs • Lead UI/UX</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="switchProject(-1)" class="px-3.5 py-1 rounded-full border border-outline-variant bg-surface-container-low text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change">
+              Prev
+            </button>
+            <button type="button" onclick="switchProject(1)" class="px-3.5 py-1 rounded-full border border-outline-variant bg-surface-container-low text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change">
+              Next
+            </button>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="075ce77f90b71dc6===../../images/project_zentix.jpg|||a1610ee812be82e7===../../images/project_aura.jpg|||4a10ee9994135c44===../../images/project_forma.jpg|||4e97eb8ffda357d4===../../images/project_kinetik.jpg|||4e97eb8ffda357d4===../../images/project_kinetik.jpg|||4a10ee9994135c44===../../images/project_forma.jpg|||075ce77f90b71dc6===../../images/project_zentix.jpg|||9d458607e8b383cc===../../images/project_solis.jpg|||9d458607e8b383cc===../../images/project_solis.jpg|||a1610ee812be82e7===../../images/project_aura.jpg|||58096cdae4c2fd4e===../../images/project_monolith.jpg|||075ce77f90b71dc6===../../images/project_zentix.jpg|||58096cdae4c2fd4e===../../images/project_monolith.jpg|||9d458607e8b383cc===../../images/project_solis.jpg|||4a10ee9994135c44===../../images/project_forma.jpg|||a1610ee812be82e7===../../images/project_aura.jpg">
+    const projects = [
+      {
+        title: "Zentix Audio Configurator",
+        tag: "/Web Design • Hardware",
+        year: "2026",
+        images: [
+          "https://lh3.googleusercontent.com/aida/ALJJyrDTPXcVrmF5DrqylxeIyqYl8Rp7BP656HEGqNJrwYd5XBAVVuXIJioP2bF1mVydJVgEiUP1Ji8sTJtaPyFMMnYgrf36CnEE0kgowXbUVU5ZERB4--l3jnCr7JbZZFknXfzNxd_SUz81ZrJIqowvMFIoF90eSW5MIB_98fxxpgU4ycRgBZodHQlBa18Vqjr47mGSrLbr6kCTLBJLmsAJ-7gqkvXjMb3c7Slr0N5Ide5Gw_HuXGscW5-a",
+          "https://lh3.googleusercontent.com/aida/ALJJyrDUZgaYMCSqXULRMAmVCCy-FsB3cMI24dXAwJ4igDQLEW6Hbp85jmSKuB_YXYgZ_nNm_D6NtkJg-XzVGKGfo88x_MQGxka-pucEomwG6VjHgGLfwfiQtqoj8HOTThbvlX-QzBe-KnxicHOCOW556qyL0e5HQPO1O_haH08WDLjGD_cs_J2KSCtC5gSBr-xY5x659nAG8UiLpysrvDPrs1GDdTVmXzD8YpJUz79WELvJDgG1ToU",
+          "https://lh3.googleusercontent.com/aida/ALJJyrDfntqL1G2Xkih-pYQvxuHkDDeA5t8ArpgZ7Z8l95s6Y7fHkYI41N_6ocZmnckgE3BMybvBu4s30im9T08BXVMYLQah0bwEZauwUXxp_-0Ecx_31K8HuemNAaEbfYPa2IUM9GxJQ5ivl1BD9qRDpKzj-tve2pnqiOSZqFQZkgarmPPHCmGCvaQD9mqQV57ESFE3X8Nfa0qmG_qmh2lUpzKLy1gz7rvpLEr9JAc5Hc5E2U2vbDE8eA",
+          "https://lh3.googleusercontent.com/aida/ALJJyrAt7PAWvghiIaVqs1HEv2w2ZSmn9ZEDoGu6uAcmHpn7VYu6yWMndQUo-UrG_6ihOxANvVIOd9o2VNOyTZ7IzoJASzc0Avdhl-zlOikV7UPJsvLMYd4UrqI_VZCaYbTb5YzaEcHVCi7XqfE-P5gfbxzFdlYhRqCkP0KUqtq0flzYXfbCmQOlDgfqojwN4EUY0CP6EN4pOUypfzhlbtyHoAtcbRbr0JQfrD_mz_NVD8jVd6WhNfFJ0JbK0w"
+        ],
+        summary: "Interactive modular hardware showcase and customizer allowing musicians to preview anodized finishes, knob layouts, and signal routing before ordering.",
+        client: "Zentix Labs",
+        role: "Lead UI/UX"
+      },
+      {
+        title: "Kinetik Treasury Workspace",
+        tag: "/Product UI • Fintech",
+        year: "2026",
+        images: [
+          "https://lh3.googleusercontent.com/aida/ALJJyrAt7PAWvghiIaVqs1HEv2w2ZSmn9ZEDoGu6uAcmHpn7VYu6yWMndQUo-UrG_6ihOxANvVIOd9o2VNOyTZ7IzoJASzc0Avdhl-zlOikV7UPJsvLMYd4UrqI_VZCaYbTb5YzaEcHVCi7XqfE-P5gfbxzFdlYhRqCkP0KUqtq0flzYXfbCmQOlDgfqojwN4EUY0CP6EN4pOUypfzhlbtyHoAtcbRbr0JQfrD_mz_NVD8jVd6WhNfFJ0JbK0w",
+          "https://lh3.googleusercontent.com/aida/ALJJyrDfntqL1G2Xkih-pYQvxuHkDDeA5t8ArpgZ7Z8l95s6Y7fHkYI41N_6ocZmnckgE3BMybvBu4s30im9T08BXVMYLQah0bwEZauwUXxp_-0Ecx_31K8HuemNAaEbfYPa2IUM9GxJQ5ivl1BD9qRDpKzj-tve2pnqiOSZqFQZkgarmPPHCmGCvaQD9mqQV57ESFE3X8Nfa0qmG_qmh2lUpzKLy1gz7rvpLEr9JAc5Hc5E2U2vbDE8eA",
+          "https://lh3.googleusercontent.com/aida/ALJJyrDTPXcVrmF5DrqylxeIyqYl8Rp7BP656HEGqNJrwYd5XBAVVuXIJioP2bF1mVydJVgEiUP1Ji8sTJtaPyFMMnYgrf36CnEE0kgowXbUVU5ZERB4--l3jnCr7JbZZFknXfzNxd_SUz81ZrJIqowvMFIoF90eSW5MIB_98fxxpgU4ycRgBZodHQlBa18Vqjr47mGSrLbr6kCTLBJLmsAJ-7gqkvXjMb3c7Slr0N5Ide5Gw_HuXGscW5-a",
+          "https://lh3.googleusercontent.com/aida/ALJJyrCZVW_rDs0117upud5_b0DQ15jy0g9ibSL35Y62Q5Uzc5NgdPz_JGtsQ9XxGXs2AsRuv3GO8wYcuHQ26HlH9UQiqvQ1F-A_j0heq8dWjuuSpPihIHflF-eWJkhm5cRqsDJlqdfgB9ILmTM65bzXA42nRy9i7W1tMlNnrvZaX-t-2PGexNBxg10iiUoLB2j7dKuwbEtX8HyU5EbWY0FwrmjkdbJ_WUc61FySbvpP2YZiRtLmE7EW"
+        ],
+        summary: "Multi-currency cashflow dashboard and approval engine designed for finance teams, cutting daily reconciliation time by 42%.",
+        client: "Kinetik Financial",
+        role: "Lead Product Designer"
+      },
+      {
+        title: "Solis Lighting Control",
+        tag: "/Mobile App • IoT",
+        year: "2025",
+        images: [
+          "https://lh3.googleusercontent.com/aida/ALJJyrCZVW_rDs0117upud5_b0DQ15jy0g9ibSL35Y62Q5Uzc5NgdPz_JGtsQ9XxGXs2AsRuv3GO8wYcuHQ26HlH9UQiqvQ1F-A_j0heq8dWjuuSpPihIHflF-eWJkhm5cRqsDJlqdfgB9ILmTM65bzXA42nRy9i7W1tMlNnrvZaX-t-2PGexNBxg10iiUoLB2j7dKuwbEtX8HyU5EbWY0FwrmjkdbJ_WUc61FySbvpP2YZiRtLmE7EW",
+          "https://lh3.googleusercontent.com/aida/ALJJyrDUZgaYMCSqXULRMAmVCCy-FsB3cMI24dXAwJ4igDQLEW6Hbp85jmSKuB_YXYgZ_nNm_D6NtkJg-XzVGKGfo88x_MQGxka-pucEomwG6VjHgGLfwfiQtqoj8HOTThbvlX-QzBe-KnxicHOCOW556qyL0e5HQPO1O_haH08WDLjGD_cs_J2KSCtC5gSBr-xY5x659nAG8UiLpysrvDPrs1GDdTVmXzD8YpJUz79WELvJDgG1ToU",
+          "https://lh3.googleusercontent.com/aida/ALJJyrBCIcFZEhs7OjVGk8dMbFBog_D_0M-L7BAnVpi6SFGh5zhJ1cS3qzbzVpMP9CPSsgsYe9ClEo2eY0X-VSCXMj-xhPN7dKXknh9ctpnyAQhB0i_Cg4z1l2SAyYz6QJy2lz0ptFWDZzoifB8HGXhIjn602Zr3mcexxk-JJKkFiHq50loH295bRpEdG9VoTxReIZIhtW3461l727INZf5wl3S8hoNHWERnh_wzR4js_VryV00m3lae9-uAL_4",
+          "https://lh3.googleusercontent.com/aida/ALJJyrDTPXcVrmF5DrqylxeIyqYl8Rp7BP656HEGqNJrwYd5XBAVVuXIJioP2bF1mVydJVgEiUP1Ji8sTJtaPyFMMnYgrf36CnEE0kgowXbUVU5ZERB4--l3jnCr7JbZZFknXfzNxd_SUz81ZrJIqowvMFIoF90eSW5MIB_98fxxpgU4ycRgBZodHQlBa18Vqjr47mGSrLbr6kCTLBJLmsAJ-7gqkvXjMb3c7Slr0N5Ide5Gw_HuXGscW5-a"
+        ],
+        summary: "Tactile circadian scene controller for architectural studios with gesture-based dimming and room presets.",
+        client: "Solis Architectural",
+        role: "Mobile Designer"
+      },
+      {
+        title: "Monolith Living Atelier",
+        tag: "/Web Design • E-Commerce",
+        year: "2025",
+        images: [
+          "https://lh3.googleusercontent.com/aida/ALJJyrBCIcFZEhs7OjVGk8dMbFBog_D_0M-L7BAnVpi6SFGh5zhJ1cS3qzbzVpMP9CPSsgsYe9ClEo2eY0X-VSCXMj-xhPN7dKXknh9ctpnyAQhB0i_Cg4z1l2SAyYz6QJy2lz0ptFWDZzoifB8HGXhIjn602Zr3mcexxk-JJKkFiHq50loH295bRpEdG9VoTxReIZIhtW3461l727INZf5wl3S8hoNHWERnh_wzR4js_VryV00m3lae9-uAL_4",
+          "https://lh3.googleusercontent.com/aida/ALJJyrCZVW_rDs0117upud5_b0DQ15jy0g9ibSL35Y62Q5Uzc5NgdPz_JGtsQ9XxGXs2AsRuv3GO8wYcuHQ26HlH9UQiqvQ1F-A_j0heq8dWjuuSpPihIHflF-eWJkhm5cRqsDJlqdfgB9ILmTM65bzXA42nRy9i7W1tMlNnrvZaX-t-2PGexNBxg10iiUoLB2j7dKuwbEtX8HyU5EbWY0FwrmjkdbJ_WUc61FySbvpP2YZiRtLmE7EW",
+          "https://lh3.googleusercontent.com/aida/ALJJyrDfntqL1G2Xkih-pYQvxuHkDDeA5t8ArpgZ7Z8l95s6Y7fHkYI41N_6ocZmnckgE3BMybvBu4s30im9T08BXVMYLQah0bwEZauwUXxp_-0Ecx_31K8HuemNAaEbfYPa2IUM9GxJQ5ivl1BD9qRDpKzj-tve2pnqiOSZqFQZkgarmPPHCmGCvaQD9mqQV57ESFE3X8Nfa0qmG_qmh2lUpzKLy1gz7rvpLEr9JAc5Hc5E2U2vbDE8eA",
+          "https://lh3.googleusercontent.com/aida/ALJJyrDUZgaYMCSqXULRMAmVCCy-FsB3cMI24dXAwJ4igDQLEW6Hbp85jmSKuB_YXYgZ_nNm_D6NtkJg-XzVGKGfo88x_MQGxka-pucEomwG6VjHgGLfwfiQtqoj8HOTThbvlX-QzBe-KnxicHOCOW556qyL0e5HQPO1O_haH08WDLjGD_cs_J2KSCtC5gSBr-xY5x659nAG8UiLpysrvDPrs1GDdTVmXzD8YpJUz79WELvJDgG1ToU"
+        ],
+        summary: "Editorial lookbook and bespoke stone/timber material selector built for an architectural furniture house.",
+        client: "Monolith Atelier",
+        role: "Art Direction & UI"
+      }
+    ];
+
+    const galleryTrack = document.getElementById('modalGalleryTrack');
+    let currentIdx = 0;
+
+    function renderProject(p, animate) {
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalTag').textContent = p.tag;
+      document.getElementById('modalYear').textContent = p.year;
+      document.getElementById('modalSummary').textContent = p.summary;
+      document.getElementById('modalClientRole').textContent = `${p.client} • ${p.role}`;
+      galleryTrack.innerHTML = p.images.map((src, i) =>
+        `<div class="modal-gallery-card w-[78%] sm:w-[64%] aspect-[16/10] shrink-0 snap-start rounded-DEFAULT overflow-hidden border border-outline-variant bg-surface-container-low">
+          <img src="${src}" alt="${p.title} preview ${i + 1}" draggable="false" class="w-full h-full object-cover pointer-events-none" />
+        </div>`
+      ).join('');
+      galleryTrack.scrollLeft = 0;
+
+      if (animate && window.gsap) {
+        gsap.fromTo('.modal-gallery-card', { x: 20, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, stagger: 0.06, ease: 'power3.out' });
+        gsap.fromTo('#modalDetailsBody', { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out' });
+      }
+    }
+
+    function switchProject(delta) {
+      currentIdx = (currentIdx + delta + projects.length) % projects.length;
+      renderProject(projects[currentIdx], true);
+    }
+
+    // Horizontal drag-to-scroll gallery
+    (function initGalleryDrag() {
+      let dragging = false, startX = 0, startLeft = 0;
+      galleryTrack.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        dragging = true;
+        startX = e.clientX;
+        startLeft = galleryTrack.scrollLeft;
+        galleryTrack.setPointerCapture(e.pointerId);
+      });
+      galleryTrack.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        galleryTrack.scrollLeft = startLeft - (e.clientX - startX);
+      });
+      const stop = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        if (e && e.pointerId !== undefined && galleryTrack.hasPointerCapture(e.pointerId)) {
+          galleryTrack.releasePointerCapture(e.pointerId);
+        }
+      };
+      galleryTrack.addEventListener('pointerup', stop);
+      galleryTrack.addEventListener('pointercancel', stop);
+    })();
+
+    renderProject(projects[0], false);
+  </script>
+
+
+
+</body></html>
