@@ -3,7 +3,7 @@ import { CV_SKILL_GROUPS } from "../data/portfolio";
 
 export function TechStackPage() {
   return (
-    <main className="flex-1 flex flex-col justify-center bg-surface-dim py-section overflow-x-clip">
+    <main className="relative z-10 flex-1 flex flex-col justify-center py-section overflow-x-clip">
       <div className="max-w-5xl w-full mx-auto px-gutter-md md:px-page-margin flex flex-col items-center gap-gutter-md text-center">
         <span className="text-label-sm text-primary uppercase tracking-widest">
           Fullstack Ecosystem

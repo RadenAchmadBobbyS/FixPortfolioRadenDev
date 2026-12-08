@@ -228,125 +228,348 @@ export function HomePage({
     };
   }, []);
 
-  // GSAP Kinetic Motion (Non-clipping smooth ScrollTrigger reveals)
+  // GSAP Kinetic Motion + Slides Pinning (Overscroll)
   useEffect(() => {
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced || !rootRef.current) return;
 
-    const ctx = gsap.context(() => {
-      // 1. About Me Kinetic Masked Headline & Bio Reveal
-      gsap.from(".kinetic-about-line", {
-        y: 28,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.1,
-        ease: "power3.out",
-        immediateRender: false,
-        scrollTrigger: {
-          trigger: "#about",
-          start: "top 85%",
-          once: true,
-        },
-      });
+    let ctx: gsap.Context | null = null;
+    let lastW = window.innerWidth;
+    let lastH = window.innerHeight;
+    let resizeTimer = 0;
 
-      // 1b. About Background Overlay Words
-      const aboutBgWords = gsap.utils.toArray<HTMLElement>(".about-bg-word");
-      if (aboutBgWords.length) {
-        const bgWordTl = gsap.timeline({ repeat: -1, repeatDelay: 0.8 });
-        bgWordTl
-          .fromTo(
-            aboutBgWords,
-            { yPercent: 115, opacity: 0 },
-            {
-              yPercent: 0,
-              opacity: 1,
-              duration: 0.45,
-              stagger: 0.35,
-              ease: "power3.out",
-            },
-          )
-          .to(aboutBgWords, {
-            yPercent: -115,
-            opacity: 0,
-            duration: 0.35,
-            stagger: 0.12,
-            delay: 1.6,
-            ease: "power2.in",
+    const initAnimations = () => {
+      ctx?.revert();
+      if (!rootRef.current) return;
+
+      ctx = gsap.context(() => {
+        // 1. Hero Entrance Stagger (Left text, Center cutout, Right 3D/Contact cards)
+        gsap.from(".hero-enter-left", {
+          y: 22,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: "power3.out",
+        });
+
+        gsap.from(".hero-enter-center", {
+          y: 26,
+          scale: 0.97,
+          opacity: 0,
+          duration: 0.75,
+          delay: 0.1,
+          ease: "power3.out",
+        });
+
+        gsap.from(".hero-enter-card", {
+          y: 24,
+          scale: 0.96,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.12,
+          delay: 0.16,
+          ease: "power3.out",
+        });
+
+        // 2. Hero-Only Slides Pinning - Overscroll (after Hero, sections scroll manually)
+        const heroPanel = rootRef.current?.querySelector<HTMLElement>("#hero");
+        const heroInner = heroPanel?.querySelector<HTMLElement>(".section-inner");
+        if (heroPanel && heroInner) {
+          const headerEl = document.querySelector<HTMLElement>("header");
+          const headerHeight = headerEl ? headerEl.offsetHeight : 64;
+          const availableH = Math.max(1, window.innerHeight - headerHeight);
+          const panelHeight = heroInner.offsetHeight;
+          const difference = panelHeight - availableH;
+          const fakeScrollRatio =
+            difference > 0 ? difference / (difference + availableH) : 0;
+
+          gsap.set(heroPanel, {
+            height: availableH,
+            overflow: "hidden",
+            ...(fakeScrollRatio > 0
+              ? { marginBottom: panelHeight * fakeScrollRatio }
+              : {}),
           });
-      }
 
-      // 1c. Tech Stack Background Overlay Words
-      const techBgWords = gsap.utils.toArray<HTMLElement>(".tech-bg-word");
-      if (techBgWords.length) {
-        const techBgTl = gsap.timeline({ repeat: -1, repeatDelay: 0.8 });
-        techBgTl
-          .fromTo(
-            techBgWords,
-            { yPercent: 115, opacity: 0 },
-            {
-              yPercent: 0,
-              opacity: 1,
-              duration: 0.45,
-              stagger: 0.35,
-              ease: "power3.out",
+          const heroTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: heroPanel,
+              start: "bottom bottom",
+              end: () =>
+                fakeScrollRatio > 0
+                  ? `+=${heroInner.offsetHeight}`
+                  : `+=${availableH}`,
+              pinSpacing: false,
+              pin: true,
+              scrub: true,
+              invalidateOnRefresh: true,
             },
-          )
-          .to(techBgWords, {
-            yPercent: -115,
-            opacity: 0,
-            duration: 0.35,
-            stagger: 0.12,
-            delay: 1.6,
-            ease: "power2.in",
           });
-      }
 
-      // 1d. Hero Background Wordmark ('BOBBY SYAKIR')
-      const heroBgWords = gsap.utils.toArray<HTMLElement>(".hero-bg-word");
-      if (heroBgWords.length) {
-        const heroBgTl = gsap.timeline({ repeat: -1, repeatDelay: 1.0 });
-        heroBgTl
-          .fromTo(
-            heroBgWords,
-            { yPercent: 115, opacity: 0 },
-            {
-              yPercent: 0,
-              opacity: 1,
-              duration: 0.5,
-              stagger: 0.35,
-              ease: "power3.out",
-            },
-          )
-          .to(heroBgWords, {
-            yPercent: -115,
-            opacity: 0,
-            duration: 0.35,
-            stagger: 0.14,
-            delay: 2.0,
-            ease: "power2.in",
-          });
-      }
+          if (fakeScrollRatio > 0) {
+            heroTl.to(heroInner, {
+              yPercent: -100,
+              y: () => availableH,
+              duration: 1 / (1 - fakeScrollRatio) - 1,
+              ease: "none",
+            });
+          }
 
-      gsap.from(".about-fade-up", {
-        y: 20,
-        opacity: 0,
-        duration: 0.65,
-        ease: "power2.out",
-        immediateRender: false,
-        scrollTrigger: {
-          trigger: "#about",
-          start: "top 85%",
-          once: true,
-        },
-      });
+          heroTl
+            .fromTo(
+              heroPanel,
+              { scale: 1, opacity: 1 },
+              { scale: 0.84, opacity: 0, duration: 0.48, ease: "power1.in" },
+            )
+            .to(heroPanel, { opacity: 0, duration: 0.52, ease: "none" });
+        }
 
-      ScrollTrigger.refresh();
-    }, rootRef);
+        // 3. About Me Kinetic Text & Button Reveals
+        gsap.from(".about-eyebrow-reveal", {
+          y: 16,
+          opacity: 0,
+          duration: 0.55,
+          ease: "power3.out",
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: "#about",
+            start: "top 85%",
+            once: true,
+          },
+        });
+
+        gsap.from(".kinetic-about-line", {
+          y: 24,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.12,
+          delay: 0.08,
+          ease: "power3.out",
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: "#about",
+            start: "top 78%",
+            once: true,
+          },
+        });
+
+        gsap.from(".about-fade-up", {
+          y: 20,
+          scale: 0.96,
+          opacity: 0,
+          duration: 0.65,
+          delay: 0.14,
+          ease: "power2.out",
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: "#about",
+            start: "top 76%",
+            once: true,
+          },
+        });
+
+        // 4. Selected Work Header & Bento Cards Reveals
+        gsap.from(".work-reveal", {
+          y: 24,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.1,
+          ease: "power3.out",
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: "#work",
+            start: "top 82%",
+            once: true,
+          },
+        });
+
+        gsap.from(".work-bento-reveal", {
+          y: 36,
+          scale: 0.97,
+          opacity: 0,
+          duration: 0.75,
+          ease: "power3.out",
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: "#work",
+            start: "top 76%",
+            once: true,
+          },
+        });
+
+        gsap.from(".bento-cluster-main .bento-tile", {
+          y: 22,
+          scale: 0.95,
+          opacity: 0,
+          duration: 0.55,
+          stagger: { amount: 0.4, from: "start" },
+          ease: "power2.out",
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: "#work",
+            start: "top 72%",
+            once: true,
+          },
+        });
+
+        // 5. Tech Stack Header & Orb Stage Reveals
+        gsap.from(".tech-reveal", {
+          y: 24,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.09,
+          ease: "power3.out",
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: "#tech-stack",
+            start: "top 82%",
+            once: true,
+          },
+        });
+
+        gsap.from(".tech-orb-reveal", {
+          y: 32,
+          scale: 0.95,
+          opacity: 0,
+          duration: 0.8,
+          ease: "power3.out",
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: "#tech-stack",
+            start: "top 74%",
+            once: true,
+          },
+        });
+
+        // 6. Contact CTA Card & Text Stagger Reveals
+        gsap.from(".contact-card-reveal", {
+          y: 34,
+          scale: 0.97,
+          opacity: 0,
+          duration: 0.75,
+          ease: "power3.out",
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: "#contact",
+            start: "top 84%",
+            once: true,
+          },
+        });
+
+        gsap.from(".contact-item-reveal", {
+          y: 18,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.08,
+          delay: 0.12,
+          ease: "power2.out",
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: "#contact",
+            start: "top 80%",
+            once: true,
+          },
+        });
+
+        // 7. Ambient Background Overlay Words
+        const aboutBgWords = gsap.utils.toArray<HTMLElement>(".about-bg-word");
+        if (aboutBgWords.length) {
+          const bgWordTl = gsap.timeline({ repeat: -1, repeatDelay: 0.8 });
+          bgWordTl
+            .fromTo(
+              aboutBgWords,
+              { yPercent: 115, opacity: 0 },
+              {
+                yPercent: 0,
+                opacity: 1,
+                duration: 0.45,
+                stagger: 0.35,
+                ease: "power3.out",
+              },
+            )
+            .to(aboutBgWords, {
+              yPercent: -115,
+              opacity: 0,
+              duration: 0.35,
+              stagger: 0.12,
+              delay: 1.6,
+              ease: "power2.in",
+            });
+        }
+
+        const techBgWords = gsap.utils.toArray<HTMLElement>(".tech-bg-word");
+        if (techBgWords.length) {
+          const techBgTl = gsap.timeline({ repeat: -1, repeatDelay: 0.8 });
+          techBgTl
+            .fromTo(
+              techBgWords,
+              { yPercent: 115, opacity: 0 },
+              {
+                yPercent: 0,
+                opacity: 1,
+                duration: 0.45,
+                stagger: 0.35,
+                ease: "power3.out",
+              },
+            )
+            .to(techBgWords, {
+              yPercent: -115,
+              opacity: 0,
+              duration: 0.35,
+              stagger: 0.12,
+              delay: 1.6,
+              ease: "power2.in",
+            });
+        }
+
+        const heroBgWords = gsap.utils.toArray<HTMLElement>(".hero-bg-word");
+        if (heroBgWords.length) {
+          const heroBgTl = gsap.timeline({ repeat: -1, repeatDelay: 1.0 });
+          heroBgTl
+            .fromTo(
+              heroBgWords,
+              { yPercent: 115, opacity: 0 },
+              {
+                yPercent: 0,
+                opacity: 1,
+                duration: 0.5,
+                stagger: 0.35,
+                ease: "power3.out",
+              },
+            )
+            .to(heroBgWords, {
+              yPercent: -115,
+              opacity: 0,
+              duration: 0.35,
+              stagger: 0.14,
+              delay: 2.0,
+              ease: "power2.in",
+            });
+        }
+
+        ScrollTrigger.refresh();
+      }, rootRef);
+    };
+
+    initAnimations();
+
+    const onResize = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (Math.abs(w - lastW) <= 10 && Math.abs(h - lastH) <= 60) return;
+      lastW = w;
+      lastH = h;
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(initAnimations, 150);
+    };
+    window.addEventListener("resize", onResize);
 
     return () => {
-      ctx.revert();
+      window.clearTimeout(resizeTimer);
+      window.removeEventListener("resize", onResize);
+      ctx?.revert();
     };
   }, []);
 
@@ -363,9 +586,10 @@ export function HomePage({
       {/* HERO SECTION */}
       <section
         id="hero"
-        className="scroll-mt-16 relative z-10 border-b border-outline-variant bg-surface overflow-x-clip"
+        className="home-panel scroll-mt-16 relative z-10 min-h-[calc(100svh-4rem)] overflow-x-clip border-b border-outline-variant"
       >
-        <div className="max-w-7xl mx-auto px-gutter-md md:px-page-margin relative lg:min-h-[min(640px,calc(100svh-4rem))] flex flex-col justify-end">
+        <div className="section-inner min-h-[calc(100svh-4rem)] flex flex-col justify-end">
+          <div className="max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin relative lg:min-h-[min(640px,calc(100svh-4rem))] flex flex-col justify-end">
           {/* Subtle Vertical Hairlines (Desktop 3-Column) */}
           <div
             aria-hidden="true"
@@ -515,7 +739,7 @@ export function HomePage({
             {/* Left Column */}
             <div className="relative z-20 lg:col-span-4 flex flex-col justify-between gap-gutter-lg py-gutter-md lg:py-gutter-xl">
               <div className="flex flex-col gap-gutter-md lg:pt-6">
-                <div className="inline-flex items-center gap-2">
+                <div className="hero-enter-left inline-flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => onNavigate("contact")}
@@ -530,13 +754,13 @@ export function HomePage({
                     <span className="text-label-md">Available for Projects</span>
                   </button>
                 </div>
-                <p className="font-body text-body-md text-on-surface-variant uppercase tracking-wide max-w-xs text-pretty">
+                <p className="hero-enter-left font-body text-body-md text-on-surface-variant uppercase tracking-wide max-w-xs text-pretty">
                   Full-Stack &amp; Frontend Software Engineer building scalable
                   web apps and 3D interfaces.
                 </p>
               </div>
 
-              <div className="flex flex-col gap-gutter-xs lg:w-[130%]">
+              <div className="hero-enter-left flex flex-col gap-gutter-xs lg:w-[130%]">
                 <span className="text-label-md text-primary tabular-nums">
                   ©2026
                 </span>
@@ -547,7 +771,7 @@ export function HomePage({
             </div>
 
             {/* Center Column: Cutout Portrait */}
-            <div className="lg:col-span-4 relative z-10 flex flex-col items-center justify-end overflow-visible">
+            <div className="hero-enter-center lg:col-span-4 relative z-10 flex flex-col items-center justify-end overflow-visible">
               <div className="relative z-10 w-full max-w-sm lg:max-w-none flex items-end justify-center">
                 <SafeImage
                   src={ASSETS.bobbyCutout}
@@ -576,7 +800,7 @@ export function HomePage({
 
             {/* Right Column: Floating 3D Mochi Card + Let's Talk Card */}
             <div className="relative z-20 lg:col-span-4 flex flex-col justify-between gap-gutter-lg py-gutter-md lg:py-gutter-xl">
-              <div className="flex justify-end lg:pt-2">
+              <div className="hero-enter-card flex justify-end lg:pt-2">
                 <div className="w-full max-w-[268px] sm:max-w-[288px] rounded-sm bg-surface-dim border-t-2 border-l-2 border-r-2 border-white overflow-hidden flex flex-col shadow-xl">
                   <div className="aspect-[4/3] w-full bg-surface-dim overflow-hidden">
                     <Mochi3D />
@@ -604,7 +828,7 @@ export function HomePage({
                 </div>
               </div>
 
-              <div className="flex justify-end">
+              <div className="hero-enter-card flex justify-end">
                 <a
                   href="#contact"
                   className="w-full max-w-xs rounded-sm bg-surface-container-lowest border border-outline-variant hover:border-primary p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change group"
@@ -641,164 +865,157 @@ export function HomePage({
             </div>
           </div>
         </div>
+        </div>
       </section>
 
       {/* ABOUT ME */}
       <section
         id="about"
-        className="scroll-mt-16 relative z-20 bg-surface pt-gutter-xl pb-gutter-lg overflow-x-clip"
+        className="scroll-mt-16 relative z-20 min-h-[calc(100svh-4rem)] flex flex-col justify-center py-section overflow-x-clip"
       >
-        <div className="section-inner">
-          <div className="relative max-w-6xl w-full mx-auto px-gutter-md md:px-page-margin text-center flex flex-col items-center gap-gutter-lg py-gutter-xl">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute top-0 left-gutter-md md:left-page-margin z-0 overflow-hidden opacity-55 max-w-xl"
-            >
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span className="overflow-hidden inline-block">
-                  <svg
-                    className="about-bg-word h-7 md:h-9 w-[124px] md:w-[152px] text-surface-container-high block"
-                    viewBox="0 0 152 36"
-                    fill="currentColor"
+        <div className="relative max-w-6xl w-full mx-auto px-gutter-md md:px-page-margin pt-16 md:pt-20 pb-gutter-md text-center flex flex-col items-center gap-gutter-lg">
+          {/* Left-side Kinetic Typography Background */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute top-0 left-gutter-md md:left-page-margin z-0 overflow-hidden opacity-55 max-w-xl"
+          >
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span className="overflow-hidden inline-block">
+                <svg
+                  className="about-bg-word h-7 md:h-9 w-[124px] md:w-[152px] text-surface-container-high block"
+                  viewBox="0 0 152 36"
+                  fill="currentColor"
+                >
+                  <text
+                    x="0"
+                    y="28"
+                    fontFamily="Alata, sans-serif"
+                    fontSize="26"
+                    letterSpacing="3"
                   >
-                    <text
-                      x="0"
-                      y="28"
-                      fontFamily="Alata, sans-serif"
-                      fontSize="26"
-                      letterSpacing="3"
-                    >
-                      CLARITY
-                    </text>
-                  </svg>
-                </span>
-                <span className="overflow-hidden inline-block">
-                  <svg
-                    className="about-bg-word h-7 md:h-9 w-20 md:w-24 text-surface-container-high block"
-                    viewBox="0 0 96 36"
-                    fill="currentColor"
+                    CLARITY
+                  </text>
+                </svg>
+              </span>
+              <span className="overflow-hidden inline-block">
+                <svg
+                  className="about-bg-word h-7 md:h-9 w-20 md:w-24 text-surface-container-high block"
+                  viewBox="0 0 96 36"
+                  fill="currentColor"
+                >
+                  <text
+                    x="0"
+                    y="28"
+                    fontFamily="Alata, sans-serif"
+                    fontSize="26"
+                    letterSpacing="3"
                   >
-                    <text
-                      x="0"
-                      y="28"
-                      fontFamily="Alata, sans-serif"
-                      fontSize="26"
-                      letterSpacing="3"
-                    >
-                      FROM
-                    </text>
-                  </svg>
-                </span>
-                <span className="overflow-hidden inline-block">
-                  <svg
-                    className="about-bg-word h-7 md:h-9 w-40 md:w-48 text-primary/30 block"
-                    viewBox="0 0 192 36"
-                    fill="currentColor"
+                    FROM
+                  </text>
+                </svg>
+              </span>
+              <span className="overflow-hidden inline-block">
+                <svg
+                  className="about-bg-word h-7 md:h-9 w-40 md:w-48 text-primary/30 block"
+                  viewBox="0 0 192 36"
+                  fill="currentColor"
+                >
+                  <text
+                    x="0"
+                    y="28"
+                    fontFamily="Alata, sans-serif"
+                    fontSize="26"
+                    letterSpacing="3"
                   >
-                    <text
-                      x="0"
-                      y="28"
-                      fontFamily="Alata, sans-serif"
-                      fontSize="26"
-                      letterSpacing="3"
-                    >
-                      INTERFACE
-                    </text>
-                  </svg>
-                </span>
-                <span className="overflow-hidden inline-block">
-                  <svg
-                    className="about-bg-word h-7 md:h-9 w-10 md:w-12 text-surface-container-high block"
-                    viewBox="0 0 48 36"
-                    fill="currentColor"
+                    INTERFACE
+                  </text>
+                </svg>
+              </span>
+              <span className="overflow-hidden inline-block">
+                <svg
+                  className="about-bg-word h-7 md:h-9 w-10 md:w-12 text-surface-container-high block"
+                  viewBox="0 0 48 36"
+                  fill="currentColor"
+                >
+                  <text
+                    x="0"
+                    y="28"
+                    fontFamily="Alata, sans-serif"
+                    fontSize="26"
+                    letterSpacing="3"
                   >
-                    <text
-                      x="0"
-                      y="28"
-                      fontFamily="Alata, sans-serif"
-                      fontSize="26"
-                      letterSpacing="3"
-                    >
-                      TO
-                    </text>
-                  </svg>
-                </span>
-                <span className="overflow-hidden inline-block">
-                  <svg
-                    className="about-bg-word h-7 md:h-9 w-[248px] md:w-[300px] text-primary/30 block"
-                    viewBox="0 0 300 36"
-                    fill="currentColor"
+                    TO
+                  </text>
+                </svg>
+              </span>
+              <span className="overflow-hidden inline-block">
+                <svg
+                  className="about-bg-word h-7 md:h-9 w-[248px] md:w-[300px] text-primary/30 block"
+                  viewBox="0 0 300 36"
+                  fill="currentColor"
+                >
+                  <text
+                    x="0"
+                    y="28"
+                    fontFamily="Alata, sans-serif"
+                    fontSize="26"
+                    letterSpacing="3"
                   >
-                    <text
-                      x="0"
-                      y="28"
-                      fontFamily="Alata, sans-serif"
-                      fontSize="26"
-                      letterSpacing="3"
-                    >
-                      INFRASTRUCTURE.
-                    </text>
-                  </svg>
-                </span>
-              </div>
-            </div>
-
-            <div className="relative z-10 inline-flex items-center gap-2">
-              <span
-                className="w-2 h-2 rounded-full bg-primary animate-pulse"
-                aria-hidden="true"
-              />
-              <span className="text-label-sm text-primary uppercase tracking-widest">
-                About Me • 01
+                    INFRASTRUCTURE.
+                  </text>
+                </svg>
               </span>
             </div>
+          </div>
 
-            <div className="relative z-10 max-w-5xl w-full flex flex-col gap-gutter-md text-center">
-              <p className="kinetic-about-line font-body text-title-lg md:text-headline-md text-on-surface leading-relaxed text-pretty">
-                I&apos;m {PROFILE.fullName} - an experienced Software Engineer
-                with 1+ year of hands-on experience designing and developing
-                full-stack web applications in {PROFILE.location}.
-              </p>
-              <p className="kinetic-about-line font-body text-body-lg text-on-surface-variant leading-relaxed text-pretty">
-                At Ragdalion Technology, I engineer enterprise platforms like
-                LPPOM Indonesia across 11 integrated RBAC modules, reusable
-                design systems with CLI and npm distribution, interactive
-                Three.js and WebGL 3D product showcases, real-time IoT
-                dashboards, and AI/OCR workflow POCs.
-              </p>
-              <p className="kinetic-about-line font-body text-body-lg text-on-surface-variant/90 leading-relaxed text-pretty">
-                Backed by a Bachelor of Information Technology from Universitas
-                Darma Persada and Hacktiv8&apos;s Full-Stack JavaScript
-                Immersive Program, I collaborate across product, QA, and backend
-                teams to ship scalable, maintainable digital solutions.
-              </p>
-            </div>
+          <div className="about-eyebrow-reveal relative z-10 inline-flex items-center gap-2">
+            <span
+              className="w-2 h-2 rounded-full bg-primary animate-pulse"
+              aria-hidden="true"
+            />
+            <span className="text-label-sm text-primary uppercase tracking-widest">
+              About Me • 01
+            </span>
+          </div>
 
-            <div className="relative z-10 about-fade-up pt-gutter-sm">
-              <button
-                type="button"
-                onClick={onOpenExperience}
-                className="group relative inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-surface-container border border-primary/50 hover:border-primary text-on-surface hover:bg-primary-container hover:text-on-primary-container transition-all duration-state-change shadow-lg cursor-pointer"
+          <div className="relative z-10 max-w-5xl w-full flex flex-col gap-gutter-md text-center">
+            <p className="kinetic-about-line font-body text-title-lg md:text-headline-md text-on-surface leading-relaxed text-pretty">
+              I&apos;m {PROFILE.fullName} - a Software Engineer based in{" "}
+              {PROFILE.location}, crafting scalable full-stack web applications
+              and interactive digital products.
+            </p>
+            <p className="kinetic-about-line font-body text-body-lg text-on-surface-variant leading-relaxed text-pretty">
+              I design and engineer end-to-end systems - from modular web
+              platforms and reusable design systems to real-time dashboards,
+              automated workflows, and interactive 3D WebGL experiences built
+              for clarity, performance, and long-term maintainability.
+            </p>
+          </div>
+
+          <div className="about-fade-up relative z-10 pt-gutter-sm">
+            <button
+              type="button"
+              onClick={onOpenExperience}
+              className="group relative inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-surface-container border border-primary/50 hover:border-primary text-on-surface hover:bg-primary-container hover:text-on-primary-container transition-all duration-state-change shadow-lg cursor-pointer"
+            >
+              <span
+                className="material-symbols-outlined text-title-md text-primary group-hover:text-on-primary-container transition-colors duration-state-change"
+                aria-hidden="true"
               >
-                <span
-                  className="material-symbols-outlined text-title-md text-primary group-hover:text-on-primary-container transition-colors duration-state-change"
-                  aria-hidden="true"
-                >
-                  route
+                route
+              </span>
+              <span className="text-label-lg font-medium tracking-wide">
+                Experience Roadmap
+              </span>
+              <span
+                className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-container/25 group-hover:bg-on-primary-container/15 text-primary group-hover:text-on-primary-container transition-colors duration-state-change"
+                aria-hidden="true"
+              >
+                <span className="material-symbols-outlined text-label-md">
+                  north_east
                 </span>
-                <span className="text-label-lg font-medium tracking-wide">
-                  Experience Roadmap
-                </span>
-                <span
-                  className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-container/25 group-hover:bg-on-primary-container/15 text-primary group-hover:text-on-primary-container transition-colors duration-state-change"
-                  aria-hidden="true"
-                >
-                  <span className="material-symbols-outlined text-label-md">
-                    north_east
-                  </span>
-                </span>
-              </button>
-            </div>
+              </span>
+            </button>
           </div>
         </div>
       </section>
@@ -806,19 +1023,19 @@ export function HomePage({
       {/* SELECTED WORK / VERTICAL INFINITE BENTO GALLERY */}
       <section
         id="work"
-        className="scroll-mt-16 relative z-30 bg-surface py-gutter-xl overflow-x-clip"
+        className="scroll-mt-16 relative z-30 py-gutter-xl overflow-x-clip"
       >
         <div className="flex flex-col gap-gutter-lg">
           <div className="max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-sm">
-            <span className="text-label-sm text-primary uppercase">
+            <span className="work-reveal text-label-sm text-primary uppercase">
               Selected Work
             </span>
-            <h2 className="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            <h2 className="work-reveal font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
               Featured Case Studies
             </h2>
           </div>
 
-          <div className="max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin">
+          <div className="work-bento-reveal max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin">
             <div className="relative w-full rounded-lg overflow-hidden">
               <div
                 aria-hidden="true"
@@ -835,7 +1052,9 @@ export function HomePage({
                       key={clusterIdx}
                       ref={clusterIdx === 1 ? bentoClusterRef : undefined}
                       aria-hidden={clusterIdx !== 1 ? "true" : undefined}
-                      className="grid grid-cols-2 md:grid-cols-12 gap-3 w-full shrink-0"
+                      className={`${
+                        clusterIdx === 1 ? "bento-cluster-main " : ""
+                      }grid grid-cols-2 md:grid-cols-12 gap-3 w-full shrink-0`}
                     >
                       {BENTO_TILES.map((tile) => (
                         <button
@@ -870,25 +1089,25 @@ export function HomePage({
       {/* FULLSTACK TECH STACK */}
       <section
         id="tech-stack"
-        className="scroll-mt-16 relative z-40 bg-surface pt-section pb-section overflow-x-clip"
+        className="scroll-mt-16 relative z-40 pt-section pb-section overflow-x-clip"
       >
-        <div className="section-inner flex flex-col gap-gutter-lg">
+        <div className="flex flex-col gap-gutter-lg">
           <div className="flex flex-col gap-gutter-md">
             <div className="max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin pt-gutter-lg flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
               <div className="flex flex-col gap-1">
-                <span className="text-label-sm text-primary uppercase">
+                <span className="tech-reveal text-label-sm text-primary uppercase">
                   Tech Stack
                 </span>
-                <h3 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                <h3 className="tech-reveal font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
                   Modern Fullstack Ecosystem
                 </h3>
               </div>
-              <span className="text-label-sm text-on-surface-variant uppercase">
+              <span className="tech-reveal text-label-sm text-on-surface-variant uppercase">
                 Hover Orb to Cycle Stack
               </span>
             </div>
 
-            <div className="w-full relative overflow-hidden bg-gradient-to-b from-surface via-surface-dim to-surface py-gutter-xl flex flex-col items-center justify-center">
+            <div className="tech-orb-reveal w-full relative overflow-hidden bg-gradient-to-b from-transparent via-surface-dim/45 to-transparent py-gutter-xl flex flex-col items-center justify-center">
               <div
                 aria-hidden="true"
                 className="pointer-events-none select-none absolute top-4 left-gutter-md md:top-6 md:left-page-margin z-0 overflow-hidden opacity-55 max-w-xl"
@@ -974,24 +1193,24 @@ export function HomePage({
       {/* CONTACT CTA */}
       <section
         id="contact"
-        className="scroll-mt-16 relative z-50 bg-surface py-section"
+        className="scroll-mt-16 relative z-[45] py-section"
       >
-        <div className="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
-          <div className="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl md:p-section flex flex-col md:flex-row md:items-center justify-between gap-gutter-xl">
+        <div className="max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin">
+          <div className="contact-card-reveal rounded-lg bg-surface-container border border-outline-variant p-gutter-xl md:p-section flex flex-col md:flex-row md:items-center justify-between gap-gutter-xl">
             <div className="flex flex-col gap-gutter-md max-w-xl">
-              <span className="text-label-sm text-primary uppercase">
+              <span className="contact-item-reveal text-label-sm text-primary uppercase">
                 Start a Conversation
               </span>
-              <h2 className="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              <h2 className="contact-item-reveal font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
                 Let&apos;s build your next digital product.
               </h2>
-              <p className="text-body-lg text-on-surface-variant text-pretty">
+              <p className="contact-item-reveal text-body-lg text-on-surface-variant text-pretty">
                 Available for full-stack web engineering, frontend
                 architecture, and interactive 3D web projects.
               </p>
             </div>
 
-            <div className="flex flex-col items-start md:items-end gap-gutter-md shrink-0">
+            <div className="contact-item-reveal flex flex-col items-start md:items-end gap-gutter-md shrink-0">
               <button
                 type="button"
                 onClick={() => onNavigate("contact")}

@@ -3,7 +3,7 @@ import { SafeImage } from '../components/SafeImage';
 
 export function AboutPage() {
   return (
-    <main className="flex-1 flex items-center py-section">
+    <main className="relative z-10 flex-1 flex items-center py-section">
       <div className="max-w-6xl w-full mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         {/* Left: Transparent Cutout Portrait */}
         <div className="lg:col-span-5 flex justify-center">

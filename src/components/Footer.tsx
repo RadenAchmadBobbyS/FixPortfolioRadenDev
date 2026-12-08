@@ -15,9 +15,9 @@ const SOCIAL_LINKS = [
 export function Footer({ onNavigate, elevated = false }: FooterProps) {
   return (
     <footer
-      className={`${
-        elevated ? 'relative z-30 ' : ''
-      }border-t border-outline-variant bg-surface-dim py-gutter-xl`}
+      className={`relative ${
+        elevated ? 'z-30' : 'z-10'
+      } border-t border-outline-variant bg-surface-dim/85 backdrop-blur-sm py-gutter-xl`}
     >
       <div className="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
         <div className="flex items-center gap-gutter-md">

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PageRoute, ProjectKey } from './data/portfolio';
 import { Navbar } from './components/Navbar';
+import { HalftoneWaveBackground } from './components/HalftoneWaveBackground';
 import { Footer } from './components/Footer';
 import {
   PageTransitionOverlay,
@@ -83,10 +84,12 @@ export default function App() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col bg-surface ${
+      className={`relative min-h-screen flex flex-col ${
         activePage === 'work' ? 'overflow-x-hidden' : ''
       }`}
     >
+      <HalftoneWaveBackground />
+
       <Navbar
         activePage={activePage}
         onNavigate={handleNavigate}
@@ -94,7 +97,7 @@ export default function App() {
       />
 
       {activePage === 'home' && (
-        <main className="flex-1">
+        <main className="relative z-10 flex-1">
           <HomePage
             onNavigate={handleNavigate}
             onOpenProject={(key) => setModalProjectKey(key)}

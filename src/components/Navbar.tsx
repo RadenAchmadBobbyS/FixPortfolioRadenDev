@@ -26,7 +26,7 @@ export function Navbar({ activePage, onNavigate, translucent = false }: NavbarPr
   return (
     <header
       className={`sticky top-0 z-50 border-b border-outline-variant ${
-        translucent ? 'bg-surface/95 backdrop-blur-sm' : 'bg-surface'
+        translucent ? 'bg-surface/90 backdrop-blur-sm' : 'bg-surface/85 backdrop-blur-md'
       }`}
     >
       <div className="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">

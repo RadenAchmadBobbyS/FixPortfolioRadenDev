@@ -217,7 +217,7 @@ export function WorkPage() {
   };
 
   return (
-    <main className="flex-1 relative overflow-hidden bg-surface min-h-[calc(100svh-4rem)] select-none">
+    <main className="relative z-10 flex-1 overflow-hidden min-h-[calc(100svh-4rem)] select-none">
       {/* Corner Editorial Label */}
       <div className="pointer-events-none absolute top-6 left-6 md:top-8 md:left-10 z-30 flex flex-col gap-0.5 bg-surface/85 backdrop-blur-sm px-3.5 py-2 rounded-sm border border-outline-variant">
         <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight leading-none">

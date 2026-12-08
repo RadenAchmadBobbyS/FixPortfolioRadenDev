@@ -70,7 +70,7 @@ export function ContactPage() {
   const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}`;
 
   return (
-    <main className="flex-1 flex items-center py-section">
+    <main className="relative z-10 flex-1 flex items-center py-section">
       <div className="max-w-5xl w-full mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
         {/* Left Editorial Contact Info */}
         <div className="lg:col-span-5 flex flex-col gap-gutter-md">
