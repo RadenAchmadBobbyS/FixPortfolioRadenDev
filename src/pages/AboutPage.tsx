@@ -1,4 +1,4 @@
-import { ASSETS, EXPERIENCE_ROADMAP } from '../data/portfolio';
+import { ASSETS, EXPERIENCE_ROADMAP, PROFILE } from '../data/portfolio';
 import { SafeImage } from '../components/SafeImage';
 
 export function AboutPage() {
@@ -10,7 +10,7 @@ export function AboutPage() {
           <div className="relative w-full max-w-sm flex justify-center">
             <SafeImage
               src={ASSETS.bobbyCutout}
-              alt="Bobby Syakir — Product Designer and Fullstack Engineer"
+              alt={`${PROFILE.fullName} - ${PROFILE.role}`}
               style={{
                 WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 68%, rgba(0,0,0,0) 98%)',
                 maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 68%, rgba(0,0,0,0) 98%)',
@@ -20,25 +20,32 @@ export function AboutPage() {
           </div>
         </div>
 
-        {/* Right: Minimalist Bio + Simple 3-Step Roadmap */}
+        {/* Right: Bio + Experience & Education Roadmap */}
         <div className="lg:col-span-7 flex flex-col gap-gutter-xl">
           <div className="flex flex-col gap-gutter-md">
             <span className="text-label-sm text-primary uppercase tracking-widest">
-              About • Bobby Syakir
+              About • {PROFILE.fullName}
             </span>
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-surface leading-tight text-balance">
               Clarity from interface to infrastructure.
             </h1>
             <p className="text-body-lg text-on-surface-variant text-pretty max-w-xl">
-              Product Designer and Fullstack Engineer in Jakarta with 7+ years of experience
-              crafting minimalist digital products, cohesive design systems, and resilient web
-              platforms.
+              Experienced Software Engineer in {PROFILE.location} with 1+ year of hands-on experience designing and developing full-stack web applications across React.js, Next.js, Vue.js, Node.js, and Three.js / WebGL.
             </p>
+            <div className="flex flex-wrap items-center gap-x-gutter-lg gap-y-2 text-label-md text-on-surface-variant pt-1">
+              <span>{PROFILE.location}</span>
+              <span>•</span>
+              <a href={`mailto:${PROFILE.email}`} className="hover:text-primary transition-colors">
+                {PROFILE.email}
+              </a>
+              <span>•</span>
+              <span>{PROFILE.phone}</span>
+            </div>
           </div>
 
           <div className="flex flex-col gap-gutter-md pt-gutter-lg border-t border-outline-variant">
             <span className="text-label-sm text-on-surface-variant uppercase tracking-widest">
-              Experience Roadmap
+              Experience &amp; Education
             </span>
             <div className="relative pl-5 border-l border-outline-variant flex flex-col gap-gutter-md">
               {EXPERIENCE_ROADMAP.map((item) => (
@@ -53,7 +60,7 @@ export function AboutPage() {
                     }`}
                   />
                   <span className="font-title text-title-md text-on-surface">
-                    {item.role} — {item.companyShort}
+                    {item.role} - {item.companyShort}
                   </span>
                   <span
                     className={`text-label-sm tabular-nums ${

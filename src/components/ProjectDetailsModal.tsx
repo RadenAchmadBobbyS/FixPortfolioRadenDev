@@ -19,6 +19,8 @@ export function ProjectDetailsModal({
   const trackRef = useRef<HTMLDivElement | null>(null);
   const detailsRef = useRef<HTMLDivElement | null>(null);
   const prevOpenRef = useRef(false);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   const project = projectKey ? PROJECTS[projectKey] : null;
 
@@ -67,7 +69,7 @@ export function ProjectDetailsModal({
     }
 
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') onCloseRef.current();
     };
     window.addEventListener('keydown', handleKey);
 
@@ -75,7 +77,7 @@ export function ProjectDetailsModal({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKey);
     };
-  }, [projectKey, onClose]);
+  }, [projectKey]);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -171,7 +173,9 @@ export function ProjectDetailsModal({
             {project.images.map((src, i) => (
               <div
                 key={`${project.id}-${i}`}
-                className="modal-gallery-card w-[78%] sm:w-[64%] aspect-[16/10] shrink-0 snap-start rounded-DEFAULT overflow-hidden border border-outline-variant bg-surface-container-low"
+                className={`modal-gallery-card ${
+                  project.images.length === 1 ? 'w-full' : 'w-[78%] sm:w-[64%]'
+                } aspect-[16/10] shrink-0 snap-start rounded-DEFAULT overflow-hidden border border-outline-variant bg-surface-container-low`}
               >
                 <SafeImage
                   src={src}

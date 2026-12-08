@@ -1,13 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { PROJECT_ORDER, PROJECTS, type ProjectItem } from '../data/portfolio';
-import { SafeImage } from '../components/SafeImage';
+import { useEffect, useMemo, useRef, useState } from "react";
+import gsap from "gsap";
+import { PROJECT_ORDER, PROJECTS, type ProjectItem } from "../data/portfolio";
+import { SafeImage } from "../components/SafeImage";
 
 const TILE_W = 240;
 const TILE_H = 290;
 const GAP = 16;
-const COLS = 3;
-const ROWS = 2;
+const COLS = 6;
+const ROWS = 3;
 const CLUSTER_W = COLS * (TILE_W + GAP);
 const CLUSTER_H = ROWS * (TILE_H + GAP);
 
@@ -30,7 +30,10 @@ export function WorkPage() {
             const pIdx = (r * COLS + c) % workProjects.length;
             const x = cx * CLUSTER_W + c * (TILE_W + GAP) - CLUSTER_W / 2;
             const y =
-              cy * CLUSTER_H + r * (TILE_H + GAP) - CLUSTER_H / 2 + (c % 2 === 1 ? 36 : 0);
+              cy * CLUSTER_H +
+              r * (TILE_H + GAP) -
+              CLUSTER_H / 2 +
+              (c % 2 === 1 ? 36 : 0);
             out.push({
               key: `${cy}-${cx}-${r}-${c}`,
               projectIndex: pIdx,
@@ -50,7 +53,9 @@ export function WorkPage() {
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
 
-  const [selectedProjectIdx, setSelectedProjectIdx] = useState<number | null>(null);
+  const [selectedProjectIdx, setSelectedProjectIdx] = useState<number | null>(
+    null,
+  );
   const [openedByHover, setOpenedByHover] = useState(false);
 
   const modalOpenRef = useRef(false);
@@ -73,7 +78,8 @@ export function WorkPage() {
     let lastY = 0;
     let rafId = 0;
 
-    const wrap = (val: number, span: number) => (((val % span) + span) % span) - span / 2;
+    const wrap = (val: number, span: number) =>
+      (((val % span) + span) % span) - span / 2;
 
     const applyTransform = () => {
       const wx = wrap(panX, CLUSTER_W);
@@ -93,28 +99,43 @@ export function WorkPage() {
     };
     rafId = window.requestAnimationFrame(loop);
 
+    let startX = 0;
+    let startY = 0;
+
     const onPointerDown = (e: PointerEvent) => {
       if (e.button !== 0 || modalOpenRef.current) return;
       isDraggingRef.current = true;
       dragDistRef.current = 0;
+      startX = e.clientX;
+      startY = e.clientY;
       lastX = e.clientX;
       lastY = e.clientY;
-      if (hoverTimerRef.current !== null) window.clearTimeout(hoverTimerRef.current);
-      viewport.setPointerCapture(e.pointerId);
+      if (hoverTimerRef.current !== null)
+        window.clearTimeout(hoverTimerRef.current);
     };
 
     const onPointerMove = (e: PointerEvent) => {
       if (!isDraggingRef.current) return;
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      dragDistRef.current += Math.hypot(dx, dy);
-      const rad = (7 * Math.PI) / 180;
-      const rdx = dx * Math.cos(rad) - dy * Math.sin(rad);
-      const rdy = dx * Math.sin(rad) + dy * Math.cos(rad);
-      panX += rdx;
-      panY += rdy;
-      velX = rdx * 0.4;
-      velY = rdy * 0.4;
+      const totalDist = Math.hypot(e.clientX - startX, e.clientY - startY);
+      dragDistRef.current = Math.max(dragDistRef.current, totalDist);
+      if (dragDistRef.current > 6) {
+        if (!viewport.hasPointerCapture(e.pointerId)) {
+          try {
+            viewport.setPointerCapture(e.pointerId);
+          } catch {
+            // Ignore if pointer is no longer active
+          }
+        }
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        const rad = (7 * Math.PI) / 180;
+        const rdx = dx * Math.cos(rad) - dy * Math.sin(rad);
+        const rdy = dx * Math.sin(rad) + dy * Math.cos(rad);
+        panX += rdx;
+        panY += rdy;
+        velX = rdx * 0.4;
+        velY = rdy * 0.4;
+      }
       lastX = e.clientX;
       lastY = e.clientY;
     };
@@ -125,6 +146,9 @@ export function WorkPage() {
       if (viewport.hasPointerCapture(e.pointerId)) {
         viewport.releasePointerCapture(e.pointerId);
       }
+      window.setTimeout(() => {
+        dragDistRef.current = 0;
+      }, 0);
     };
 
     const onWheel = (e: WheelEvent) => {
@@ -134,20 +158,21 @@ export function WorkPage() {
       panY -= e.deltaY * 0.8;
     };
 
-    viewport.addEventListener('pointerdown', onPointerDown);
-    viewport.addEventListener('pointermove', onPointerMove);
-    viewport.addEventListener('pointerup', endDrag);
-    viewport.addEventListener('pointercancel', endDrag);
-    viewport.addEventListener('wheel', onWheel, { passive: false });
+    viewport.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+    viewport.addEventListener("wheel", onWheel, { passive: false });
 
     return () => {
       window.cancelAnimationFrame(rafId);
-      if (hoverTimerRef.current !== null) window.clearTimeout(hoverTimerRef.current);
-      viewport.removeEventListener('pointerdown', onPointerDown);
-      viewport.removeEventListener('pointermove', onPointerMove);
-      viewport.removeEventListener('pointerup', endDrag);
-      viewport.removeEventListener('pointercancel', endDrag);
-      viewport.removeEventListener('wheel', onWheel);
+      if (hoverTimerRef.current !== null)
+        window.clearTimeout(hoverTimerRef.current);
+      viewport.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", endDrag);
+      window.removeEventListener("pointercancel", endDrag);
+      viewport.removeEventListener("wheel", onWheel);
     };
   }, []);
 
@@ -156,24 +181,29 @@ export function WorkPage() {
 
     if (overlayRef.current && cardRef.current) {
       gsap.killTweensOf([overlayRef.current, cardRef.current]);
-      gsap.fromTo(overlayRef.current, { opacity: 0 }, { opacity: 1, duration: 0.24, ease: 'power2.out' });
+      gsap.fromTo(
+        overlayRef.current,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.24, ease: "power2.out" },
+      );
       gsap.fromTo(
         cardRef.current,
         { opacity: 0, scale: 0.95, y: 16 },
-        { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: 'power3.out' }
+        { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "power3.out" },
       );
     }
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         setSelectedProjectIdx(null);
       }
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [selectedProjectIdx]);
 
-  const activeProject = selectedProjectIdx !== null ? workProjects[selectedProjectIdx] : null;
+  const activeProject =
+    selectedProjectIdx !== null ? workProjects[selectedProjectIdx] : null;
 
   const openDetail = (pIdx: number, viaHover: boolean) => {
     setOpenedByHover(viaHover);
@@ -181,12 +211,13 @@ export function WorkPage() {
   };
 
   const closeDetail = () => {
-    if (hoverTimerRef.current !== null) window.clearTimeout(hoverTimerRef.current);
+    if (hoverTimerRef.current !== null)
+      window.clearTimeout(hoverTimerRef.current);
     setSelectedProjectIdx(null);
   };
 
   return (
-    <main className="flex-1 relative overflow-hidden bg-surface min-h-[680px] select-none">
+    <main className="flex-1 relative overflow-hidden bg-surface min-h-[calc(100svh-4rem)] select-none">
       {/* Corner Editorial Label */}
       <div className="pointer-events-none absolute top-6 left-6 md:top-8 md:left-10 z-30 flex flex-col gap-0.5 bg-surface/85 backdrop-blur-sm px-3.5 py-2 rounded-sm border border-outline-variant">
         <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight leading-none">
@@ -205,7 +236,7 @@ export function WorkPage() {
       >
         <div
           className="absolute inset-0 flex items-center justify-center"
-          style={{ transform: 'rotate(-7deg) scale(1.18)' }}
+          style={{ transform: "rotate(-7deg) scale(1.18)" }}
         >
           <div ref={canvasRef} className="relative will-change-transform">
             {tiles.map((t) => (
@@ -222,7 +253,8 @@ export function WorkPage() {
                 }}
                 onMouseEnter={() => {
                   if (isDraggingRef.current || modalOpenRef.current) return;
-                  if (hoverTimerRef.current !== null) window.clearTimeout(hoverTimerRef.current);
+                  if (hoverTimerRef.current !== null)
+                    window.clearTimeout(hoverTimerRef.current);
                   hoverTimerRef.current = window.setTimeout(() => {
                     if (!isDraggingRef.current && !modalOpenRef.current) {
                       openDetail(t.projectIndex, true);
@@ -230,14 +262,15 @@ export function WorkPage() {
                   }, 380);
                 }}
                 onMouseLeave={() => {
-                  if (hoverTimerRef.current !== null) window.clearTimeout(hoverTimerRef.current);
+                  if (hoverTimerRef.current !== null)
+                    window.clearTimeout(hoverTimerRef.current);
                 }}
                 onClick={() => {
                   if (dragDistRef.current > 6) return;
                   openDetail(t.projectIndex, false);
                 }}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
+                  if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
                     openDetail(t.projectIndex, false);
                   }
@@ -249,7 +282,7 @@ export function WorkPage() {
                     src={t.project.primaryImage}
                     alt={t.project.shortTitle}
                     draggable={false}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter pointer-events-none"
+                    className="w-full h-full object-cover grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 group-focus-visible:grayscale-0 group-focus-visible:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out pointer-events-none"
                   />
                 </div>
                 <div className="flex items-center justify-between px-0.5">
@@ -332,22 +365,35 @@ export function WorkPage() {
                 >
                   {activeProject.shortTitle}
                 </h2>
+                <p className="text-body-md text-on-surface-variant text-pretty">
+                  {activeProject.shortDesc}
+                </p>
 
                 <div className="border-t border-outline-variant pt-gutter-md grid grid-cols-3 gap-y-2 text-label-sm">
-                  <span className="font-mono text-on-surface-variant uppercase">Category</span>
+                  <span className="font-mono text-on-surface-variant uppercase">
+                    Category
+                  </span>
                   <span className="col-span-2 text-on-surface uppercase">
                     {activeProject.category}
                   </span>
 
-                  <span className="font-mono text-on-surface-variant uppercase">Client</span>
+                  <span className="font-mono text-on-surface-variant uppercase">
+                    Client
+                  </span>
                   <span className="col-span-2 text-on-surface uppercase">
                     {activeProject.client}
                   </span>
 
-                  <span className="font-mono text-on-surface-variant uppercase">Role</span>
-                  <span className="col-span-2 text-on-surface uppercase">{activeProject.role}</span>
+                  <span className="font-mono text-on-surface-variant uppercase">
+                    Role
+                  </span>
+                  <span className="col-span-2 text-on-surface uppercase">
+                    {activeProject.role}
+                  </span>
 
-                  <span className="font-mono text-on-surface-variant uppercase">Year</span>
+                  <span className="font-mono text-on-surface-variant uppercase">
+                    Year
+                  </span>
                   <span className="col-span-2 text-on-surface tabular-nums">
                     {activeProject.year}
                   </span>

@@ -1,23 +1,33 @@
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 
 interface SafeImageProps {
   src: string;
+  fallbackSrc?: string;
   alt: string;
   className?: string;
   style?: CSSProperties;
+  fallbackStyle?: CSSProperties;
   draggable?: boolean;
   fallbackLabel?: string;
 }
 
 export function SafeImage({
   src,
+  fallbackSrc,
   alt,
   className = '',
   style,
+  fallbackStyle,
   draggable,
   fallbackLabel,
 }: SafeImageProps) {
+  const [useFallback, setUseFallback] = useState(false);
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setUseFallback(false);
+    setFailed(false);
+  }, [src, fallbackSrc]);
 
   if (failed) {
     return (
@@ -39,15 +49,25 @@ export function SafeImage({
     );
   }
 
+  const activeSrc = useFallback && fallbackSrc ? fallbackSrc : src;
+  const activeStyle =
+    useFallback && fallbackStyle ? { ...style, ...fallbackStyle } : style;
+
   return (
     <img
-      src={src}
+      src={activeSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       draggable={draggable}
-      style={style}
+      style={activeStyle}
       className={className}
-      onError={() => setFailed(true)}
+      onError={() => {
+        if (!useFallback && fallbackSrc && fallbackSrc !== src) {
+          setUseFallback(true);
+        } else {
+          setFailed(true);
+        }
+      }}
     />
   );
 }

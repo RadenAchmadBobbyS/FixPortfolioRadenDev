@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { TECH_STACK, type TechStackItem } from '../data/portfolio';
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { TECH_STACK, type TechStackItem } from "../data/portfolio";
 
 interface TechOrbProps {
   showSubCaption?: boolean;
@@ -8,16 +8,16 @@ interface TechOrbProps {
 }
 
 function sampleIconPoints(
-  id: TechStackItem['id'],
+  id: TechStackItem["id"],
   count: number,
   cx: number,
   cy: number,
-  orbRadius: number
+  orbRadius: number,
 ) {
-  const off = document.createElement('canvas');
+  const off = document.createElement("canvas");
   off.width = 160;
   off.height = 160;
-  const octx = off.getContext('2d');
+  const octx = off.getContext("2d");
   if (!octx) {
     return Array.from({ length: count }, () => ({ x: cx, y: cy }));
   }
@@ -25,13 +25,13 @@ function sampleIconPoints(
   octx.clearRect(0, 0, 160, 160);
   octx.save();
   octx.translate(80, 80);
-  octx.strokeStyle = '#ffffff';
-  octx.fillStyle = '#ffffff';
+  octx.strokeStyle = "#ffffff";
+  octx.fillStyle = "#ffffff";
   octx.lineWidth = 5.5;
-  octx.lineCap = 'round';
-  octx.lineJoin = 'round';
+  octx.lineCap = "round";
+  octx.lineJoin = "round";
 
-  if (id === 'react') {
+  if (id === "react") {
     for (let i = 0; i < 3; i++) {
       octx.save();
       octx.rotate((i * Math.PI) / 3);
@@ -43,7 +43,7 @@ function sampleIconPoints(
     octx.beginPath();
     octx.arc(0, 0, 10, 0, Math.PI * 2);
     octx.fill();
-  } else if (id === 'nextjs') {
+  } else if (id === "nextjs") {
     octx.beginPath();
     octx.arc(0, 0, 48, 0, Math.PI * 2);
     octx.stroke();
@@ -55,13 +55,13 @@ function sampleIconPoints(
     octx.moveTo(20, -22);
     octx.lineTo(20, 6);
     octx.stroke();
-  } else if (id === 'typescript') {
+  } else if (id === "typescript") {
     octx.strokeRect(-42, -42, 84, 84);
-    octx.font = 'bold 42px Alata, sans-serif';
-    octx.textAlign = 'center';
-    octx.textBaseline = 'middle';
-    octx.fillText('TS', 4, 4);
-  } else if (id === 'nodejs') {
+    octx.font = "bold 42px Alata, sans-serif";
+    octx.textAlign = "center";
+    octx.textBaseline = "middle";
+    octx.fillText("TS", 4, 4);
+  } else if (id === "nodejs") {
     octx.beginPath();
     for (let i = 0; i < 6; i++) {
       const a = (i * Math.PI) / 3 - Math.PI / 6;
@@ -72,11 +72,11 @@ function sampleIconPoints(
     }
     octx.closePath();
     octx.stroke();
-    octx.font = 'bold 34px Alata, sans-serif';
-    octx.textAlign = 'center';
-    octx.textBaseline = 'middle';
-    octx.fillText('JS', 0, 2);
-  } else if (id === 'postgres') {
+    octx.font = "bold 34px Alata, sans-serif";
+    octx.textAlign = "center";
+    octx.textBaseline = "middle";
+    octx.fillText("JS", 0, 2);
+  } else if (id === "postgres") {
     octx.beginPath();
     octx.ellipse(0, -28, 38, 14, 0, 0, Math.PI * 2);
     octx.stroke();
@@ -89,43 +89,56 @@ function sampleIconPoints(
     octx.beginPath();
     octx.ellipse(0, 0, 38, 12, 0, 0, Math.PI);
     octx.stroke();
-  } else if (id === 'docker') {
-    const boxes: [number, number][] = [
-      [-32, -4],
-      [-12, -4],
-      [8, -4],
-      [-22, -24],
-      [-2, -24],
-      [18, -24],
-    ];
-    boxes.forEach(([bx, by]) => octx.fillRect(bx, by, 15, 15));
+  } else if (id === "threejs") {
     octx.beginPath();
-    octx.moveTo(-46, 18);
-    octx.quadraticCurveTo(0, 52, 46, 16);
-    octx.lineTo(34, 16);
-    octx.lineTo(-46, 16);
+    octx.moveTo(0, -48);
+    octx.lineTo(44, 34);
+    octx.lineTo(-44, 34);
     octx.closePath();
     octx.stroke();
-  } else if (id === 'python') {
     octx.beginPath();
-    octx.roundRect(-24, -44, 48, 38, 14);
+    octx.moveTo(-22, -7);
+    octx.lineTo(22, -7);
+    octx.lineTo(0, 34);
+    octx.closePath();
+    octx.stroke();
+  } else if (id === "vuejs") {
+    octx.beginPath();
+    octx.moveTo(-46, -34);
+    octx.lineTo(0, 44);
+    octx.lineTo(46, -34);
+    octx.lineTo(24, -34);
+    octx.lineTo(0, 8);
+    octx.lineTo(-24, -34);
+    octx.closePath();
+    octx.stroke();
+  } else if (id === "dotnet") {
+    octx.strokeRect(-46, -36, 92, 72);
+    octx.font = "bold 34px Alata, sans-serif";
+    octx.textAlign = "center";
+    octx.textBaseline = "middle";
+    octx.fillText(".NET", 0, 2);
+  } else if (id === "mongodb") {
+    octx.beginPath();
+    octx.moveTo(0, -46);
+    octx.quadraticCurveTo(32, -8, 16, 26);
+    octx.quadraticCurveTo(0, 40, 0, 46);
+    octx.quadraticCurveTo(0, 40, -16, 26);
+    octx.quadraticCurveTo(-32, -8, 0, -46);
     octx.stroke();
     octx.beginPath();
-    octx.roundRect(-24, 6, 48, 38, 14);
+    octx.moveTo(0, -26);
+    octx.lineTo(0, 46);
     octx.stroke();
-    octx.beginPath();
-    octx.arc(-8, -28, 4, 0, Math.PI * 2);
-    octx.arc(8, 28, 4, 0, Math.PI * 2);
-    octx.fill();
-  } else if (id === 'go') {
-    octx.font = 'bold 46px Alata, sans-serif';
-    octx.textAlign = 'center';
-    octx.textBaseline = 'middle';
-    octx.fillText('GO', 0, 2);
+  } else if (id === "go") {
+    octx.font = "bold 46px Alata, sans-serif";
+    octx.textAlign = "center";
+    octx.textBaseline = "middle";
+    octx.fillText("GO", 0, 2);
     octx.beginPath();
     octx.arc(0, 0, 50, 0, Math.PI * 2);
     octx.stroke();
-  } else if (id === 'graphql') {
+  } else if (id === "graphql") {
     octx.beginPath();
     for (let i = 0; i < 6; i++) {
       const a = (i * Math.PI) / 3 - Math.PI / 2;
@@ -146,31 +159,6 @@ function sampleIconPoints(
       else octx.lineTo(x, y);
     }
     octx.closePath();
-    octx.stroke();
-  } else if (id === 'k8s') {
-    octx.beginPath();
-    octx.arc(0, 0, 36, 0, Math.PI * 2);
-    octx.stroke();
-    for (let i = 0; i < 7; i++) {
-      const a = (i * 2 * Math.PI) / 7 - Math.PI / 2;
-      octx.beginPath();
-      octx.moveTo(0, 0);
-      octx.lineTo(Math.cos(a) * 50, Math.sin(a) * 50);
-      octx.stroke();
-    }
-  } else if (id === 'aws') {
-    octx.font = 'bold 34px Alata, sans-serif';
-    octx.textAlign = 'center';
-    octx.textBaseline = 'middle';
-    octx.fillText('AWS', 0, -10);
-    octx.beginPath();
-    octx.moveTo(-38, 16);
-    octx.quadraticCurveTo(0, 40, 38, 14);
-    octx.stroke();
-    octx.beginPath();
-    octx.moveTo(28, 12);
-    octx.lineTo(40, 14);
-    octx.lineTo(35, 26);
     octx.stroke();
   } else {
     octx.beginPath();
@@ -199,11 +187,12 @@ function sampleIconPoints(
 
   const pts: { x: number; y: number }[] = [];
   for (let i = 0; i < count; i++) {
-    const pick =
-      candidates[(i * 7 + Math.floor(Math.random() * 3)) % candidates.length] || {
-        x: cx,
-        y: cy,
-      };
+    const pick = candidates[
+      (i * 7 + Math.floor(Math.random() * 3)) % candidates.length
+    ] || {
+      x: cx,
+      y: cy,
+    };
     pts.push({
       x: pick.x + (Math.random() - 0.5) * 3.5,
       y: pick.y + (Math.random() - 0.5) * 3.5,
@@ -214,7 +203,7 @@ function sampleIconPoints(
 
 export function TechOrb({
   showSubCaption = false,
-  pillsMaxWidthClass = 'max-w-4xl',
+  pillsMaxWidthClass = "max-w-4xl",
 }: TechOrbProps) {
   const [currentIdx, setCurrentIdx] = useState(0);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -223,7 +212,15 @@ export function TechOrb({
   const subRef = useRef<HTMLSpanElement | null>(null);
 
   const logoParticlesRef = useRef<
-    { x: number; y: number; tx: number; ty: number; vx: number; vy: number; size: number }[]
+    {
+      x: number;
+      y: number;
+      tx: number;
+      ty: number;
+      vx: number;
+      vy: number;
+      size: number;
+    }[]
   >([]);
   const isHoveredRef = useRef(false);
   const currentIdxRef = useRef(0);
@@ -241,7 +238,13 @@ export function TechOrb({
       const CY = H / 2;
       const ORB_RADIUS = W * 0.39;
       const item = TECH_STACK[nextIdx];
-      const targets = sampleIconPoints(item.id, logoParticlesRef.current.length, CX, CY, ORB_RADIUS);
+      const targets = sampleIconPoints(
+        item.id,
+        logoParticlesRef.current.length,
+        CX,
+        CY,
+        ORB_RADIUS,
+      );
 
       logoParticlesRef.current.forEach((p, i) => {
         const t = targets[i];
@@ -253,7 +256,8 @@ export function TechOrb({
           p.vx = 0;
           p.vy = 0;
         } else {
-          const angle = Math.atan2(p.y - CY, p.x - CX) + (Math.random() - 0.5) * 0.8;
+          const angle =
+            Math.atan2(p.y - CY, p.x - CX) + (Math.random() - 0.5) * 0.8;
           const burst = 2.5 + Math.random() * 5.5;
           p.vx += Math.cos(angle) * burst;
           p.vy += Math.sin(angle) * burst;
@@ -267,16 +271,30 @@ export function TechOrb({
         gsap.fromTo(
           nameRef.current,
           { yPercent: 95, skewX: -8, opacity: 0 },
-          { yPercent: 0, skewX: 0, opacity: 1, duration: 0.48, ease: 'power3.out' }
+          {
+            yPercent: 0,
+            skewX: 0,
+            opacity: 1,
+            duration: 0.48,
+            ease: "power3.out",
+          },
         );
       }
       if (roleRef.current) {
         gsap.killTweensOf(roleRef.current);
-        gsap.fromTo(roleRef.current, { x: -12, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, ease: 'power2.out' });
+        gsap.fromTo(
+          roleRef.current,
+          { x: -12, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.36, ease: "power2.out" },
+        );
       }
       if (subRef.current) {
         gsap.killTweensOf(subRef.current);
-        gsap.fromTo(subRef.current, { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: 'power2.out' });
+        gsap.fromTo(
+          subRef.current,
+          { y: 8, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.36, ease: "power2.out" },
+        );
       }
     }
   };
@@ -284,7 +302,7 @@ export function TechOrb({
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     const W = canvas.width;
@@ -294,7 +312,13 @@ export function TechOrb({
     const ORB_RADIUS = W * 0.39;
 
     const SPHERE_COUNT = 1450;
-    const sphereParticles: { ox: number; oy: number; oz: number; size: number; warm: boolean }[] = [];
+    const sphereParticles: {
+      ox: number;
+      oy: number;
+      oz: number;
+      size: number;
+      warm: boolean;
+    }[] = [];
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
     for (let i = 0; i < SPHERE_COUNT; i++) {
       const y = 1 - (i / (SPHERE_COUNT - 1)) * 2;
@@ -321,7 +345,13 @@ export function TechOrb({
       size: 0.9 + Math.random() * 1.1,
     }));
 
-    const initialTargets = sampleIconPoints(TECH_STACK[0].id, LOGO_COUNT, CX, CY, ORB_RADIUS);
+    const initialTargets = sampleIconPoints(
+      TECH_STACK[0].id,
+      LOGO_COUNT,
+      CX,
+      CY,
+      ORB_RADIUS,
+    );
     logoParticlesRef.current.forEach((p, i) => {
       p.x = initialTargets[i].x;
       p.y = initialTargets[i].y;
@@ -359,10 +389,10 @@ export function TechOrb({
       selectTech(currentIdxRef.current + 1, true);
     };
 
-    canvas.addEventListener('mouseenter', onEnter);
-    canvas.addEventListener('mouseleave', onLeave);
-    canvas.addEventListener('mousemove', onMove);
-    canvas.addEventListener('click', onClick);
+    canvas.addEventListener("mouseenter", onEnter);
+    canvas.addEventListener("mouseleave", onLeave);
+    canvas.addEventListener("mousemove", onMove);
+    canvas.addEventListener("click", onClick);
 
     let angleY = 0;
     let rafId = 0;
@@ -435,10 +465,10 @@ export function TechOrb({
     return () => {
       window.cancelAnimationFrame(rafId);
       if (hoverTimer !== null) window.clearInterval(hoverTimer);
-      canvas.removeEventListener('mouseenter', onEnter);
-      canvas.removeEventListener('mouseleave', onLeave);
-      canvas.removeEventListener('mousemove', onMove);
-      canvas.removeEventListener('click', onClick);
+      canvas.removeEventListener("mouseenter", onEnter);
+      canvas.removeEventListener("mouseleave", onLeave);
+      canvas.removeEventListener("mousemove", onMove);
+      canvas.removeEventListener("click", onClick);
     };
   }, []);
 
@@ -456,7 +486,7 @@ export function TechOrb({
             className="w-[300px] h-[300px] sm:w-[380px] sm:h-[380px] md:w-[440px] md:h-[440px] cursor-pointer block"
           />
 
-          <div className="pointer-events-none select-none absolute -left-2 sm:-left-10 md:-left-20 bottom-6 sm:bottom-10 z-20 flex flex-col gap-1">
+          <div className="pointer-events-none select-none absolute left-0 sm:-left-6 md:-left-12 bottom-6 sm:bottom-10 z-20 flex flex-col gap-1">
             <span
               ref={roleRef}
               className="text-label-sm text-primary uppercase tracking-widest bg-surface-dim/90 px-2 py-0.5 rounded-sm w-fit tabular-nums"
@@ -474,7 +504,7 @@ export function TechOrb({
           </div>
 
           {showSubCaption && (
-            <div className="pointer-events-none select-none hidden sm:flex flex-col items-end gap-0.5 absolute -right-8 md:-right-16 top-8 md:top-12 z-20 text-right">
+            <div className="pointer-events-none select-none hidden sm:flex flex-col items-end gap-0.5 absolute right-0 sm:-right-6 md:-right-12 top-8 md:top-12 z-20 text-right">
               <span className="text-label-sm text-on-surface-variant uppercase">
                 Fullstack Core
               </span>
@@ -498,8 +528,8 @@ export function TechOrb({
               onClick={() => selectTech(i, true)}
               className={`px-3 py-1 rounded-full text-label-sm border transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer whitespace-nowrap shrink-0 ${
                 isActive
-                  ? 'bg-primary-container text-on-primary-container border-primary-container font-medium'
-                  : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-primary hover:text-primary'
+                  ? "bg-primary-container text-on-primary-container border-primary-container font-medium"
+                  : "bg-surface-container text-on-surface-variant border-outline-variant hover:border-primary hover:text-primary"
               }`}
             >
               {t.name}

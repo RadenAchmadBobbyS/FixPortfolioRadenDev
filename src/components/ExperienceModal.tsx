@@ -10,6 +10,8 @@ interface ExperienceModalProps {
 export function ExperienceModal({ isOpen, onClose }: ExperienceModalProps) {
   const modalRef = useRef<HTMLDivElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -33,7 +35,7 @@ export function ExperienceModal({ isOpen, onClose }: ExperienceModalProps) {
     }
 
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') onCloseRef.current();
     };
     window.addEventListener('keydown', handleKey);
 
@@ -41,7 +43,7 @@ export function ExperienceModal({ isOpen, onClose }: ExperienceModalProps) {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKey);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -64,7 +66,7 @@ export function ExperienceModal({ isOpen, onClose }: ExperienceModalProps) {
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-primary" aria-hidden="true" />
             <span className="text-label-sm text-primary uppercase tracking-widest tabular-nums">
-              Career Roadmap • 2019 — 2026
+              Career &amp; Education • 2016 - Present
             </span>
           </div>
           <button
@@ -85,11 +87,10 @@ export function ExperienceModal({ isOpen, onClose }: ExperienceModalProps) {
               id="expModalTitle"
               className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface"
             >
-              Experience Timeline
+              Experience Roadmap
             </h3>
             <p className="text-body-md text-on-surface-variant text-pretty">
-              A 7-year progression across UI/UX craft, design systems, and fullstack product
-              engineering.
+              Progression across enterprise frontend engineering, Three.js 3D visualization, and full-stack web architecture.
             </p>
           </div>
 
@@ -112,7 +113,9 @@ export function ExperienceModal({ isOpen, onClose }: ExperienceModalProps) {
                     {item.period}
                   </span>
                 </div>
-                <span className="text-label-md text-on-surface-variant">{item.company}</span>
+                <span className="text-label-md text-on-surface-variant">
+                  {item.company} - {item.location}
+                </span>
                 <p className="text-body-md text-on-surface-variant text-pretty">
                   {item.description}
                 </p>

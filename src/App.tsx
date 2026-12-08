@@ -15,11 +15,11 @@ import { TechStackPage } from './pages/TechStackPage';
 import { ContactPage } from './pages/ContactPage';
 
 const PAGE_TITLES: Record<PageRoute, string> = {
-  home: 'Kanso® — Bobby Syakir | Product & UI/UX Designer',
-  about: 'Kanso® — About Bobby Syakir',
-  work: 'Kanso® — Selected Work',
-  'tech-stack': 'Kanso® — Tech Stack',
-  contact: 'Kanso® — Contact Bobby Syakir',
+  home: 'Rabs® - Raden Achmad Bobby Syakir | Software Engineer',
+  about: 'Rabs® - About Bobby Syakir',
+  work: 'Rabs® - Selected Work',
+  'tech-stack': 'Rabs® - Tech Stack',
+  contact: 'Rabs® - Contact Bobby Syakir',
 };
 
 function getRouteFromHash(): PageRoute {

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { PageRoute } from '../data/portfolio';
+import { PROFILE, PROJECT_ORDER, type PageRoute } from '../data/portfolio';
 
 interface NavbarProps {
   activePage: PageRoute;
@@ -10,7 +10,7 @@ interface NavbarProps {
 const NAV_ITEMS: { id: PageRoute; label: string; badge?: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'work', label: 'Work', badge: '(12)' },
+  { id: 'work', label: 'Work', badge: `(${PROJECT_ORDER.length})` },
   { id: 'tech-stack', label: 'Tech Stack' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -35,7 +35,7 @@ export function Navbar({ activePage, onNavigate, translucent = false }: NavbarPr
           onClick={() => handleNav('home')}
           className="font-headline text-title-lg text-on-surface hover:text-primary transition-colors duration-state-change whitespace-nowrap shrink-0 cursor-pointer"
         >
-          Kanso®
+          {PROFILE.brand}
         </button>
 
         <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-gutter-xl">
@@ -62,6 +62,17 @@ export function Navbar({ activePage, onNavigate, translucent = false }: NavbarPr
         </nav>
 
         <div className="flex items-center gap-gutter-sm shrink-0">
+          <a
+            href={PROFILE.cvUrl}
+            download={PROFILE.cvFilename}
+            aria-label="Download CV"
+            title="Download CV"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change shrink-0 cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              download
+            </span>
+          </a>
           <button
             type="button"
             onClick={() => handleNav('contact')}
