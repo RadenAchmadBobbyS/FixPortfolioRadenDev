@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -9,10 +9,14 @@ import {
   type PageRoute,
   type ProjectKey,
 } from "../data/portfolio";
+import { useInteractive } from "../context/InteractiveContext";
 import { SafeImage } from "../components/SafeImage";
 import { TechOrb } from "../components/TechOrb";
 import { Mochi3D } from "../components/Mochi3D";
+import { MochiSpeechBubble } from "../components/FloatingMochi";
 import { BrandMark } from "../components/BrandMark";
+import { PixelScrambleText } from "../components/PixelScrambleText";
+import { CopyEmailButton } from "../components/CopyEmailButton";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -62,7 +66,7 @@ export function HomePage({
   const rootRef = useRef<HTMLDivElement | null>(null);
   const bentoViewportRef = useRef<HTMLDivElement | null>(null);
   const bentoClusterRef = useRef<HTMLDivElement | null>(null);
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const { scrolledPastHero } = useInteractive();
 
   // Infinite vertical auto-scrolling Bento Gallery + drag loop
   useEffect(() => {
@@ -574,14 +578,6 @@ export function HomePage({
     };
   }, []);
 
-  const handleCopyEmail = () => {
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(PROFILE.email).catch(() => {});
-    }
-    setCopiedEmail(true);
-    window.setTimeout(() => setCopiedEmail(false), 2000);
-  };
-
   return (
     <div ref={rootRef}>
       {/* HERO SECTION */}
@@ -760,9 +756,11 @@ export function HomePage({
                 <span className="text-label-md text-primary tabular-nums">
                   ©2026
                 </span>
-                <h1 className="font-display text-display-xl-mobile md:text-display-xl text-on-surface tracking-tight uppercase leading-[1.02]">
-                  BOBBY SYAKIR
-                </h1>
+                <PixelScrambleText
+                  as="h1"
+                  text="BOBBY SYAKIR"
+                  className="font-display text-display-xl-mobile md:text-display-xl text-on-surface tracking-tight uppercase leading-[1.02]"
+                />
               </div>
             </div>
 
@@ -797,35 +795,56 @@ export function HomePage({
             {/* Right Column: Floating 3D Mochi Card + Let's Talk Card */}
             <div className="relative z-20 lg:col-span-4 flex flex-col justify-between gap-gutter-lg py-gutter-md lg:py-gutter-xl">
               <div className="hero-enter-card flex justify-end lg:pt-2">
-                <div className="w-full max-w-[268px] sm:max-w-[288px] rounded-sm bg-surface-dim border-t-2 border-l-2 border-r-2 border-white overflow-hidden flex flex-col shadow-xl">
-                  <div className="aspect-[4/3] w-full bg-surface-dim overflow-hidden">
-                    <Mochi3D />
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onOpenProject("astra-3d")}
-                    className="group w-full px-gutter-md py-gutter-sm flex items-center justify-between gap-2 bg-inverse-surface text-inverse-on-surface hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change cursor-pointer text-left"
+                <div
+                  data-mochi-card
+                  className={`relative w-full max-w-[268px] sm:max-w-[288px] transition-opacity duration-200 ${
+                    scrolledPastHero
+                      ? "opacity-0 pointer-events-none"
+                      : "opacity-100"
+                  }`}
+                >
+                  <MochiSpeechBubble className="absolute bottom-full right-0 mb-2" />
+                  <div
+                    data-pixel-card
+                    data-mochi-card
+                    className="w-full rounded-sm bg-surface-dim border-t-2 border-l-2 border-r-2 border-white overflow-hidden flex flex-col shadow-xl"
                   >
-                    <div className="flex items-center gap-1.5">
-                      <BrandMark
-                        className="w-3.5 h-3.5 text-primary-container group-hover:text-on-primary-container transition-colors duration-state-change shrink-0"
-                        dotClassName="fill-[#EC6938] group-hover:fill-on-primary-container transition-colors duration-state-change"
-                      />
-                      <span className="font-label text-label-md tracking-wide">
-                        MOCHI 3D
-                      </span>
+                    <div className="aspect-[4/3] w-full bg-surface-dim overflow-hidden">
+                      <Mochi3D paused={scrolledPastHero} showBubble={false} />
                     </div>
-                    <span className="text-label-sm opacity-80">
-                      /WebGL • Interactive
-                    </span>
-                  </button>
+                    <button
+                      type="button"
+                      data-sound="custom"
+                      data-pixel-card-part
+                      onClick={() => onOpenProject("astra-3d")}
+                      className="group w-full px-gutter-md py-gutter-sm flex items-center justify-between gap-2 bg-inverse-surface text-inverse-on-surface hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change cursor-pointer text-left"
+                    >
+                      <div className="flex items-center gap-1.5">
+                        <BrandMark
+                          className="w-3.5 h-3.5 text-primary-container group-hover:text-on-primary-container transition-colors duration-state-change shrink-0"
+                          dotClassName="fill-[#EC6938] group-hover:fill-on-primary-container transition-colors duration-state-change"
+                        />
+                        <span className="font-label text-label-md tracking-wide">
+                          MOCHI 3D
+                        </span>
+                      </div>
+                      <span className="text-label-sm opacity-80">
+                        /WebGL • Interactive
+                      </span>
+                    </button>
+                  </div>
                 </div>
               </div>
 
               <div className="hero-enter-card flex justify-end">
-                <a
-                  href="#contact"
-                  className="w-full max-w-xs rounded-sm bg-surface-container-lowest border border-outline-variant hover:border-primary p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change group"
+                <div
+                  data-pixel-card
+                  onClick={() => {
+                    document
+                      .getElementById("contact")
+                      ?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                  className="w-full max-w-xs rounded-sm bg-surface-container-lowest border border-outline-variant hover:border-primary p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change group cursor-pointer"
                 >
                   <div className="flex items-center gap-gutter-md min-w-0">
                     <SafeImage
@@ -838,23 +857,29 @@ export function HomePage({
                       <span className="text-label-sm text-primary">
                         Let&apos;s Talk
                       </span>
-                      <span className="font-title text-title-md text-on-surface">
+                      <span className="font-title text-title-md text-on-surface truncate">
                         {PROFILE.shortName}
                       </span>
-                      <span className="text-label-md text-on-surface-variant">
-                        {PROFILE.role}
-                      </span>
+                      <CopyEmailButton
+                        stopPropagation
+                        className="text-label-md text-on-surface-variant hover:text-primary text-left truncate"
+                      />
                     </div>
                   </div>
-                  <span
+                  <a
+                    href="#contact"
+                    onClick={(e) => e.stopPropagation()}
+                    aria-label="Go to Contact section"
                     className="inline-flex items-center justify-center w-10 h-10 rounded-sm bg-inverse-surface text-inverse-on-surface group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors duration-state-change shrink-0"
-                    aria-hidden="true"
                   >
-                    <span className="material-symbols-outlined text-title-md">
+                    <span
+                      className="material-symbols-outlined text-title-md"
+                      aria-hidden="true"
+                    >
                       north_east
                     </span>
-                  </span>
-                </a>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -989,6 +1014,7 @@ export function HomePage({
           <div className="about-fade-up relative z-10 pt-gutter-sm">
             <button
               type="button"
+              data-sound="custom"
               onClick={onOpenExperience}
               className="group relative inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-surface-container border border-primary/50 hover:border-primary text-on-surface hover:bg-primary-container hover:text-on-primary-container transition-all duration-state-change shadow-lg cursor-pointer"
             >
@@ -1024,9 +1050,11 @@ export function HomePage({
             <span className="work-reveal text-label-sm text-primary uppercase">
               Selected Work
             </span>
-            <h2 className="work-reveal font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
-              Featured Case Studies
-            </h2>
+            <PixelScrambleText
+              as="h2"
+              text="Featured Case Studies"
+              className="work-reveal font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance"
+            />
           </div>
 
           <div className="work-bento-reveal max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin">
@@ -1054,6 +1082,8 @@ export function HomePage({
                         <button
                           key={`${clusterIdx}-${tile.id}`}
                           type="button"
+                          data-sound="custom"
+                          data-pixel-card
                           tabIndex={clusterIdx === 1 ? 0 : -1}
                           onClick={() => onOpenProject(tile.id)}
                           aria-label={tile.label}
@@ -1096,9 +1126,11 @@ export function HomePage({
                 <span className="tech-reveal text-label-sm text-primary uppercase">
                   Tech Stack
                 </span>
-                <h3 className="tech-reveal font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
-                  Modern Fullstack Ecosystem
-                </h3>
+                <PixelScrambleText
+                  as="h3"
+                  text="Modern Fullstack Ecosystem"
+                  className="tech-reveal font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface"
+                />
               </div>
               <span className="tech-reveal text-label-sm text-on-surface-variant uppercase">
                 Hover Orb to Cycle Stack
@@ -1194,14 +1226,19 @@ export function HomePage({
         className="scroll-mt-16 relative z-[45] py-section"
       >
         <div className="max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin">
-          <div className="contact-card-reveal rounded-lg bg-surface-container border border-outline-variant p-gutter-xl md:p-section flex flex-col md:flex-row md:items-center justify-between gap-gutter-xl">
+          <div
+            data-pixel-card
+            className="contact-card-reveal rounded-lg bg-surface-container border border-outline-variant p-gutter-xl md:p-section flex flex-col md:flex-row md:items-center justify-between gap-gutter-xl"
+          >
             <div className="flex flex-col gap-gutter-md max-w-xl">
               <span className="contact-item-reveal text-label-sm text-primary uppercase">
                 Start a Conversation
               </span>
-              <h2 className="contact-item-reveal font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
-                Let&apos;s build your next digital product.
-              </h2>
+              <PixelScrambleText
+                as="h2"
+                text="Let's build your next digital product."
+                className="contact-item-reveal font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance"
+              />
               <p className="contact-item-reveal text-body-lg text-on-surface-variant text-pretty">
                 Available for full-stack web engineering, frontend
                 architecture, and interactive 3D web projects.
@@ -1222,23 +1259,7 @@ export function HomePage({
                   north_east
                 </span>
               </button>
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change cursor-pointer"
-              >
-                <span
-                  className="material-symbols-outlined text-label-lg"
-                  aria-hidden="true"
-                >
-                  content_copy
-                </span>
-                <span>
-                  {copiedEmail
-                    ? `Copied ${PROFILE.email}`
-                    : PROFILE.email}
-                </span>
-              </button>
+              <CopyEmailButton className="text-label-md text-on-surface-variant hover:text-primary" />
             </div>
           </div>
         </div>

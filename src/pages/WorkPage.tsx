@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { PROJECT_ORDER, PROJECTS, type ProjectItem } from "../data/portfolio";
 import { SafeImage } from "../components/SafeImage";
+import { PixelScrambleText } from "../components/PixelScrambleText";
+import { soundEngine } from "../utils/soundEngine";
 
 const TILE_W = 240;
 const TILE_H = 290;
@@ -19,7 +21,11 @@ interface TilePlacement {
   y: number;
 }
 
-export function WorkPage() {
+interface WorkPageProps {
+  onModalChange?: (open: boolean) => void;
+}
+
+export function WorkPage({ onModalChange }: WorkPageProps) {
   const workProjects = useMemo(() => PROJECT_ORDER.map((k) => PROJECTS[k]), []);
   const tiles = useMemo<TilePlacement[]>(() => {
     const out: TilePlacement[] = [];
@@ -171,6 +177,7 @@ export function WorkPage() {
   }, []);
 
   useEffect(() => {
+    onModalChange?.(selectedProjectIdx !== null);
     if (selectedProjectIdx === null) return;
 
     if (overlayRef.current && cardRef.current) {
@@ -200,6 +207,7 @@ export function WorkPage() {
     selectedProjectIdx !== null ? workProjects[selectedProjectIdx] : null;
 
   const openDetail = (pIdx: number) => {
+    soundEngine.playWarmBloom();
     setSelectedProjectIdx(pIdx);
   };
 
@@ -211,9 +219,11 @@ export function WorkPage() {
     <main className="relative z-10 flex-1 overflow-hidden min-h-[calc(100svh-4rem)] select-none">
       {/* Corner Editorial Label */}
       <div className="pointer-events-none absolute top-6 left-6 md:top-8 md:left-10 z-30 flex flex-col gap-0.5 bg-surface/85 backdrop-blur-sm px-3.5 py-2 rounded-sm border border-outline-variant">
-        <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight leading-none">
-          WORK EXPERIENCE
-        </h1>
+        <PixelScrambleText
+          as="h1"
+          text="WORK EXPERIENCE"
+          className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight leading-none"
+        />
         <span className="text-label-sm text-primary uppercase tracking-widest">
           Selected Works • Drag to Explore
         </span>
@@ -235,6 +245,8 @@ export function WorkPage() {
                 key={t.key}
                 role="button"
                 tabIndex={0}
+                data-sound="custom"
+                data-pixel-card
                 aria-label={`Open ${t.project.shortTitle}`}
                 style={{
                   width: `${TILE_W}px`,
@@ -347,12 +359,12 @@ export function WorkPage() {
                   </span>
                 </div>
 
-                <h2
+                <PixelScrambleText
+                  as="h2"
                   id="splitTitle"
+                  text={activeProject.shortTitle}
                   className="font-display text-display-lg-mobile md:text-display-lg text-on-surface leading-tight"
-                >
-                  {activeProject.shortTitle}
-                </h2>
+                />
                 <p className="text-body-md text-on-surface-variant text-pretty">
                   {activeProject.shortDesc}
                 </p>

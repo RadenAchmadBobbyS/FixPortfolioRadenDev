@@ -1,7 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PageRoute, ProjectKey } from './data/portfolio';
+import { InteractiveProvider } from './context/InteractiveContext';
+import { soundEngine } from './utils/soundEngine';
 import { Navbar } from './components/Navbar';
 import { HalftoneWaveBackground } from './components/HalftoneWaveBackground';
+import { PixelShatterOverlay } from './components/PixelShatterOverlay';
+import { PixelInspectorOverlay } from './components/PixelInspectorOverlay';
+import { PixelBurstOverlay } from './components/PixelBurstOverlay';
+import { FloatingMochi } from './components/FloatingMochi';
 import { Footer } from './components/Footer';
 import {
   PageTransitionOverlay,
@@ -37,6 +43,7 @@ export default function App() {
   const [activePage, setActivePage] = useState<PageRoute>(getRouteFromHash);
   const [modalProjectKey, setModalProjectKey] = useState<ProjectKey | null>(null);
   const [experienceOpen, setExperienceOpen] = useState(false);
+  const [workModalOpen, setWorkModalOpen] = useState(false);
 
   const transitionRef = useRef<PageTransitionHandle | null>(null);
 
@@ -62,6 +69,7 @@ export default function App() {
 
       setModalProjectKey(null);
       setExperienceOpen(false);
+      setWorkModalOpen(false);
 
       const commitRoute = () => {
         const nextHash = target === 'home' ? '' : `#/${target}`;
@@ -82,48 +90,75 @@ export default function App() {
     [activePage]
   );
 
+  const handleOpenProject = useCallback(
+    (key: ProjectKey) => {
+      if (modalProjectKey === null) {
+        soundEngine.playWarmBloom();
+      }
+      setModalProjectKey(key);
+    },
+    [modalProjectKey]
+  );
+
+  const handleOpenExperience = useCallback(() => {
+    soundEngine.playWarmBloom();
+    setExperienceOpen(true);
+  }, []);
+
+  const isAnyModalOpen =
+    modalProjectKey !== null || experienceOpen || workModalOpen;
+
   return (
-    <div
-      className={`relative min-h-screen flex flex-col ${
-        activePage === 'work' ? 'overflow-x-hidden' : ''
-      }`}
-    >
-      <HalftoneWaveBackground />
+    <InteractiveProvider activePage={activePage} isModalOpen={isAnyModalOpen}>
+      <div
+        className={`relative min-h-screen flex flex-col ${
+          activePage === 'work' ? 'overflow-x-hidden' : ''
+        }`}
+      >
+        <HalftoneWaveBackground />
+        <PixelShatterOverlay />
 
-      <Navbar
-        activePage={activePage}
-        onNavigate={handleNavigate}
-        translucent={activePage === 'work'}
-      />
+        <Navbar
+          activePage={activePage}
+          onNavigate={handleNavigate}
+          translucent={activePage === 'work'}
+        />
 
-      {activePage === 'home' && (
-        <main className="relative z-10 flex-1">
-          <HomePage
-            onNavigate={handleNavigate}
-            onOpenProject={(key) => setModalProjectKey(key)}
-            onOpenExperience={() => setExperienceOpen(true)}
-          />
-        </main>
-      )}
-      {activePage === 'about' && <AboutPage />}
-      {activePage === 'work' && <WorkPage />}
-      {activePage === 'tech-stack' && <TechStackPage />}
-      {activePage === 'contact' && <ContactPage />}
+        {activePage === 'home' && (
+          <main className="relative z-10 flex-1">
+            <HomePage
+              onNavigate={handleNavigate}
+              onOpenProject={handleOpenProject}
+              onOpenExperience={handleOpenExperience}
+            />
+          </main>
+        )}
+        {activePage === 'about' && <AboutPage />}
+        {activePage === 'work' && (
+          <WorkPage onModalChange={setWorkModalOpen} />
+        )}
+        {activePage === 'tech-stack' && <TechStackPage />}
+        {activePage === 'contact' && <ContactPage />}
 
-      <Footer onNavigate={handleNavigate} elevated={activePage === 'work'} />
+        <Footer onNavigate={handleNavigate} elevated={activePage === 'work'} />
 
-      <ProjectDetailsModal
-        projectKey={modalProjectKey}
-        onClose={() => setModalProjectKey(null)}
-        onSelectProject={(key) => setModalProjectKey(key)}
-      />
+        <FloatingMochi />
+        <PixelInspectorOverlay />
+        <PixelBurstOverlay />
 
-      <ExperienceModal
-        isOpen={experienceOpen}
-        onClose={() => setExperienceOpen(false)}
-      />
+        <ProjectDetailsModal
+          projectKey={modalProjectKey}
+          onClose={() => setModalProjectKey(null)}
+          onSelectProject={(key) => setModalProjectKey(key)}
+        />
 
-      <PageTransitionOverlay ref={transitionRef} />
-    </div>
+        <ExperienceModal
+          isOpen={experienceOpen}
+          onClose={() => setExperienceOpen(false)}
+        />
+
+        <PageTransitionOverlay ref={transitionRef} />
+      </div>
+    </InteractiveProvider>
   );
 }

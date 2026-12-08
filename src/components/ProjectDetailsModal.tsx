@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { PROJECT_ORDER, PROJECTS, type ProjectKey } from '../data/portfolio';
 import { SafeImage } from './SafeImage';
+import { PixelScrambleText } from './PixelScrambleText';
 
 interface ProjectDetailsModalProps {
   projectKey: ProjectKey | null;
@@ -190,12 +191,12 @@ export function ProjectDetailsModal({
 
         <div ref={detailsRef} className="p-gutter-lg flex flex-col gap-gutter-md">
           <div className="flex flex-col gap-1.5">
-            <h3
+            <PixelScrambleText
+              as="h3"
               id="modalTitle"
+              text={project.title}
               className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance"
-            >
-              {project.title}
-            </h3>
+            />
             <p className="text-body-md text-on-surface-variant text-pretty max-w-xl">
               {project.summary}
             </p>

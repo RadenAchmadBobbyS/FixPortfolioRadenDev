@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { PROFILE } from '../data/portfolio';
+import { PixelScrambleText } from '../components/PixelScrambleText';
+import { CopyEmailButton } from '../components/CopyEmailButton';
 
 export function ContactPage() {
   const [name, setName] = useState('');
@@ -7,7 +9,6 @@ export function ContactPage() {
   const [message, setMessage] = useState('');
   const [formStatus, setFormStatus] = useState('');
   const [isSending, setIsSending] = useState(false);
-  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const openMailtoFallback = (senderName: string, senderEmail: string, bodyText: string) => {
     const subject = encodeURIComponent(`Portfolio Inquiry from ${senderName}`);
@@ -59,14 +60,6 @@ export function ContactPage() {
     }
   };
 
-  const handleCopyEmail = () => {
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(PROFILE.email).catch(() => {});
-    }
-    setCopiedEmail(true);
-    window.setTimeout(() => setCopiedEmail(false), 2000);
-  };
-
   const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}`;
 
   return (
@@ -75,24 +68,17 @@ export function ContactPage() {
         {/* Left Editorial Contact Info */}
         <div className="lg:col-span-5 flex flex-col gap-gutter-md">
           <span className="text-label-sm text-primary uppercase tracking-widest">Contact</span>
-          <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
-            Let&apos;s build together.
-          </h1>
+          <PixelScrambleText
+            as="h1"
+            text="Let's build together."
+            className="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance"
+          />
           <p className="text-body-md text-on-surface-variant text-pretty">
             Open for full-stack web engineering, frontend architecture, and interactive 3D web projects in {PROFILE.location} and remote.
           </p>
 
           <div className="flex flex-col gap-gutter-sm pt-gutter-xs">
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 text-title-md text-on-surface hover:text-primary transition-colors duration-state-change w-fit cursor-pointer"
-            >
-              <span className="material-symbols-outlined text-title-md text-primary" aria-hidden="true">
-                content_copy
-              </span>
-              <span>{copiedEmail ? `Copied ${PROFILE.email}` : PROFILE.email}</span>
-            </button>
+            <CopyEmailButton className="text-title-md text-on-surface hover:text-primary w-fit text-left" />
 
             <a
               href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
@@ -137,6 +123,7 @@ export function ContactPage() {
         <div className="lg:col-span-7">
           <form
             onSubmit={handleSubmit}
+            data-pixel-card
             className="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-xl flex flex-col gap-gutter-md"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">

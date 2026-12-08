@@ -1,5 +1,7 @@
 import { ASSETS, EXPERIENCE_ROADMAP, PROFILE } from '../data/portfolio';
 import { SafeImage } from '../components/SafeImage';
+import { PixelScrambleText } from '../components/PixelScrambleText';
+import { CopyEmailButton } from '../components/CopyEmailButton';
 
 export function AboutPage() {
   return (
@@ -26,18 +28,18 @@ export function AboutPage() {
             <span className="text-label-sm text-primary uppercase tracking-widest">
               About • {PROFILE.fullName}
             </span>
-            <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-surface leading-tight text-balance">
-              Clarity from interface to infrastructure.
-            </h1>
+            <PixelScrambleText
+              as="h1"
+              text="Clarity from interface to infrastructure."
+              className="font-display text-display-lg-mobile md:text-display-lg text-on-surface leading-tight text-balance"
+            />
             <p className="text-body-lg text-on-surface-variant text-pretty max-w-xl">
               Experienced Software Engineer in {PROFILE.location} with 1+ year of hands-on experience designing and developing full-stack web applications across React.js, Next.js, Vue.js, Node.js, and Three.js / WebGL.
             </p>
             <div className="flex flex-wrap items-center gap-x-gutter-lg gap-y-2 text-label-md text-on-surface-variant pt-1">
               <span>{PROFILE.location}</span>
               <span>•</span>
-              <a href={`mailto:${PROFILE.email}`} className="hover:text-primary transition-colors">
-                {PROFILE.email}
-              </a>
+              <CopyEmailButton className="hover:text-primary" />
               <span>•</span>
               <span>{PROFILE.phone}</span>
             </div>

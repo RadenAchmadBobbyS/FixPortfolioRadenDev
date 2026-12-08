@@ -1,4 +1,6 @@
 import { PROFILE, type PageRoute } from '../data/portfolio';
+import { useInteractive } from '../context/InteractiveContext';
+import { CopyEmailButton } from './CopyEmailButton';
 
 interface FooterProps {
   onNavigate: (page: PageRoute) => void;
@@ -8,11 +10,12 @@ interface FooterProps {
 const SOCIAL_LINKS = [
   { label: 'LinkedIn', href: PROFILE.linkedin, external: true },
   { label: 'GitHub', href: PROFILE.github, external: true },
-  { label: 'Email', href: `mailto:${PROFILE.email}`, external: false },
   { label: 'WhatsApp', href: PROFILE.whatsappUrl, external: true },
 ];
 
 export function Footer({ onNavigate, elevated = false }: FooterProps) {
+  const { blueprintOpen, toggleBlueprint } = useInteractive();
+
   return (
     <footer
       className={`relative ${
@@ -32,7 +35,7 @@ export function Footer({ onNavigate, elevated = false }: FooterProps) {
             ©2026 {PROFILE.shortName}
           </span>
         </div>
-        <div className="flex items-center gap-gutter-lg">
+        <div className="flex flex-wrap items-center justify-center gap-x-gutter-lg gap-y-2">
           {SOCIAL_LINKS.map((item) => (
             <a
               key={item.label}
@@ -44,6 +47,21 @@ export function Footer({ onNavigate, elevated = false }: FooterProps) {
               {item.label}
             </a>
           ))}
+          <CopyEmailButton className="text-label-md text-on-surface-variant hover:text-primary" />
+          <button
+            type="button"
+            data-sound="custom"
+            onClick={toggleBlueprint}
+            aria-pressed={blueprintOpen}
+            title="Toggle Pixel Inspector / Blueprint Grid (Shortcut: G)"
+            className={`px-2 py-0.5 rounded-sm border font-mono text-[11px] transition-colors duration-state-change cursor-pointer ${
+              blueprintOpen
+                ? 'bg-primary-container/20 border-primary text-primary'
+                : 'bg-surface-container border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary'
+            }`}
+          >
+            Grid [G]
+          </button>
         </div>
       </div>
     </footer>

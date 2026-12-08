@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { PROFILE, PROJECT_ORDER, type PageRoute } from '../data/portfolio';
+import { useSoundEnabled } from '../utils/soundEngine';
 
 interface NavbarProps {
   activePage: PageRoute;
@@ -17,6 +18,7 @@ const NAV_ITEMS: { id: PageRoute; label: string; badge?: string }[] = [
 
 export function Navbar({ activePage, onNavigate, translucent = false }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [soundEnabled, toggleSound] = useSoundEnabled();
 
   const handleNav = (page: PageRoute) => {
     setMobileOpen(false);
@@ -62,6 +64,23 @@ export function Navbar({ activePage, onNavigate, translucent = false }: NavbarPr
         </nav>
 
         <div className="flex items-center gap-gutter-sm shrink-0">
+          <button
+            type="button"
+            data-sound="custom"
+            onClick={toggleSound}
+            aria-label={soundEnabled ? 'Mute micro sound effects' : 'Enable micro sound effects'}
+            aria-pressed={soundEnabled}
+            title={soundEnabled ? 'Sound ON' : 'Sound OFF'}
+            className={`inline-flex items-center justify-center w-9 h-9 rounded-full border transition-colors duration-state-change shrink-0 cursor-pointer ${
+              soundEnabled
+                ? 'bg-surface-container text-primary border-outline-variant hover:border-primary'
+                : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-primary hover:text-on-surface'
+            }`}
+          >
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              {soundEnabled ? 'volume_up' : 'volume_off'}
+            </span>
+          </button>
           <a
             href={PROFILE.cvUrl}
             download={PROFILE.cvFilename}

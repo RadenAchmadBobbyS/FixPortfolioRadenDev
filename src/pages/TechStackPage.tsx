@@ -1,4 +1,5 @@
 import { TechOrb } from "../components/TechOrb";
+import { PixelScrambleText } from "../components/PixelScrambleText";
 import { CV_SKILL_GROUPS } from "../data/portfolio";
 
 export function TechStackPage() {
@@ -8,9 +9,11 @@ export function TechStackPage() {
         <span className="text-label-sm text-primary uppercase tracking-widest">
           Fullstack Ecosystem
         </span>
-        <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-surface">
-          Tools &amp; Architecture
-        </h1>
+        <PixelScrambleText
+          as="h1"
+          text="Tools & Architecture"
+          className="font-display text-display-lg-mobile md:text-display-lg text-on-surface"
+        />
       </div>
 
       <div className="w-full relative flex flex-col items-center justify-center py-gutter-md">
@@ -22,6 +25,7 @@ export function TechStackPage() {
           {CV_SKILL_GROUPS.map((group) => (
             <div
               key={group.category}
+              data-pixel-card
               className="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"
             >
               <span className="text-label-sm text-primary uppercase tracking-widest">

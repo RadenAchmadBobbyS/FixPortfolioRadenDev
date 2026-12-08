@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { EXPERIENCE_ROADMAP } from '../data/portfolio';
+import { PixelScrambleText } from './PixelScrambleText';
 
 interface ExperienceModalProps {
   isOpen: boolean;
@@ -83,12 +84,12 @@ export function ExperienceModal({ isOpen, onClose }: ExperienceModalProps) {
 
         <div className="p-gutter-lg flex flex-col gap-gutter-lg">
           <div className="flex flex-col gap-1">
-            <h3
+            <PixelScrambleText
+              as="h3"
               id="expModalTitle"
+              text="Experience Roadmap"
               className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface"
-            >
-              Experience Roadmap
-            </h3>
+            />
             <p className="text-body-md text-on-surface-variant text-pretty">
               Progression across enterprise frontend engineering, Three.js 3D visualization, and full-stack web architecture.
             </p>
