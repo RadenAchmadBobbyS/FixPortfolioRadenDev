@@ -679,6 +679,7 @@ export interface InkHeadlineProps {
   ease?: string;
   inkColor?: string;
   dprCap?: number;
+  onComplete?: () => void;
 }
 
 export function InkHeadline({
@@ -699,6 +700,7 @@ export function InkHeadline({
   ease = "linear",
   inkColor,
   dprCap = 2,
+  onComplete,
 }: InkHeadlineProps) {
   const rootRef = React.useRef<HTMLElement>(null);
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
@@ -731,6 +733,7 @@ export function InkHeadline({
     noiseScale,
     inkColor,
     by,
+    onComplete,
   });
   opts.current = {
     E,
@@ -742,6 +745,7 @@ export function InkHeadline({
     noiseScale,
     inkColor,
     by,
+    onComplete,
   };
 
   useIsoLayoutEffect(() => {
@@ -776,6 +780,7 @@ export function InkHeadline({
         },
         onDone: () => {
           s.tween = null;
+          if (target >= 1) o.onComplete?.();
         },
       });
     };
@@ -1070,6 +1075,19 @@ export function InkHeadline({
       s.start = () => {};
     };
   }, [plain, trigger, once, animateTo, tokens]);
+
+  // Plain fallback completion for trigger="mount" when WebGL2 is unavailable or reduced-motion is enabled
+  React.useEffect(() => {
+    if (!plain || trigger !== "mount" || !opts.current.onComplete) return;
+    if (reduced) {
+      opts.current.onComplete();
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      opts.current.onComplete?.();
+    }, 450);
+    return () => window.clearTimeout(timer);
+  }, [plain, reduced, trigger]);
 
   // Trigger: scroll
   React.useEffect(() => {

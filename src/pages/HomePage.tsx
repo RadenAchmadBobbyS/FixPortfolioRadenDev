@@ -66,11 +66,14 @@ export function HomePage({
     let ctx: gsap.Context | null = null;
     let lastW = window.innerWidth;
     let lastH = window.innerHeight;
+    let wasMobile = window.matchMedia("(max-width: 767px)").matches;
     let resizeTimer = 0;
 
     const initAnimations = () => {
       ctx?.revert();
       if (!rootRef.current) return;
+
+      const isMobile = window.matchMedia("(max-width: 767px)").matches;
 
       ctx = gsap.context(() => {
         // 1. Hero Entrance Stagger (Left text, Center cutout, Right 3D/Contact cards)
@@ -101,161 +104,163 @@ export function HomePage({
           ease: "power3.out",
         });
 
-        // 2. Hero-Only Slides Pinning - Overscroll (after Hero, sections scroll manually)
-        const heroPanel = rootRef.current?.querySelector<HTMLElement>("#hero");
-        const heroInner =
-          heroPanel?.querySelector<HTMLElement>(".section-inner");
-        if (heroPanel && heroInner) {
-          const headerEl = document.querySelector<HTMLElement>("header");
-          const headerHeight = headerEl ? headerEl.offsetHeight : 64;
-          const availableH = Math.max(1, window.innerHeight - headerHeight);
-          const panelHeight = heroInner.offsetHeight;
-          const difference = panelHeight - availableH;
-          const fakeScrollRatio =
-            difference > 0 ? difference / (difference + availableH) : 0;
+        if (!isMobile) {
+          // 2. Hero-Only Slides Pinning - Overscroll (after Hero, sections scroll manually)
+          const heroPanel = rootRef.current?.querySelector<HTMLElement>("#hero");
+          const heroInner =
+            heroPanel?.querySelector<HTMLElement>(".section-inner");
+          if (heroPanel && heroInner) {
+            const headerEl = document.querySelector<HTMLElement>("header");
+            const headerHeight = headerEl ? headerEl.offsetHeight : 64;
+            const availableH = Math.max(1, window.innerHeight - headerHeight);
+            const panelHeight = heroInner.offsetHeight;
+            const difference = panelHeight - availableH;
+            const fakeScrollRatio =
+              difference > 0 ? difference / (difference + availableH) : 0;
 
-          gsap.set(heroPanel, {
-            height: availableH,
-            overflow: "hidden",
-            ...(fakeScrollRatio > 0
-              ? { marginBottom: panelHeight * fakeScrollRatio }
-              : {}),
-          });
+            gsap.set(heroPanel, {
+              height: availableH,
+              overflow: "hidden",
+              ...(fakeScrollRatio > 0
+                ? { marginBottom: panelHeight * fakeScrollRatio }
+                : {}),
+            });
 
-          const heroTl = gsap.timeline({
+            const heroTl = gsap.timeline({
+              scrollTrigger: {
+                trigger: heroPanel,
+                start: "bottom bottom",
+                end: () =>
+                  fakeScrollRatio > 0
+                    ? `+=${heroInner.offsetHeight}`
+                    : `+=${availableH}`,
+                pinSpacing: false,
+                pin: true,
+                scrub: true,
+                invalidateOnRefresh: true,
+              },
+            });
+
+            if (fakeScrollRatio > 0) {
+              heroTl.to(heroInner, {
+                yPercent: -100,
+                y: () => availableH,
+                duration: 1 / (1 - fakeScrollRatio) - 1,
+                ease: "none",
+              });
+            }
+
+            heroTl
+              .fromTo(
+                heroPanel,
+                { scale: 1, opacity: 1 },
+                { scale: 0.84, opacity: 0, duration: 0.48, ease: "power1.in" },
+              )
+              .to(heroPanel, { opacity: 0, duration: 0.52, ease: "none" });
+          }
+
+          // 3. About & Experience Subtle Editorial Fade
+          gsap.from(".about-editorial-fade", {
+            y: 12,
+            opacity: 0,
+            duration: 0.5,
+            stagger: 0.06,
+            ease: "power2.out",
+            immediateRender: false,
             scrollTrigger: {
-              trigger: heroPanel,
-              start: "bottom bottom",
-              end: () =>
-                fakeScrollRatio > 0
-                  ? `+=${heroInner.offsetHeight}`
-                  : `+=${availableH}`,
-              pinSpacing: false,
-              pin: true,
-              scrub: true,
-              invalidateOnRefresh: true,
+              trigger: "#about",
+              start: "top 82%",
+              once: true,
             },
           });
 
-          if (fakeScrollRatio > 0) {
-            heroTl.to(heroInner, {
-              yPercent: -100,
-              y: () => availableH,
-              duration: 1 / (1 - fakeScrollRatio) - 1,
-              ease: "none",
-            });
-          }
+          // 4. Selected Work Header & Stream Corridor Reveals
+          gsap.from(".work-reveal", {
+            y: 24,
+            opacity: 0,
+            duration: 0.65,
+            stagger: 0.1,
+            ease: "power3.out",
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: "#work",
+              start: "top 82%",
+              once: true,
+            },
+          });
 
-          heroTl
-            .fromTo(
-              heroPanel,
-              { scale: 1, opacity: 1 },
-              { scale: 0.84, opacity: 0, duration: 0.48, ease: "power1.in" },
-            )
-            .to(heroPanel, { opacity: 0, duration: 0.52, ease: "none" });
+          gsap.from(".work-bento-reveal", {
+            y: 36,
+            scale: 0.97,
+            opacity: 0,
+            duration: 0.75,
+            ease: "power3.out",
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: "#work",
+              start: "top 76%",
+              once: true,
+            },
+          });
+
+          // 5. Tech Stack Header & Orb Stage Reveals
+          gsap.from(".tech-reveal", {
+            y: 24,
+            opacity: 0,
+            duration: 0.65,
+            stagger: 0.09,
+            ease: "power3.out",
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: "#tech-stack",
+              start: "top 82%",
+              once: true,
+            },
+          });
+
+          gsap.from(".tech-orb-reveal", {
+            y: 32,
+            scale: 0.95,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power3.out",
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: "#tech-stack",
+              start: "top 74%",
+              once: true,
+            },
+          });
+
+          // 6. Contact CTA Card & Text Stagger Reveals
+          gsap.from(".contact-card-reveal", {
+            y: 28,
+            opacity: 0,
+            duration: 0.65,
+            ease: "power3.out",
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: "#contact",
+              start: "top 84%",
+              once: true,
+            },
+          });
+
+          gsap.from(".contact-item-reveal", {
+            y: 18,
+            opacity: 0,
+            duration: 0.55,
+            stagger: 0.08,
+            delay: 0.12,
+            ease: "power2.out",
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: "#contact",
+              start: "top 80%",
+              once: true,
+            },
+          });
         }
-
-        // 3. About & Experience Subtle Editorial Fade
-        gsap.from(".about-editorial-fade", {
-          y: 12,
-          opacity: 0,
-          duration: 0.5,
-          stagger: 0.06,
-          ease: "power2.out",
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: "#about",
-            start: "top 82%",
-            once: true,
-          },
-        });
-
-        // 4. Selected Work Header & Stream Corridor Reveals
-        gsap.from(".work-reveal", {
-          y: 24,
-          opacity: 0,
-          duration: 0.65,
-          stagger: 0.1,
-          ease: "power3.out",
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: "#work",
-            start: "top 82%",
-            once: true,
-          },
-        });
-
-        gsap.from(".work-bento-reveal", {
-          y: 36,
-          scale: 0.97,
-          opacity: 0,
-          duration: 0.75,
-          ease: "power3.out",
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: "#work",
-            start: "top 76%",
-            once: true,
-          },
-        });
-
-        // 5. Tech Stack Header & Orb Stage Reveals
-        gsap.from(".tech-reveal", {
-          y: 24,
-          opacity: 0,
-          duration: 0.65,
-          stagger: 0.09,
-          ease: "power3.out",
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: "#tech-stack",
-            start: "top 82%",
-            once: true,
-          },
-        });
-
-        gsap.from(".tech-orb-reveal", {
-          y: 32,
-          scale: 0.95,
-          opacity: 0,
-          duration: 0.8,
-          ease: "power3.out",
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: "#tech-stack",
-            start: "top 74%",
-            once: true,
-          },
-        });
-
-        // 6. Contact CTA Card & Text Stagger Reveals
-        gsap.from(".contact-card-reveal", {
-          y: 28,
-          opacity: 0,
-          duration: 0.65,
-          ease: "power3.out",
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: "#contact",
-            start: "top 84%",
-            once: true,
-          },
-        });
-
-        gsap.from(".contact-item-reveal", {
-          y: 18,
-          opacity: 0,
-          duration: 0.55,
-          stagger: 0.08,
-          delay: 0.12,
-          ease: "power2.out",
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: "#contact",
-            start: "top 80%",
-            once: true,
-          },
-        });
 
         // 7. Ambient Background Overlay Words
         const techBgWords = gsap.utils.toArray<HTMLElement>(".tech-bg-word");
@@ -308,7 +313,9 @@ export function HomePage({
             });
         }
 
-        ScrollTrigger.refresh();
+        if (!isMobile) {
+          ScrollTrigger.refresh();
+        }
       }, rootRef);
     };
 
@@ -317,7 +324,10 @@ export function HomePage({
     const onResize = () => {
       const w = window.innerWidth;
       const h = window.innerHeight;
+      const nowMobile = window.matchMedia("(max-width: 767px)").matches;
+      if (nowMobile && wasMobile && Math.abs(w - lastW) <= 10) return;
       if (Math.abs(w - lastW) <= 10 && Math.abs(h - lastH) <= 60) return;
+      wasMobile = nowMobile;
       lastW = w;
       lastH = h;
       window.clearTimeout(resizeTimer);

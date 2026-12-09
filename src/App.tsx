@@ -46,8 +46,16 @@ export default function App() {
   );
   const [experienceOpen, setExperienceOpen] = useState(false);
   const [workModalOpen, setWorkModalOpen] = useState(false);
+  const [playIntro] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  });
+  const [introRevealed, setIntroRevealed] = useState(() => !playIntro);
 
   const transitionRef = useRef<PageTransitionHandle | null>(null);
+  const handleIntroRevealStart = useCallback(() => {
+    setIntroRevealed(true);
+  }, []);
 
   useEffect(() => {
     document.title = PAGE_TITLES[activePage];
@@ -126,21 +134,32 @@ export default function App() {
           translucent={activePage === "work"}
         />
 
-        {activePage === "home" && (
-          <main className="relative z-10 flex-1">
-            <HomePage
-              onNavigate={handleNavigate}
-              onOpenProject={handleOpenProject}
-              onOpenExperience={handleOpenExperience}
-            />
-          </main>
-        )}
-        {activePage === "about" && <AboutPage />}
-        {activePage === "work" && <WorkPage onModalChange={setWorkModalOpen} />}
-        {activePage === "tech-stack" && <TechStackPage />}
-        {activePage === "contact" && <ContactPage />}
+        {introRevealed ? (
+          <>
+            {activePage === "home" && (
+              <main className="relative z-10 flex-1">
+                <HomePage
+                  onNavigate={handleNavigate}
+                  onOpenProject={handleOpenProject}
+                  onOpenExperience={handleOpenExperience}
+                />
+              </main>
+            )}
+            {activePage === "about" && <AboutPage />}
+            {activePage === "work" && (
+              <WorkPage onModalChange={setWorkModalOpen} />
+            )}
+            {activePage === "tech-stack" && <TechStackPage />}
+            {activePage === "contact" && <ContactPage />}
 
-        <Footer onNavigate={handleNavigate} elevated={activePage === "work"} />
+            <Footer
+              onNavigate={handleNavigate}
+              elevated={activePage === "work"}
+            />
+          </>
+        ) : (
+          <div className="flex-1" aria-hidden="true" />
+        )}
 
         <FloatingMochi />
         <PixelInspectorOverlay />
@@ -157,7 +176,11 @@ export default function App() {
           onClose={() => setExperienceOpen(false)}
         />
 
-        <PageTransitionOverlay ref={transitionRef} />
+        <PageTransitionOverlay
+          ref={transitionRef}
+          playIntro={playIntro}
+          onIntroRevealStart={handleIntroRevealStart}
+        />
       </div>
     </InteractiveProvider>
   );
