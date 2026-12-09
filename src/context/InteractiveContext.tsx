@@ -6,6 +6,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type MutableRefObject,
   type ReactNode,
 } from 'react';
 import type { PageRoute } from '../data/portfolio';
@@ -52,6 +53,8 @@ interface InteractiveContextValue {
   activePage: PageRoute;
   isModalOpen: boolean;
   scrolledPastHero: boolean;
+  roamTargetRef: MutableRefObject<number>;
+  mochiSlotRef: MutableRefObject<HTMLElement | null>;
   footerInView: boolean;
   setFooterInView: (inView: boolean) => void;
   mood: MascotMood;
@@ -114,6 +117,8 @@ export function InteractiveProvider({
   const burstIdRef = useRef(0);
   const burstListenersRef = useRef(new Set<BurstListener>());
   const prevMoodRef = useRef<MascotMood>('curious');
+  const roamTargetRef = useRef(activePage === 'home' ? 0 : 1);
+  const mochiSlotRef = useRef<HTMLElement | null>(null);
 
   const showTimedBubble = useCallback((durationMs = 2300) => {
     setChangeBubbleVisible(true);
@@ -134,12 +139,15 @@ export function InteractiveProvider({
     setHoverCardActive(false);
 
     if (activePage !== 'home') {
+      roamTargetRef.current = 1;
       setScrolledPastHero(true);
       if (activePage === 'about') setSectionMood('focused');
       else if (activePage === 'work') setSectionMood('happy');
       else if (activePage === 'tech-stack') setSectionMood('playful');
       else if (activePage === 'contact') setSectionMood('wink');
       else setSectionMood('curious');
+    } else {
+      roamTargetRef.current = window.scrollY > 18 ? 1 : 0;
     }
   }, [activePage]);
 
@@ -161,6 +169,7 @@ export function InteractiveProvider({
       }
 
       if (activePage !== 'home') {
+        roamTargetRef.current = 1;
         setScrolledPastHero(true);
         return;
       }
@@ -178,8 +187,42 @@ export function InteractiveProvider({
         ? contactEl.getBoundingClientRect().top
         : Infinity;
 
-      const pastHero =
-        window.scrollY > Math.min(240, vh * 0.3) || aboutTop <= vh * 0.72;
+      const isMobile = window.matchMedia('(max-width: 767px)').matches;
+      let roamProgress = 0;
+
+      if (isMobile) {
+        // On mobile (no GSAP ScrollTrigger Hero pin), keep Mochi inside its Hero card
+        // until the card has scrolled off the top of the visible screen (below Navbar).
+        const slotEl = mochiSlotRef.current;
+        const cardEl = slotEl?.closest('[data-mochi-card]') ?? slotEl;
+        const headerEl = document.querySelector('header');
+        const headerHeight = headerEl ? headerEl.offsetHeight : 64;
+
+        if (cardEl) {
+          const cardRect = cardEl.getBoundingClientRect();
+          roamProgress = cardRect.bottom <= headerHeight ? 1 : 0;
+        } else {
+          roamProgress = aboutTop <= vh * 0.65 ? 1 : 0;
+        }
+      } else {
+        const startScroll = 16;
+        const endScroll = Math.max(180, Math.min(260, vh * 0.34));
+        const scrollProgress = Math.max(
+          0,
+          Math.min(1, (window.scrollY - startScroll) / (endScroll - startScroll))
+        );
+        const aboutProgress =
+          aboutTop === Infinity
+            ? 0
+            : Math.max(0, Math.min(1, (vh * 0.96 - aboutTop) / (vh * 0.28)));
+        roamProgress = Math.max(scrollProgress, aboutProgress);
+      }
+
+      roamTargetRef.current = roamProgress;
+
+      const pastHero = isMobile
+        ? roamProgress >= 0.5
+        : roamProgress >= 0.25 || aboutTop <= vh * 0.72;
       setScrolledPastHero(pastHero);
 
       if (contactTop <= vh * 0.65) {
@@ -403,6 +446,8 @@ export function InteractiveProvider({
       activePage,
       isModalOpen,
       scrolledPastHero,
+      roamTargetRef,
+      mochiSlotRef,
       footerInView,
       setFooterInView,
       mood,

@@ -161,7 +161,7 @@ export default function App() {
           <div className="flex-1" aria-hidden="true" />
         )}
 
-        <FloatingMochi />
+        {introRevealed && <FloatingMochi />}
         <PixelInspectorOverlay />
         <PixelBurstOverlay />
 

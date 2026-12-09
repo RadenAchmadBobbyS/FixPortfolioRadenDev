@@ -13,8 +13,6 @@ import {
 import { useInteractive } from "../context/InteractiveContext";
 import { SafeImage } from "../components/SafeImage";
 import { TechOrb } from "../components/TechOrb";
-import { Mochi3D } from "../components/Mochi3D";
-import { MochiSpeechBubble } from "../components/FloatingMochi";
 import { BrandMark } from "../components/BrandMark";
 import InkHeadline from "../components/ui/ink-headline";
 import { CopyEmailButton } from "../components/CopyEmailButton";
@@ -37,7 +35,7 @@ export function HomePage({
   onOpenExperience,
 }: HomePageProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const { scrolledPastHero } = useInteractive();
+  const { scrolledPastHero, mochiSlotRef, mood, moodLabel } = useInteractive();
   const [openExpIndex, setOpenExpIndex] = useState<number | null>(0);
 
   const streamImages = useMemo<StreamImage[]>(
@@ -151,12 +149,18 @@ export function HomePage({
             }
 
             heroTl
+              .to(heroPanel, {
+                scale: 1,
+                opacity: 1,
+                duration: 0.14,
+                ease: "none",
+              })
               .fromTo(
                 heroPanel,
                 { scale: 1, opacity: 1 },
-                { scale: 0.84, opacity: 0, duration: 0.48, ease: "power1.in" },
+                { scale: 0.84, opacity: 0, duration: 0.44, ease: "power1.in" },
               )
-              .to(heroPanel, { opacity: 0, duration: 0.52, ease: "none" });
+              .to(heroPanel, { opacity: 0, duration: 0.42, ease: "none" });
           }
 
           // 3. About & Experience Subtle Editorial Fade
@@ -572,20 +576,72 @@ export function HomePage({
                 <div className="hero-enter-card flex justify-end lg:pt-2">
                   <div
                     data-mochi-card
-                    className={`relative w-full max-w-[268px] sm:max-w-[288px] transition-opacity duration-200 ${
-                      scrolledPastHero
-                        ? "opacity-0 pointer-events-none"
-                        : "opacity-100"
-                    }`}
+                    className="relative w-full max-w-[268px] sm:max-w-[288px]"
                   >
-                    <MochiSpeechBubble className="absolute bottom-full right-0 mb-2" />
                     <div
                       data-pixel-card
                       data-mochi-card
                       className="w-full rounded-sm bg-surface-dim border-t-2 border-l-2 border-r-2 border-white overflow-hidden flex flex-col shadow-xl"
                     >
-                      <div className="aspect-[4/3] w-full bg-surface-dim overflow-hidden">
-                        <Mochi3D paused={scrolledPastHero} showBubble={false} />
+                      <div
+                        ref={(el) => {
+                          mochiSlotRef.current = el;
+                        }}
+                        className="relative aspect-[4/3] w-full overflow-hidden"
+                        style={{
+                          background:
+                            mood === "angry"
+                              ? "radial-gradient(circle at 46% 44%, #3D1816 0%, #211210 52%, #140F0E 100%)"
+                              : "radial-gradient(circle at 46% 44%, #2D211D 0%, #1C1513 52%, #140F0E 100%)",
+                        }}
+                      >
+                        {/* Studio floor shadow inside the bay */}
+                        <div
+                          aria-hidden="true"
+                          className={`pointer-events-none absolute left-1/2 bottom-[13%] -translate-x-1/2 rounded-full transition-all duration-300 ${
+                            scrolledPastHero
+                              ? "w-14 h-2.5 bg-black/45 blur-md opacity-35 scale-75"
+                              : "w-28 h-5 bg-black/80 blur-md opacity-90 scale-100"
+                          }`}
+                        />
+
+                        {/* Empty bay cue after Mochi hops out to the bottom-right corner */}
+                        <div
+                          aria-hidden="true"
+                          className={`pointer-events-none select-none absolute inset-0 flex flex-col items-center justify-center gap-1.5 transition-all duration-300 ${
+                            scrolledPastHero
+                              ? "opacity-100 scale-100"
+                              : "opacity-0 scale-95"
+                          }`}
+                        >
+                          <div className="w-12 h-12 rounded-xl border border-dashed border-outline-variant/45 flex items-center justify-center bg-surface-dim/30">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#EC6938]/75 animate-pulse" />
+                          </div>
+                          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-on-surface-variant/75">
+                            Roaming
+                          </span>
+                        </div>
+
+                        {/* Top-left dock status / mood badge */}
+                        <span
+                          aria-hidden="true"
+                          className={`pointer-events-none select-none absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface/75 backdrop-blur-xs border text-[10px] font-mono uppercase tracking-wider transition-colors duration-200 ${
+                            mood === "angry" && !scrolledPastHero
+                              ? "border-error/70 text-error"
+                              : "border-outline-variant/70 text-on-surface-variant"
+                          }`}
+                        >
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full ${
+                              scrolledPastHero
+                                ? "bg-primary/65 animate-pulse"
+                                : mood === "angry"
+                                  ? "bg-error"
+                                  : "bg-[#EC6938]"
+                            }`}
+                          />
+                          <span>{scrolledPastHero ? "OUT" : moodLabel}</span>
+                        </span>
                       </div>
                       <button
                         type="button"

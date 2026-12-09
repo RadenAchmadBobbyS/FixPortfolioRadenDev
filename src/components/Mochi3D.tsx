@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type MutableRefObject } from 'react';
 import { useInteractive, type MascotMood } from '../context/InteractiveContext';
 
 interface Mochi3DProps {
@@ -7,6 +7,8 @@ interface Mochi3DProps {
   showCornerBadge?: boolean;
   showBubble?: boolean;
   className?: string;
+  camZRef?: MutableRefObject<number>;
+  flightTiltRef?: MutableRefObject<number>;
 }
 
 const MOOD_TO_FLOAT: Record<MascotMood, number> = {
@@ -40,6 +42,8 @@ uniform float uBlink;
 uniform float uBounce;
 uniform float uMood;
 uniform float uTransparent;
+uniform float uCamZ;
+uniform float uFlightTilt;
 
 mat2 rot2(float a) {
   float c = cos(a);
@@ -100,6 +104,12 @@ vec3 toLocal(vec3 p) {
     p.xy *= rot2(0.055 + sin(uTime * 1.3) * 0.03);
   }
 
+  // Subtle dynamic bank & forward lean while hopping between Hero card and corner
+  if (abs(uFlightTilt) > 0.001) {
+    p.xy *= rot2(-uFlightTilt * 0.24);
+    p.xz *= rot2(uFlightTilt * 0.16);
+  }
+
   // Yaw and pitch rotation matching screen cursor direction
   p.xz *= rot2(uLook.x);
   p.yz *= rot2(-uLook.y);
@@ -153,8 +163,8 @@ void main() {
     bgCol *= (1.0 - floorShadow);
   }
 
-  // Camera setup (slightly closer in floating transparent mode for crisp presence)
-  float camZ = mix(6.2, 5.15, uTransparent);
+  // Camera setup (zooms smoothly between docked card distance and floating corner)
+  float camZ = uCamZ;
   vec3 ro = vec3(0.0, -0.02, camZ);
   vec3 rd = normalize(vec3(uv, -1.65));
 
@@ -389,6 +399,8 @@ export function Mochi3D({
   showCornerBadge = true,
   showBubble = true,
   className = '',
+  camZRef,
+  flightTiltRef,
 }: Mochi3DProps) {
   const {
     mood,
@@ -461,6 +473,8 @@ export function Mochi3D({
     const uBounce = gl.getUniformLocation(prog, 'uBounce');
     const uMood = gl.getUniformLocation(prog, 'uMood');
     const uTransparent = gl.getUniformLocation(prog, 'uTransparent');
+    const uCamZ = gl.getUniformLocation(prog, 'uCamZ');
+    const uFlightTilt = gl.getUniformLocation(prog, 'uFlightTilt');
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -565,6 +579,11 @@ export function Mochi3D({
       gl.uniform1f(uBounce, bouncePosRef.current);
       gl.uniform1f(uMood, moodRef.current);
       gl.uniform1f(uTransparent, transparentRef.current);
+      gl.uniform1f(
+        uCamZ,
+        camZRef ? camZRef.current : transparentRef.current > 0.5 ? 5.15 : 6.2
+      );
+      gl.uniform1f(uFlightTilt, flightTiltRef ? flightTiltRef.current : 0.0);
 
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
