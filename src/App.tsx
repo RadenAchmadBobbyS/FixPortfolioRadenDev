@@ -1,47 +1,49 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import type { PageRoute, ProjectKey } from './data/portfolio';
-import { InteractiveProvider } from './context/InteractiveContext';
-import { soundEngine } from './utils/soundEngine';
-import { Navbar } from './components/Navbar';
-import { HalftoneWaveBackground } from './components/HalftoneWaveBackground';
-import { PixelShatterOverlay } from './components/PixelShatterOverlay';
-import { PixelInspectorOverlay } from './components/PixelInspectorOverlay';
-import { PixelBurstOverlay } from './components/PixelBurstOverlay';
-import { FloatingMochi } from './components/FloatingMochi';
-import { Footer } from './components/Footer';
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { PageRoute, ProjectKey } from "./data/portfolio";
+import { InteractiveProvider } from "./context/InteractiveContext";
+import { soundEngine } from "./utils/soundEngine";
+import { Navbar } from "./components/Navbar";
+import { HalftoneWaveBackground } from "./components/HalftoneWaveBackground";
+import { PixelShatterOverlay } from "./components/PixelShatterOverlay";
+import { PixelInspectorOverlay } from "./components/PixelInspectorOverlay";
+import { PixelBurstOverlay } from "./components/PixelBurstOverlay";
+import { FloatingMochi } from "./components/FloatingMochi";
+import { Footer } from "./components/Footer";
 import {
   PageTransitionOverlay,
   type PageTransitionHandle,
-} from './components/PageTransitionOverlay';
-import { ProjectDetailsModal } from './components/ProjectDetailsModal';
-import { ExperienceModal } from './components/ExperienceModal';
-import { HomePage } from './pages/HomePage';
-import { AboutPage } from './pages/AboutPage';
-import { WorkPage } from './pages/WorkPage';
-import { TechStackPage } from './pages/TechStackPage';
-import { ContactPage } from './pages/ContactPage';
+} from "./components/PageTransitionOverlay";
+import { ProjectDetailsModal } from "./components/ProjectDetailsModal";
+import { ExperienceModal } from "./components/ExperienceModal";
+import { HomePage } from "./pages/HomePage";
+import { AboutPage } from "./pages/AboutPage";
+import { WorkPage } from "./pages/WorkPage";
+import { TechStackPage } from "./pages/TechStackPage";
+import { ContactPage } from "./pages/ContactPage";
 
 const PAGE_TITLES: Record<PageRoute, string> = {
-  home: 'Rabs® - Raden Achmad Bobby Syakir | Software Engineer',
-  about: 'Rabs® - About Bobby Syakir',
-  work: 'Rabs® - Selected Work',
-  'tech-stack': 'Rabs® - Tech Stack',
-  contact: 'Rabs® - Contact Bobby Syakir',
+  home: "Rabs® - Raden Achmad Bobby Syakir | Software Engineer",
+  about: "Rabs® - About Bobby Syakir",
+  work: "Rabs® - Selected Work",
+  "tech-stack": "Rabs® - Tech Stack",
+  contact: "Rabs® - Contact Bobby Syakir",
 };
 
 function getRouteFromHash(): PageRoute {
-  if (typeof window === 'undefined') return 'home';
-  const raw = window.location.hash.replace(/^#\/?/, '').toLowerCase();
-  if (raw === 'about') return 'about';
-  if (raw === 'work') return 'work';
-  if (raw === 'tech-stack') return 'tech-stack';
-  if (raw === 'contact') return 'contact';
-  return 'home';
+  if (typeof window === "undefined") return "home";
+  const raw = window.location.hash.replace(/^#\/?/, "").toLowerCase();
+  if (raw === "about") return "about";
+  if (raw === "work") return "work";
+  if (raw === "tech-stack") return "tech-stack";
+  if (raw === "contact") return "contact";
+  return "home";
 }
 
 export default function App() {
   const [activePage, setActivePage] = useState<PageRoute>(getRouteFromHash);
-  const [modalProjectKey, setModalProjectKey] = useState<ProjectKey | null>(null);
+  const [modalProjectKey, setModalProjectKey] = useState<ProjectKey | null>(
+    null,
+  );
   const [experienceOpen, setExperienceOpen] = useState(false);
   const [workModalOpen, setWorkModalOpen] = useState(false);
 
@@ -56,14 +58,14 @@ export default function App() {
       const next = getRouteFromHash();
       setActivePage(next);
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
   const handleNavigate = useCallback(
     (target: PageRoute) => {
       if (target === activePage) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
 
@@ -72,11 +74,11 @@ export default function App() {
       setWorkModalOpen(false);
 
       const commitRoute = () => {
-        const nextHash = target === 'home' ? '' : `#/${target}`;
+        const nextHash = target === "home" ? "" : `#/${target}`;
         if (nextHash) {
-          window.history.pushState(null, '', nextHash);
+          window.history.pushState(null, "", nextHash);
         } else {
-          window.history.pushState(null, '', window.location.pathname);
+          window.history.pushState(null, "", window.location.pathname);
         }
         setActivePage(target);
       };
@@ -87,7 +89,7 @@ export default function App() {
         commitRoute();
       }
     },
-    [activePage]
+    [activePage],
   );
 
   const handleOpenProject = useCallback(
@@ -97,7 +99,7 @@ export default function App() {
       }
       setModalProjectKey(key);
     },
-    [modalProjectKey]
+    [modalProjectKey],
   );
 
   const handleOpenExperience = useCallback(() => {
@@ -112,7 +114,7 @@ export default function App() {
     <InteractiveProvider activePage={activePage} isModalOpen={isAnyModalOpen}>
       <div
         className={`relative min-h-screen flex flex-col ${
-          activePage === 'work' ? 'overflow-x-hidden' : ''
+          activePage === "work" ? "overflow-x-hidden" : ""
         }`}
       >
         <HalftoneWaveBackground />
@@ -121,10 +123,10 @@ export default function App() {
         <Navbar
           activePage={activePage}
           onNavigate={handleNavigate}
-          translucent={activePage === 'work'}
+          translucent={activePage === "work"}
         />
 
-        {activePage === 'home' && (
+        {activePage === "home" && (
           <main className="relative z-10 flex-1">
             <HomePage
               onNavigate={handleNavigate}
@@ -133,14 +135,12 @@ export default function App() {
             />
           </main>
         )}
-        {activePage === 'about' && <AboutPage />}
-        {activePage === 'work' && (
-          <WorkPage onModalChange={setWorkModalOpen} />
-        )}
-        {activePage === 'tech-stack' && <TechStackPage />}
-        {activePage === 'contact' && <ContactPage />}
+        {activePage === "about" && <AboutPage />}
+        {activePage === "work" && <WorkPage onModalChange={setWorkModalOpen} />}
+        {activePage === "tech-stack" && <TechStackPage />}
+        {activePage === "contact" && <ContactPage />}
 
-        <Footer onNavigate={handleNavigate} elevated={activePage === 'work' || activePage === 'home'} />
+        <Footer onNavigate={handleNavigate} elevated={activePage === "work"} />
 
         <FloatingMochi />
         <PixelInspectorOverlay />

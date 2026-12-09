@@ -56,20 +56,7 @@ export function HomePage({
     [onOpenProject],
   );
 
-  // Refresh ScrollTrigger positions after Experience accordion height transition
-  const isFirstExpRender = useRef(true);
-  useEffect(() => {
-    if (isFirstExpRender.current) {
-      isFirstExpRender.current = false;
-      return;
-    }
-    const timer = window.setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 320);
-    return () => window.clearTimeout(timer);
-  }, [openExpIndex]);
-
-  // GSAP Kinetic Motion + Slides Pinning (Overscroll) across all sections
+  // GSAP Kinetic Motion + Slides Pinning (Overscroll)
   useEffect(() => {
     const prefersReduced =
       typeof window !== "undefined" &&
@@ -77,16 +64,9 @@ export function HomePage({
     if (prefersReduced || !rootRef.current) return;
 
     let ctx: gsap.Context | null = null;
-    let disposed = false;
     let lastW = window.innerWidth;
     let lastH = window.innerHeight;
     let resizeTimer = 0;
-
-    const getAvailableH = () => {
-      const headerEl = document.querySelector<HTMLElement>("header");
-      const headerHeight = headerEl ? headerEl.offsetHeight : 64;
-      return Math.max(1, window.innerHeight - headerHeight);
-    };
 
     const initAnimations = () => {
       ctx?.revert();
@@ -121,44 +101,59 @@ export function HomePage({
           ease: "power3.out",
         });
 
-        // 2. Slides Pinning - Overscroll across all panels (#hero -> #about -> #work -> #tech-stack -> #contact)
-        const panels = gsap.utils.toArray<HTMLElement>(".home-panel");
-        panels.forEach((panel) => {
-          const updateOrigin = () => {
-            const h = panel.offsetHeight;
-            const avail = getAvailableH();
-            const origin =
-              h <= avail ? "50% 50%" : `50% ${Math.round(h - avail / 2)}px`;
-            gsap.set(panel, { transformOrigin: origin });
-          };
-          updateOrigin();
+        // 2. Hero-Only Slides Pinning - Overscroll (after Hero, sections scroll manually)
+        const heroPanel = rootRef.current?.querySelector<HTMLElement>("#hero");
+        const heroInner =
+          heroPanel?.querySelector<HTMLElement>(".section-inner");
+        if (heroPanel && heroInner) {
+          const headerEl = document.querySelector<HTMLElement>("header");
+          const headerHeight = headerEl ? headerEl.offsetHeight : 64;
+          const availableH = Math.max(1, window.innerHeight - headerHeight);
+          const panelHeight = heroInner.offsetHeight;
+          const difference = panelHeight - availableH;
+          const fakeScrollRatio =
+            difference > 0 ? difference / (difference + availableH) : 0;
 
-          const panelTl = gsap.timeline({
+          gsap.set(heroPanel, {
+            height: availableH,
+            overflow: "hidden",
+            ...(fakeScrollRatio > 0
+              ? { marginBottom: panelHeight * fakeScrollRatio }
+              : {}),
+          });
+
+          const heroTl = gsap.timeline({
             scrollTrigger: {
-              trigger: panel,
+              trigger: heroPanel,
               start: "bottom bottom",
-              end: () => `+=${getAvailableH()}`,
+              end: () =>
+                fakeScrollRatio > 0
+                  ? `+=${heroInner.offsetHeight}`
+                  : `+=${availableH}`,
               pinSpacing: false,
               pin: true,
               scrub: true,
               invalidateOnRefresh: true,
-              onRefresh: updateOrigin,
             },
           });
 
-          panelTl
+          if (fakeScrollRatio > 0) {
+            heroTl.to(heroInner, {
+              yPercent: -100,
+              y: () => availableH,
+              duration: 1 / (1 - fakeScrollRatio) - 1,
+              ease: "none",
+            });
+          }
+
+          heroTl
             .fromTo(
-              panel,
-              { scale: 1, autoAlpha: 1 },
-              {
-                scale: 0.86,
-                autoAlpha: 0,
-                duration: 0.56,
-                ease: "power1.in",
-              },
+              heroPanel,
+              { scale: 1, opacity: 1 },
+              { scale: 0.84, opacity: 0, duration: 0.48, ease: "power1.in" },
             )
-            .to(panel, { autoAlpha: 0, duration: 0.44, ease: "none" });
-        });
+            .to(heroPanel, { opacity: 0, duration: 0.52, ease: "none" });
+        }
 
         // 3. About & Experience Subtle Editorial Fade
         gsap.from(".about-editorial-fade", {
@@ -170,7 +165,7 @@ export function HomePage({
           immediateRender: false,
           scrollTrigger: {
             trigger: "#about",
-            start: "top 90%",
+            start: "top 82%",
             once: true,
           },
         });
@@ -185,7 +180,7 @@ export function HomePage({
           immediateRender: false,
           scrollTrigger: {
             trigger: "#work",
-            start: "top 90%",
+            start: "top 82%",
             once: true,
           },
         });
@@ -199,7 +194,7 @@ export function HomePage({
           immediateRender: false,
           scrollTrigger: {
             trigger: "#work",
-            start: "top 86%",
+            start: "top 76%",
             once: true,
           },
         });
@@ -214,7 +209,7 @@ export function HomePage({
           immediateRender: false,
           scrollTrigger: {
             trigger: "#tech-stack",
-            start: "top 90%",
+            start: "top 82%",
             once: true,
           },
         });
@@ -228,7 +223,7 @@ export function HomePage({
           immediateRender: false,
           scrollTrigger: {
             trigger: "#tech-stack",
-            start: "top 84%",
+            start: "top 74%",
             once: true,
           },
         });
@@ -242,7 +237,7 @@ export function HomePage({
           immediateRender: false,
           scrollTrigger: {
             trigger: "#contact",
-            start: "top 90%",
+            start: "top 84%",
             once: true,
           },
         });
@@ -257,7 +252,7 @@ export function HomePage({
           immediateRender: false,
           scrollTrigger: {
             trigger: "#contact",
-            start: "top 86%",
+            start: "top 80%",
             once: true,
           },
         });
@@ -319,10 +314,6 @@ export function HomePage({
 
     initAnimations();
 
-    document.fonts?.ready.then(() => {
-      if (!disposed) ScrollTrigger.refresh();
-    });
-
     const onResize = () => {
       const w = window.innerWidth;
       const h = window.innerHeight;
@@ -335,7 +326,6 @@ export function HomePage({
     window.addEventListener("resize", onResize);
 
     return () => {
-      disposed = true;
       window.clearTimeout(resizeTimer);
       window.removeEventListener("resize", onResize);
       ctx?.revert();
@@ -665,7 +655,7 @@ export function HomePage({
       {/* ABOUT ME & EXPERIENCE (Minimalist Single-Viewport Editorial Spread) */}
       <section
         id="about"
-        className="home-panel scroll-mt-16 relative z-20 min-h-[calc(100svh-4rem)] flex items-center py-10 md:py-12 overflow-x-clip bg-surface border-t border-outline-variant"
+        className="scroll-mt-16 relative z-20 min-h-[calc(100svh-4rem)] flex items-center py-10 md:py-12 overflow-x-clip"
       >
         <div className="max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-12 lg:gap-x-14 xl:gap-x-20 items-stretch">
@@ -852,7 +842,7 @@ export function HomePage({
       {/* PROJECTS / 3D IMAGE STREAM CORRIDOR */}
       <section
         id="work"
-        className="home-panel scroll-mt-16 relative z-30 min-h-[calc(100svh-4rem)] flex items-center py-gutter-xl overflow-x-clip bg-surface border-t border-outline-variant"
+        className="scroll-mt-16 relative z-30 py-gutter-xl overflow-x-clip"
       >
         <div className="max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin flex flex-col">
           <div className="pointer-events-none relative z-20 -mb-8 sm:-mb-14 md:-mb-20 flex flex-col items-center text-center gap-gutter-xs">
@@ -893,9 +883,9 @@ export function HomePage({
       {/* FULLSTACK TECH STACK */}
       <section
         id="tech-stack"
-        className="home-panel scroll-mt-16 relative z-40 min-h-[calc(100svh-4rem)] flex items-center py-12 md:py-16 overflow-x-clip bg-surface border-t border-outline-variant"
+        className="scroll-mt-16 relative z-40 pt-section pb-section overflow-x-clip"
       >
-        <div className="w-full flex flex-col gap-gutter-lg">
+        <div className="flex flex-col gap-gutter-lg">
           <div className="flex flex-col gap-gutter-md">
             <div className="max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin pt-gutter-lg flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
               <div className="flex flex-col gap-1">
@@ -1007,10 +997,7 @@ export function HomePage({
       </section>
 
       {/* CONTACT CTA */}
-      <section
-        id="contact"
-        className="scroll-mt-16 relative z-[45] min-h-[calc(100svh-4rem)] flex items-center py-section overflow-x-clip bg-surface border-t border-outline-variant"
-      >
+      <section id="contact" className="scroll-mt-16 relative z-[45] py-section">
         <div className="max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin">
           <div
             data-pixel-card
