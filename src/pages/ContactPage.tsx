@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { PROFILE } from '../data/portfolio';
-import { PixelScrambleText } from '../components/PixelScrambleText';
+import InkHeadline from '../components/ui/ink-headline';
 import { CopyEmailButton } from '../components/CopyEmailButton';
 
 export function ContactPage() {
@@ -68,11 +68,20 @@ export function ContactPage() {
         {/* Left Editorial Contact Info */}
         <div className="lg:col-span-5 flex flex-col gap-gutter-md">
           <span className="text-label-sm text-primary uppercase tracking-widest">Contact</span>
-          <PixelScrambleText
+          <InkHeadline
             as="h1"
-            text="Let's build together."
+            by="word"
+            trigger="mount"
+            duration={1350}
+            stagger={160}
+            bleed={0.52}
+            feather={0.14}
+            noiseScale={2.2}
+            ease="linear"
             className="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance"
-          />
+          >
+            Let&apos;s build together.
+          </InkHeadline>
           <p className="text-body-md text-on-surface-variant text-pretty">
             Open for full-stack web engineering, frontend architecture, and interactive 3D web projects in {PROFILE.location} and remote.
           </p>

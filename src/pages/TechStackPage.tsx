@@ -1,5 +1,5 @@
 import { TechOrb } from "../components/TechOrb";
-import { PixelScrambleText } from "../components/PixelScrambleText";
+import InkHeadline from "../components/ui/ink-headline";
 import { CV_SKILL_GROUPS } from "../data/portfolio";
 
 export function TechStackPage() {
@@ -9,11 +9,20 @@ export function TechStackPage() {
         <span className="text-label-sm text-primary uppercase tracking-widest">
           Fullstack Ecosystem
         </span>
-        <PixelScrambleText
+        <InkHeadline
           as="h1"
-          text="Tools & Architecture"
+          by="word"
+          trigger="mount"
+          duration={1350}
+          stagger={160}
+          bleed={0.52}
+          feather={0.14}
+          noiseScale={2.2}
+          ease="linear"
           className="font-display text-display-lg-mobile md:text-display-lg text-on-surface"
-        />
+        >
+          Tools &amp; Architecture
+        </InkHeadline>
       </div>
 
       <div className="w-full relative flex flex-col items-center justify-center py-gutter-md">

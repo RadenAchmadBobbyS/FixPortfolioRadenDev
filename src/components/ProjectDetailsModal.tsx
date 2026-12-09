@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { PROJECT_ORDER, PROJECTS, type ProjectKey } from '../data/portfolio';
 import { SafeImage } from './SafeImage';
-import { PixelScrambleText } from './PixelScrambleText';
+import InkHeadline from './ui/ink-headline';
 
 interface ProjectDetailsModalProps {
   projectKey: ProjectKey | null;
@@ -51,8 +51,8 @@ export function ProjectDetailsModal({
         gsap.fromTo(modalEl, { opacity: 0 }, { opacity: 1, duration: 0.28, ease: 'power2.out' });
         gsap.fromTo(
           cardEl,
-          { y: 32, scale: 0.96, opacity: 0 },
-          { y: 0, scale: 1, opacity: 1, duration: 0.48, ease: 'power3.out' }
+          { y: 28, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out' }
         );
       }
       gsap.fromTo(
@@ -189,38 +189,48 @@ export function ProjectDetailsModal({
           </div>
         </div>
 
-        <div ref={detailsRef} className="p-gutter-lg flex flex-col gap-gutter-md">
-          <div className="flex flex-col gap-1.5">
-            <PixelScrambleText
-              as="h3"
-              id="modalTitle"
-              text={project.title}
-              className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance"
-            />
+        <div className="p-gutter-lg flex flex-col gap-gutter-md">
+          <InkHeadline
+            key={project.id}
+            as="h3"
+            id="modalTitle"
+            by="word"
+            trigger="mount"
+            duration={1150}
+            stagger={130}
+            bleed={0.45}
+            feather={0.14}
+            noiseScale={2.2}
+            ease="linear"
+            className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance"
+          >
+            {project.title}
+          </InkHeadline>
+
+          <div ref={detailsRef} className="flex flex-col gap-gutter-md">
             <p className="text-body-md text-on-surface-variant text-pretty max-w-xl">
               {project.summary}
             </p>
-          </div>
-
-          <div className="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
-            <span className="text-label-sm text-on-surface-variant">
-              {project.client} • {project.role}
-            </span>
-            <div className="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => stepProject(-1)}
-                className="px-3.5 py-1 rounded-full border border-outline-variant bg-surface-container-low text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change cursor-pointer"
-              >
-                Prev
-              </button>
-              <button
-                type="button"
-                onClick={() => stepProject(1)}
-                className="px-3.5 py-1 rounded-full border border-outline-variant bg-surface-container-low text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change cursor-pointer"
-              >
-                Next
-              </button>
+            <div className="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+              <span className="text-label-sm text-on-surface-variant">
+                {project.client} • {project.role}
+              </span>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => stepProject(-1)}
+                  className="px-3.5 py-1 rounded-full border border-outline-variant bg-surface-container-low text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change cursor-pointer"
+                >
+                  Prev
+                </button>
+                <button
+                  type="button"
+                  onClick={() => stepProject(1)}
+                  className="px-3.5 py-1 rounded-full border border-outline-variant bg-surface-container-low text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change cursor-pointer"
+                >
+                  Next
+                </button>
+              </div>
             </div>
           </div>
         </div>

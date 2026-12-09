@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { PROJECT_ORDER, PROJECTS, type ProjectItem } from "../data/portfolio";
 import { SafeImage } from "../components/SafeImage";
-import { PixelScrambleText } from "../components/PixelScrambleText";
+import InkHeadline from "../components/ui/ink-headline";
 import { soundEngine } from "../utils/soundEngine";
 
 const TILE_W = 240;
@@ -189,8 +189,8 @@ export function WorkPage({ onModalChange }: WorkPageProps) {
       );
       gsap.fromTo(
         cardRef.current,
-        { opacity: 0, scale: 0.95, y: 16 },
-        { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "power3.out" },
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" },
       );
     }
 
@@ -219,11 +219,20 @@ export function WorkPage({ onModalChange }: WorkPageProps) {
     <main className="relative z-10 flex-1 overflow-hidden min-h-[calc(100svh-4rem)] select-none">
       {/* Corner Editorial Label */}
       <div className="pointer-events-none absolute top-6 left-6 md:top-8 md:left-10 z-30 flex flex-col gap-0.5 bg-surface/85 backdrop-blur-sm px-3.5 py-2 rounded-sm border border-outline-variant">
-        <PixelScrambleText
+        <InkHeadline
           as="h1"
-          text="WORK EXPERIENCE"
+          by="word"
+          trigger="mount"
+          duration={1150}
+          stagger={150}
+          bleed={0.45}
+          feather={0.14}
+          noiseScale={2.2}
+          ease="linear"
           className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight leading-none"
-        />
+        >
+          WORK EXPERIENCE
+        </InkHeadline>
         <span className="text-label-sm text-primary uppercase tracking-widest">
           Selected Works • Drag to Explore
         </span>
@@ -359,12 +368,22 @@ export function WorkPage({ onModalChange }: WorkPageProps) {
                   </span>
                 </div>
 
-                <PixelScrambleText
+                <InkHeadline
+                  key={activeProject.id}
                   as="h2"
                   id="splitTitle"
-                  text={activeProject.shortTitle}
+                  by="word"
+                  trigger="mount"
+                  duration={1150}
+                  stagger={140}
+                  bleed={0.45}
+                  feather={0.14}
+                  noiseScale={2.2}
+                  ease="linear"
                   className="font-display text-display-lg-mobile md:text-display-lg text-on-surface leading-tight"
-                />
+                >
+                  {activeProject.shortTitle}
+                </InkHeadline>
                 <p className="text-body-md text-on-surface-variant text-pretty">
                   {activeProject.shortDesc}
                 </p>

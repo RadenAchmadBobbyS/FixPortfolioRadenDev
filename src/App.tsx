@@ -140,7 +140,7 @@ export default function App() {
         {activePage === 'tech-stack' && <TechStackPage />}
         {activePage === 'contact' && <ContactPage />}
 
-        <Footer onNavigate={handleNavigate} elevated={activePage === 'work'} />
+        <Footer onNavigate={handleNavigate} elevated={activePage === 'work' || activePage === 'home'} />
 
         <FloatingMochi />
         <PixelInspectorOverlay />

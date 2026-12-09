@@ -1,6 +1,6 @@
 import { ASSETS, EXPERIENCE_ROADMAP, PROFILE } from '../data/portfolio';
 import { SafeImage } from '../components/SafeImage';
-import { PixelScrambleText } from '../components/PixelScrambleText';
+import InkHeadline from '../components/ui/ink-headline';
 import { CopyEmailButton } from '../components/CopyEmailButton';
 
 export function AboutPage() {
@@ -28,11 +28,20 @@ export function AboutPage() {
             <span className="text-label-sm text-primary uppercase tracking-widest">
               About • {PROFILE.fullName}
             </span>
-            <PixelScrambleText
+            <InkHeadline
               as="h1"
-              text="Clarity from interface to infrastructure."
+              by="word"
+              trigger="mount"
+              duration={1350}
+              stagger={160}
+              bleed={0.52}
+              feather={0.14}
+              noiseScale={2.2}
+              ease="linear"
               className="font-display text-display-lg-mobile md:text-display-lg text-on-surface leading-tight text-balance"
-            />
+            >
+              Clarity from interface to infrastructure.
+            </InkHeadline>
             <p className="text-body-lg text-on-surface-variant text-pretty max-w-xl">
               Experienced Software Engineer in {PROFILE.location} with 1+ year of hands-on experience designing and developing full-stack web applications across React.js, Next.js, Vue.js, Node.js, and Three.js / WebGL.
             </p>

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { EXPERIENCE_ROADMAP } from '../data/portfolio';
-import { PixelScrambleText } from './PixelScrambleText';
+import InkHeadline from './ui/ink-headline';
 
 interface ExperienceModalProps {
   isOpen: boolean;
@@ -25,8 +25,8 @@ export function ExperienceModal({ isOpen, onClose }: ExperienceModalProps) {
       gsap.fromTo(modalRef.current, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'power2.out' });
       gsap.fromTo(
         cardRef.current,
-        { opacity: 0, y: 24, scale: 0.96 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: 'power3.out' }
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.38, ease: 'power3.out' }
       );
       gsap.fromTo(
         '.exp-roadmap-step',
@@ -84,12 +84,21 @@ export function ExperienceModal({ isOpen, onClose }: ExperienceModalProps) {
 
         <div className="p-gutter-lg flex flex-col gap-gutter-lg">
           <div className="flex flex-col gap-1">
-            <PixelScrambleText
+            <InkHeadline
               as="h3"
               id="expModalTitle"
-              text="Experience Roadmap"
+              by="word"
+              trigger="mount"
+              duration={1150}
+              stagger={140}
+              bleed={0.45}
+              feather={0.14}
+              noiseScale={2.2}
+              ease="linear"
               className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface"
-            />
+            >
+              Experience Roadmap
+            </InkHeadline>
             <p className="text-body-md text-on-surface-variant text-pretty">
               Progression across enterprise frontend engineering, Three.js 3D visualization, and full-stack web architecture.
             </p>
