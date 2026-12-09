@@ -43,9 +43,9 @@ export function MochiSpeechBubble({ className = '' }: { className?: string }) {
 }
 
 export function FloatingMochi() {
-  const { scrolledPastHero, isModalOpen } = useInteractive();
+  const { scrolledPastHero, footerInView, isModalOpen } = useInteractive();
 
-  if (!scrolledPastHero) return null;
+  if (!scrolledPastHero || footerInView) return null;
 
   return (
     <div

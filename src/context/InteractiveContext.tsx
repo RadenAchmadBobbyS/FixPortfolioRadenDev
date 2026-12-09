@@ -52,6 +52,8 @@ interface InteractiveContextValue {
   activePage: PageRoute;
   isModalOpen: boolean;
   scrolledPastHero: boolean;
+  footerInView: boolean;
+  setFooterInView: (inView: boolean) => void;
   mood: MascotMood;
   moodLabel: string;
   bubbleText: string;
@@ -82,6 +84,7 @@ export function InteractiveProvider({
   const [scrolledPastHero, setScrolledPastHero] = useState(
     () => activePage !== 'home'
   );
+  const [footerInView, setFooterInView] = useState(false);
   const [sectionMood, setSectionMood] = useState<Exclude<MascotMood, 'angry'>>(
     () => {
       if (activePage === 'about') return 'focused';
@@ -400,6 +403,8 @@ export function InteractiveProvider({
       activePage,
       isModalOpen,
       scrolledPastHero,
+      footerInView,
+      setFooterInView,
       mood,
       moodLabel: MOOD_LABELS[mood],
       bubbleText,
@@ -417,6 +422,7 @@ export function InteractiveProvider({
       activePage,
       isModalOpen,
       scrolledPastHero,
+      footerInView,
       mood,
       bubbleText,
       bubbleVisible,
